@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>学习平台 · 鲤源池管理端原型</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #182235;
+        --muted: #57677c;
+        --line: #dce2eb;
+        --bg: #f6f7fb;
+        --brand: #6d28d9;
+        --tint: #f1eaff;
+        font:
+          14px/1.55 "Instrument Sans",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: white;
+        min-height: 37px;
+        padding: 6px 13px;
+      }
+      button:hover {
+        border-color: var(--brand);
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #915be6;
+        outline-offset: 2px;
+      }
+      button.primary {
+        background: var(--brand);
+        color: white;
+        border-color: var(--brand);
+      }
+      button.link {
+        color: var(--brand);
+        border: 0;
+        background: transparent;
+        padding: 4px 4px;
+        min-height: 32px;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 216px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        background: white;
+        border-right: 1px solid var(--line);
+        padding: 28px 14px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 10px 30px;
+      }
+      .brand i {
+        font:
+          24px/40px "Songti SC",
+          serif;
+        width: 40px;
+        border-radius: 11px;
+        text-align: center;
+        color: white;
+        background: var(--brand);
+      }
+      .brand strong,
+      .brand small {
+        display: block;
+      }
+      .brand strong {
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      .brand small,
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      nav h2 {
+        padding: 12px 10px 5px;
+        font-size: 13px;
+      }
+      nav button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-radius: 6px;
+        padding: 8px 14px;
+        color: var(--muted);
+      }
+      nav button[aria-current="page"] {
+        background: var(--tint);
+        color: var(--brand);
+        font-weight: 650;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 62px;
+        padding: 10px 32px;
+        border-bottom: 1px solid var(--line);
+        background: white;
+      }
+      main {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 28px 32px 48px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: 0.02em;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      .head,
+      .result,
+      .dialog-head,
+      .tools,
+      .subhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .head {
+        margin-bottom: 20px;
+      }
+      .head p {
+        margin-top: 3px;
+      }
+      .panel {
+        border-radius: 12px;
+        background: white;
+        border: 1px solid var(--line);
+        padding: 20px;
+        margin-bottom: 18px;
+      }
+      .filters {
+        display: flex;
+        gap: 16px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      label,
+      .label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      input,
+      select,
+      textarea {
+        color: var(--ink);
+        background: white;
+        border: 1px solid #bfcbd8;
+        border-radius: 7px;
+        min-height: 38px;
+        padding: 6px 10px;
+        width: 100%;
+        min-width: 0;
+      }
+      .filters label {
+        min-width: min(245px, 100%);
+      }
+      .directory {
+        display: grid;
+        align-items: start;
+        grid-template-columns: minmax(220px, 29%) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .directory .panel {
+        min-width: 0;
+      }
+      .college-list {
+        display: grid;
+        gap: 6px;
+        margin-top: 16px;
+      }
+      .college-row {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .college-row > button:first-child {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-color: transparent;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .college-row > button[aria-pressed="true"] {
+        color: var(--brand);
+        background: var(--tint);
+        border-color: #e1d3f7;
+      }
+      .college-row small {
+        white-space: nowrap;
+      }
+      .directory .filters {
+        margin-top: 16px;
+      }
+      .directory .filters label {
+        min-width: 0;
+        flex: 1;
+      }
+      @media (max-width: 900px) {
+        .directory {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+      }
+      .result {
+        margin: 23px 0 12px;
+      }
+      .scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      th {
+        background: var(--bg);
+        color: var(--muted);
+        font-weight: 550;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border: 0;
+      }
+      td small {
+        display: block;
+        margin-top: 3px;
+      }
+      td.actions {
+        white-space: nowrap;
+      }
+      .pill {
+        display: inline-block;
+        white-space: nowrap;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: #eceff4;
+        color: #506078;
+        font-size: 12px;
+      }
+      .pill.on {
+        background: #e1f4ec;
+        color: #176242;
+      }
+      .pill.wait {
+        background: #fff2d7;
+        color: #805114;
+      }
+      .notice {
+        min-height: 0;
+        background: #fff;
+        color: var(--brand);
+        font-size: 13px;
+      }
+      .notice:not(:empty) {
+        margin: 0 0 14px;
+        border-left: 3px solid var(--brand);
+        padding: 8px 12px;
+      }
+      .empty {
+        padding: 26px;
+        text-align: center;
+        color: var(--muted);
+      }
+      dialog {
+        color: var(--ink);
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        width: min(640px, 94vw);
+        max-height: 90vh;
+        box-shadow: 0 16px 70px #18223524;
+      }
+      dialog::backdrop {
+        background: #18223565;
+      }
+      .dialog-head {
+        padding: 18px 22px;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .dialog-body {
+        padding: 20px 22px;
+        display: grid;
+        gap: 16px;
+      }
+      footer {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        padding: 13px 22px;
+        background: var(--bg);
+        border-top: 1px solid var(--line);
+      }
+      .two,
+      .scores {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .scores {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 10px 0;
+      }
+      fieldset {
+        margin: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        min-width: 0;
+      }
+      legend {
+        font-size: 13px;
+        color: var(--muted);
+        padding: 0 5px;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+      .checks label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 14px;
+      }
+      input[type="checkbox"] {
+        min-height: 16px;
+        width: 16px;
+        accent-color: var(--brand);
+      }
+      .error {
+        color: #a3272e;
+        font-size: 13px;
+      }
+      .error:empty {
+        display: none;
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .good {
+        color: #176242;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 820px) {
+        .layout {
+          display: block;
+        }
+        aside {
+          padding: 12px 16px;
+          border-bottom: 1px solid var(--line);
+        }
+        .brand {
+          padding: 0 0 8px;
+        }
+        nav {
+          display: flex;
+          gap: 5px;
+          overflow: auto;
+        }
+        nav h2 {
+          display: none;
+        }
+        nav button {
+          width: auto;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        header {
+          padding: 10px 16px;
+          min-height: 42px;
+        }
+        main {
+          padding: 18px 14px;
+        }
+        .panel {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 500px) {
+        .two,
+        .scores {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .filters label {
+          min-width: 0;
+          width: 100%;
+        }
+        header,
+        .head p {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          <i aria-hidden="true">鲤</i>
+          <div><strong>鲤源池</strong><small>管理端</small></div>
+        </div>
+        <nav id="nav" aria-label="工作区"></nav>
+      </aside>
+      <div>
+        <header>
+          <span id="trail"></span><span class="muted">审核运营 · 本地示例</span>
+        </header>
+        <main>
+          <div class="head">
+            <div>
+              <h1 id="heading"></h1>
+              <p id="intro" class="muted"></p>
+            </div>
+            <button class="primary" id="create" type="button"></button>
+          </div>
+          <div id="notice" class="notice" role="status"></div>
+          <div id="workspace"></div>
+        </main>
+      </div>
+    </div>
+    <dialog id="editor" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <div class="dialog-head">
+          <h2 id="edit-title"></h2>
+          <button type="button" data-close aria-label="关闭编辑窗口">
+            关闭
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div id="fields" style="display: grid; gap: 16px"></div>
+          <p id="form-error" class="error" role="alert"></p>
+        </div>
+        <footer>
+          <button type="button" data-close>取消</button
+          ><button type="submit" class="primary" id="save">保存</button>
+        </footer>
+      </form>
+    </dialog>
+    <script>
+      "use strict";
+      const $ = (selector) => document.querySelector(selector);
+      const esc = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[ch],
+        );
+      const courseTypes = ["通选课", "专业必修课", "专业选修课"];
+      const styles = ["严格", "平和", "放松"];
+      const uses = ["课件", "笔记", "期中试卷", "期末试卷", "其他"];
+      const statuses = ["草稿", "已上架", "已下架"];
+      const typeNames = {
+        colleges: "学院",
+        courses: "课程",
+        teachers: "教师",
+        offerings: "开课",
+        resources: "资料",
+        categories: "分类",
+        topics: "专题",
+        shortcuts: "快捷分区",
+      };
+      const pages = {
+        courses: [
+          "学习平台",
+          "课程管理",
+          "按课程维护教师开课情况、计分方式和对应资料。",
+        ],
+        teachers: [
+          "学习平台",
+          "教师与学院",
+          "选择学院查看教师，维护教师档案与所属学院。",
+        ],
+        offerings: [
+          "学习平台",
+          "开课管理",
+          "同一门课程的每位开课教师各有一条记录。",
+        ],
+        topics: [
+          "学习平台",
+          "学习专题",
+          "设置专题的资料范围，维护可追溯的资格说明。",
+        ],
+        resources: ["资料管理", "资料列表", "维护资料归属、来源及上下架状态。"],
+        categories: [
+          "资料管理",
+          "资料分类",
+          "管理广场分类，专题和快捷分区按分类引用资料。",
+        ],
+        shortcuts: ["资料管理", "快捷分区", "调整四个快捷分区包含的资料分类。"],
+      };
+      const seed = {
+        colleges: [
+          { id: "c1", name: "信息工程学院", enabled: true },
+          { id: "c2", name: "人文学院", enabled: true },
+        ],
+        courses: [
+          { id: "cs1", name: "数据结构", kind: "专业必修课", enabled: true },
+          { id: "cs2", name: "大学写作", kind: "通选课", enabled: true },
+          { id: "cs3", name: "信息可视化", kind: "专业选修课", enabled: true },
+        ],
+        teachers: [
+          { id: "t1", name: "林澄", college: "c1", enabled: true },
+          { id: "t2", name: "周宁", college: "c1", enabled: true },
+          { id: "t3", name: "文可", college: "c2", enabled: true },
+        ],
+        offerings: [
+          {
+            id: "o1",
+            course: "cs1",
+            teacher: "t1",
+            style: "平和",
+            weeks: "12",
+            lab: "4",
+            scores: [30, 50, 0, 20],
+            enabled: true,
+          },
+          {
+            id: "o2",
+            course: "cs1",
+            teacher: "t2",
+            style: "严格",
+            weeks: "16",
+            lab: "0",
+            scores: null,
+            enabled: true,
+          },
+          {
+            id: "o3",
+            course: "cs2",
+            teacher: "t3",
+            style: "放松",
+            weeks: "12",
+            lab: "",
+            scores: [40, 0, 60, 0],
+            enabled: true,
+          },
+        ],
+        categories: [
+          "课程",
+          "评优资格",
+          "评优材料",
+          "保研资格",
+          "考研资料",
+          "国考",
+          "省考",
+          "四六级",
+          "入伍",
+          "学科竞赛",
+        ].map((name, i) => ({
+          id: "cat" + i,
+          name,
+          enabled: true,
+          order: i * 10,
+        })),
+        shortcuts: [
+          ["四六级", [7]],
+          ["考研保研", [3, 4]],
+          ["考公", [5, 6]],
+          ["入伍", [8]],
+        ].map(([name, ids], i) => ({
+          id: "s" + i,
+          name,
+          cats: ids.map((n) => "cat" + n),
+        })),
+        topics: [
+          "评优资格",
+          "评优材料",
+          "保研资格",
+          "考研资料",
+          "国考",
+          "省考",
+        ].map((name, i) => ({
+          id: "topic" + i,
+          name,
+          cats: ["cat" + (i + 1)],
+          qualified: [0, 2].includes(i),
+          body: "",
+          source: "",
+          scope: "",
+          year: "",
+          date: "",
+          published: false,
+        })),
+        resources: [
+          {
+            id: "r1",
+            name: "数据结构 · 栈与队列笔记",
+            desc: "基础知识与习题思路",
+            cat: "cat0",
+            course: "cs1",
+            offering: "",
+            use: "笔记",
+            source: "file",
+            file: "栈与队列笔记.pdf",
+            url: "",
+            code: "",
+            status: "已上架",
+          },
+          {
+            id: "lin-final",
+            name: "期末复习自测卷 · 林澄班",
+            desc: "林澄老师班级的期末综合自测卷。",
+            cat: "cat0",
+            course: "cs1",
+            offering: "o1",
+            use: "期末试卷",
+            source: "file",
+            file: "期末复习自测卷.pdf",
+            url: "",
+            code: "",
+            status: "已上架",
+          },
+          {
+            id: "r3",
+            name: "国考行测练习清单",
+            desc: "目录样例",
+            cat: "cat5",
+            course: "",
+            offering: "",
+            use: "",
+            source: "link",
+            file: "",
+            url: "https://example.org/study",
+            code: "",
+            status: "已上架",
+          },
+          {
+            id: "r4",
+            name: "期中模拟试卷",
+            desc: "覆盖线性表与树，课程通用。",
+            cat: "cat0",
+            course: "cs1",
+            offering: "",
+            use: "期中试卷",
+            source: "file",
+            file: "期中模拟试卷.pdf",
+            url: "",
+            code: "",
+            status: "草稿",
+          },
+        ],
+      };
+      const award = seed.topics[0];
+      Object.assign(award, {
+        body: "本示例以学院通知为依据，展示学生查询评优资格与材料的方式。具体条件以所在学院发布的正式通知为准。",
+        scope: "示例信息工程学院本科生",
+        year: "2026–2027 学年（示例）",
+        source: "示例学院学生工作办公室 ·《评优说明样例》",
+        date: "2026-11-20",
+        published: true,
+      });
+      award.live = structuredClone(award);
+      const storageKey = "liyuanci-learning-admin-prototype-v2-2";
+      let data;
+      try {
+        data = JSON.parse(localStorage.getItem(storageKey));
+      } catch {
+        /* 文件预览可使用当前页内存。 */
+      }
+      if (!data || !Object.keys(seed).every((k) => Array.isArray(data[k])))
+        data = structuredClone(seed);
+      let page = "courses",
+        query = "",
+        courseFilter = "",
+        teacherFilter = "",
+        categoryFilter = "",
+        collegeFilter = "",
+        filter = "",
+        editing = null;
+      const get = (key, id) => data[key].find((row) => row.id === id);
+      const label = (key, id) => get(key, id)?.name ?? "待补充";
+      function stop(message) {
+        throw new Error(message);
+      }
+      function persist(message) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(data));
+        } catch {
+          message += "（本次预览内有效）";
+        }
+        render();
+        $("#notice").textContent = message;
+      }
+      function opt(value, text, selected) {
+        return (
+          '<option value="' +
+          esc(value) +
+          '"' +
+          (String(value) === String(selected) ? " selected" : "") +
+          ">" +
+          esc(text) +
+          "</option>"
+        );
+      }
+      function options(values, selected) {
+        return values.map((v) => opt(v, v, selected)).join("");
+      }
+      function refs(key, selected, predicate = () => true) {
+        return data[key]
+          .filter(predicate)
+          .map((r) => opt(r.id, r.name, selected))
+          .join("");
+      }
+      function select(name, title, content) {
+        return (
+          "<label>" +
+          esc(title) +
+          '<select name="' +
+          name +
+          '">' +
+          content +
+          "</select></label>"
+        );
+      }
+      function input(name, title, value = "", attributes = "") {
+        return (
+          "<label>" +
+          esc(title) +
+          '<input name="' +
+          name +
+          '" value="' +
+          esc(value) +
+          '" ' +
+          attributes +
+          "></label>"
+        );
+      }
+      function textarea(name, title, value) {
+        return (
+          "<label>" +
+          esc(title) +
+          '<textarea name="' +
+          name +
+          '" rows="3">' +
+          esc(value) +
+          "</textarea></label>"
+        );
+      }
+      function action(act, id, title) {
+        return (
+          '<button type="button" class="link" data-act="' +
+          act +
+          '" data-id="' +
+          esc(id) +
+          '">' +
+          esc(title) +
+          "</button>"
+        );
+      }
+      function badge(value, kind = "") {
+        return '<span class="pill ' + kind + '">' + esc(value) + "</span>";
+      }
+      function cells(...parts) {
+        return (
+          "<tr>" +
+          parts
+            .map(
+              (part, i) =>
+                "<td" +
+                (i === parts.length - 1 ? ' class="actions"' : "") +
+                ">" +
+                part +
+                "</td>",
+            )
+            .join("") +
+          "</tr>"
+        );
+      }
+      function table(head, rows) {
+        return (
+          '<div class="scroll" tabindex="0" aria-label="查询结果"><table><thead><tr>' +
+          head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows.join("") +
+          "</tbody></table>" +
+          (rows.length ? "" : '<p class="empty">暂无符合条件的记录</p>') +
+          "</div>"
+        );
+      }
+      function courseName(id) {
+        return label("courses", id);
+      }
+      function teacherName(id) {
+        const t = get("teachers", id);
+        return t ? t.name + " · " + label("colleges", t.college) : "待补充";
+      }
+      function assigned(row) {
+        if (row.cat !== "cat0") return "非课程资料";
+        const o = get("offerings", row.offering);
+        return (
+          courseName(row.course) +
+          " · " +
+          (o ? teacherName(o.teacher) : "课程通用") +
+          " · " +
+          row.use
+        );
+      }
+      function week(n) {
+        return n === "" ? "待补充" : n + " 周";
+      }
+      function renderDirectory() {
+        const college = get("colleges", collegeFilter);
+        const all = [
+          { id: "", name: "全部学院", enabled: true },
+          ...data.colleges,
+        ];
+        const list = all
+          .map((item) => {
+            const count = data.teachers.filter(
+              (t) => !item.id || t.college === item.id,
+            ).length;
+            const select =
+              '<button type="button" data-act="select-college" data-id="' +
+              esc(item.id) +
+              '" aria-pressed="' +
+              (item.id === collegeFilter) +
+              '"><span>' +
+              esc(item.name) +
+              (item.enabled ? "" : " " + badge("停用")) +
+              "</span><small>" +
+              count +
+              " 人</small></button>";
+            const edit = item.id
+              ? '<button type="button" class="link" data-act="edit-college" data-id="' +
+                esc(item.id) +
+                '" aria-label="' +
+                esc("编辑学院 " + item.name) +
+                '">编辑</button>'
+              : "";
+            return '<div class="college-row">' + select + edit + "</div>";
+          })
+          .join("");
+        const heading = college ? college.name + " · 教师" : "全部教师";
+        $("#workspace").innerHTML =
+          '<div class="directory"><section class="panel" aria-labelledby="college-heading"><div class="subhead"><h2 id="college-heading">学院名录</h2><button type="button" data-act="new-college">新建学院</button></div><div class="college-list">' +
+          list +
+          "</div></section>" +
+          '<section class="panel" aria-labelledby="teacher-heading"><div class="subhead"><h2 id="teacher-heading">' +
+          esc(heading) +
+          '</h2><button type="button" class="primary" data-act="new-teacher"' +
+          (college && !college.enabled ? " disabled" : "") +
+          ">新建教师</button></div>" +
+          '<div class="filters">' +
+          input("search", "教师姓名", query, 'placeholder="输入教师姓名"') +
+          '<button type="button" data-act="clear">清除筛选</button></div><div class="result"><h2>教师列表</h2><small id="count"></small></div><div id="rows"></div></section></div>';
+      }
+      function render() {
+        let group = "";
+        $("#nav").innerHTML = Object.entries(pages)
+          .map(([key, [g, title]]) => {
+            const section = g === group ? "" : "<h2>" + esc(g) + "</h2>";
+            group = g;
+            return (
+              section +
+              '<button type="button" data-page="' +
+              key +
+              '"' +
+              (key === page ? ' aria-current="page"' : "") +
+              ">" +
+              esc(title) +
+              "</button>"
+            );
+          })
+          .join("");
+        const [g, title, intro] = pages[page];
+        $("#trail").textContent = g + " / " + title;
+        $("#heading").textContent = title;
+        $("#intro").textContent = intro;
+        $("#create").hidden = ["teachers", "topics", "shortcuts"].includes(
+          page,
+        );
+        $("#create").textContent = "新建" + typeNames[page];
+        if (page === "teachers") {
+          renderDirectory();
+          renderRows();
+          return;
+        }
+        const choices =
+          page === "courses"
+            ? courseTypes
+            : page === "resources"
+              ? statuses
+              : [];
+        let filters = input(
+          "search",
+          "关键词",
+          query,
+          'placeholder="输入名称查询"',
+        );
+        if (choices.length)
+          filters += select(
+            "filter",
+            page === "resources" ? "资料状态" : "课程类型",
+            opt("", "全部", filter) + options(choices, filter),
+          );
+        if (page === "offerings")
+          filters += select(
+            "course-filter",
+            "课程",
+            opt("", "全部课程", courseFilter) + refs("courses", courseFilter),
+          );
+        if (page === "courses")
+          filters += select(
+            "teacher-filter",
+            "开课教师",
+            opt("", "全部教师", teacherFilter) +
+              data.teachers
+                .map((t) => opt(t.id, teacherName(t.id), teacherFilter))
+                .join(""),
+          );
+        if (page === "resources")
+          filters += select(
+            "category-filter",
+            "资料分类",
+            opt("", "全部分类", categoryFilter) +
+              refs("categories", categoryFilter),
+          );
+        $("#workspace").innerHTML =
+          '<section class="panel"><div class="filters">' +
+          filters +
+          '<button type="button" data-act="clear">清除筛选</button></div><div class="result"><h2>查询结果</h2><small id="count"></small></div><div id="rows"></div></section>';
+        renderRows();
+      }
+      function renderRows() {
+        let heads, rows;
+        const match = (...values) =>
+          values.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+        if (page === "courses") {
+          heads = ["课程名称", "类型", "开课教师", "资料数", "操作"];
+          rows = data.courses
+            .filter(
+              (r) =>
+                match(r.name) &&
+                (!filter || r.kind === filter) &&
+                (!teacherFilter ||
+                  data.offerings.some(
+                    (o) => o.course === r.id && o.teacher === teacherFilter,
+                  )),
+            )
+            .map((r) => {
+              const all = data.offerings.filter((o) => o.course === r.id);
+              return cells(
+                "<strong>" +
+                  esc(r.name) +
+                  "</strong>" +
+                  (r.enabled ? "" : " " + badge("停用")),
+                esc(r.kind),
+                esc(
+                  all.map((o) => label("teachers", o.teacher)).join("、") ||
+                    "待补充",
+                ),
+                data.resources.filter((i) => i.course === r.id).length,
+                action("open-offers", r.id, "管理开课") +
+                  " " +
+                  action("edit", r.id, "编辑"),
+              );
+            });
+        } else if (page === "teachers") {
+          heads = ["教师姓名", "所属学院", "开课数", "操作"];
+          rows = data.teachers
+            .filter(
+              (r) =>
+                (!collegeFilter || r.college === collegeFilter) &&
+                match(r.name),
+            )
+            .map((r) =>
+              cells(
+                "<strong>" +
+                  esc(r.name) +
+                  "</strong>" +
+                  (!r.enabled ? " " + badge("停用") : ""),
+                esc(label("colleges", r.college)),
+                data.offerings.filter((o) => o.teacher === r.id).length,
+                action("edit", r.id, "编辑"),
+              ),
+            );
+        } else if (page === "offerings") {
+          heads = [
+            "课程 / 教师",
+            "上课风格",
+            "平时 / 考试 / 论文 / 实验",
+            "课室 / 实验",
+            "操作",
+          ];
+          rows = data.offerings
+            .filter(
+              (r) =>
+                (!courseFilter || r.course === courseFilter) &&
+                match(courseName(r.course), teacherName(r.teacher)),
+            )
+            .map((r) =>
+              cells(
+                "<strong>" +
+                  esc(courseName(r.course)) +
+                  "</strong>" +
+                  (r.enabled ? "" : " " + badge("停用")) +
+                  "<small>" +
+                  esc(teacherName(r.teacher)) +
+                  "</small>",
+                esc(r.style || "待补充"),
+                r.scores
+                  ? esc(r.scores.join("% / ") + "%")
+                  : badge("计分待补充", "wait"),
+                esc(week(r.weeks) + " / " + week(r.lab)),
+                action("edit", r.id, "编辑"),
+              ),
+            );
+        } else if (page === "resources") {
+          heads = ["资料名称", "分类 / 归属", "资料来源", "状态", "操作"];
+          rows = data.resources
+            .filter(
+              (r) =>
+                match(
+                  r.name,
+                  r.desc,
+                  assigned(r),
+                  label("categories", r.cat),
+                ) &&
+                (!filter || r.status === filter) &&
+                (!categoryFilter || r.cat === categoryFilter),
+            )
+            .map((r) =>
+              cells(
+                "<strong>" + esc(r.name) + "</strong>",
+                "<strong>" +
+                  esc(label("categories", r.cat)) +
+                  "</strong><small>" +
+                  esc(assigned(r)) +
+                  "</small>",
+                r.source === "file" ? "文件" : "外部链接",
+                badge(r.status, r.status === "已上架" ? "on" : ""),
+                r.status === "已上架"
+                  ? action("offline", r.id, "下架")
+                  : action("edit", r.id, "编辑") +
+                      " " +
+                      action("publish", r.id, "上架"),
+              ),
+            );
+        } else if (page === "categories") {
+          heads = ["资料分类", "排序", "状态", "资料数", "入口引用", "操作"];
+          rows = data.categories
+            .filter((r) => match(r.name))
+            .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+            .map((r) =>
+              cells(
+                esc(r.name),
+                r.order,
+                badge(r.enabled ? "启用" : "停用", r.enabled ? "on" : ""),
+                data.resources.filter((i) => i.cat === r.id).length,
+                esc(
+                  [...data.topics, ...data.shortcuts]
+                    .filter((x) => x.cats.includes(r.id))
+                    .map((x) => x.name)
+                    .join("、") || "—",
+                ),
+                action("edit", r.id, "编辑"),
+              ),
+            );
+        } else {
+          const isTopic = page === "topics";
+          heads = isTopic
+            ? ["专题入口", "分类范围", "已上架资料", "资格说明", "操作"]
+            : ["快捷分区", "分类范围", "已上架资料", "操作"];
+          rows = data[page]
+            .filter((r) => match(r.name))
+            .map((r) => {
+              const cols = [
+                esc(r.name),
+                esc(r.cats.map((cat) => label("categories", cat)).join("、")),
+                data.resources.filter(
+                  (i) => r.cats.includes(i.cat) && i.status === "已上架",
+                ).length,
+              ];
+              if (isTopic)
+                cols.push(
+                  r.qualified
+                    ? badge(
+                        r.published ? "已发布" : "待补充",
+                        r.published ? "on" : "wait",
+                      )
+                    : "—",
+                );
+              let actions = action("edit", r.id, "编辑");
+              if (isTopic && r.qualified)
+                actions +=
+                  " " +
+                  action("issue", r.id, "预览并发布") +
+                  (r.published
+                    ? " " + action("withdraw", r.id, "撤下说明")
+                    : "");
+              return cells(...cols, actions);
+            });
+        }
+        $("#rows").innerHTML = table(heads, rows);
+        $("#count").textContent = "共 " + rows.length + " 条";
+      }
+      function go(key) {
+        page = key;
+        query = "";
+        filter = "";
+        courseFilter = "";
+        teacherFilter = "";
+        categoryFilter = "";
+        collegeFilter = "";
+        $("#notice").textContent = "";
+        render();
+      }
+      function offerFields(r) {
+        return (
+          '<div class="two">' +
+          select(
+            "course",
+            "课程",
+            refs(
+              "courses",
+              r.course || courseFilter,
+              (c) => c.enabled || c.id === r.course,
+            ),
+          ) +
+          select(
+            "teacher",
+            "开课教师",
+            data.teachers
+              .filter((t) => t.enabled || t.id === r.teacher)
+              .map((t) => opt(t.id, teacherName(t.id), r.teacher))
+              .join(""),
+          ) +
+          "</div>" +
+          select(
+            "style",
+            "上课风格",
+            opt("", "待补充", r.style) + options(styles, r.style),
+          ) +
+          '<div class="two">' +
+          input(
+            "weeks",
+            "课室周数",
+            r.weeks,
+            'type="number" min="0" step="1" placeholder="待补充"',
+          ) +
+          input(
+            "lab",
+            "实验周数",
+            r.lab,
+            'type="number" min="0" step="1" placeholder="待补充"',
+          ) +
+          "</div>" +
+          "<fieldset><legend>计分占比</legend>" +
+          select(
+            "mode",
+            "录入方式",
+            opt("unknown", "待补充", r.scores ? "known" : "unknown") +
+              opt("known", "已知占比", r.scores ? "known" : "unknown"),
+          ) +
+          '<div id="scores" class="scores">' +
+          ["平时分", "考试", "论文", "实验"]
+            .map((s, i) =>
+              input(
+                "score" + i,
+                s + "（%）",
+                r.scores?.[i] ?? "",
+                'type="number" min="0" max="100" step="1"',
+              ),
+            )
+            .join("") +
+          '</div><p id="score-hint" class="hint" role="status"></p></fieldset>'
+        );
+      }
+      function scoreHint() {
+        const unknown = $('[name="mode"]').value === "unknown";
+        $("#scores").hidden = unknown;
+        const values = [...$("#scores").querySelectorAll("input")];
+        values.forEach((v) => {
+          v.disabled = unknown;
+        });
+        const complete = values.every((v) => v.value !== ""),
+          total = values.reduce((sum, v) => sum + Number(v.value), 0);
+        $("#score-hint").textContent = unknown
+          ? "学生端显示“计分待补充”。"
+          : "当前合计 " +
+            total +
+            "%" +
+            (complete && total === 100
+              ? "，可以保存。"
+              : "，四项须分别填写，合计须为 100%。");
+        $("#score-hint").className = unknown
+          ? "hint"
+          : complete && total === 100
+            ? "good"
+            : "error";
+      }
+      function resourceFields(r) {
+        const category = r.cat || "cat0";
+        return (
+          input("name", "资料标题", r.name, 'required maxlength="100"') +
+          textarea("desc", "简介", r.desc) +
+          select(
+            "cat",
+            "资料分类",
+            refs("categories", category, (c) => c.enabled),
+          ) +
+          '<div id="binding"></div>' +
+          select(
+            "source",
+            "资料来源",
+            opt("link", "外部链接", r.source || "link") +
+              opt("file", "上传文件", r.source),
+          ) +
+          '<div id="source-fields"></div>'
+        );
+      }
+      function bindFields(
+        selectedCourse,
+        selectedScope,
+        selectedOffer,
+        selectedUse,
+      ) {
+        if ($('[name="cat"]').value !== "cat0") {
+          $("#binding").innerHTML =
+            '<p class="hint">归属为非课程资料，将按所选分类出现在广场及相应专题。</p>';
+          return;
+        }
+        const valid = (c) => c.enabled || c.id === selectedCourse;
+        const c = selectedCourse || data.courses.find(valid)?.id || "",
+          optionsForCourse = data.offerings.filter(
+            (o) => o.course === c && (o.enabled || o.id === selectedOffer),
+          );
+        let body =
+          '<div class="two">' +
+          select("course", "所属课程", refs("courses", c, valid)) +
+          select(
+            "scope",
+            "适用范围",
+            opt("course", "课程通用", selectedScope) +
+              opt("specific", "指定开课", selectedScope),
+          ) +
+          "</div>";
+        if (selectedScope === "specific") {
+          body += select(
+            "offering",
+            "开课教师",
+            opt("", "请选择该课程的开课教师", selectedOffer) +
+              optionsForCourse
+                .map((o) => opt(o.id, teacherName(o.teacher), selectedOffer))
+                .join(""),
+          );
+        }
+        $("#binding").innerHTML =
+          '<fieldset style="display:grid;gap:12px"><legend>课程归属</legend>' +
+          body +
+          select("use", "资料用途", options(uses, selectedUse || "课件")) +
+          "</fieldset>";
+      }
+      function sourceFields(r) {
+        $("#source-fields").innerHTML =
+          $('[name="source"]').value === "link"
+            ? '<div class="two">' +
+              input(
+                "url",
+                "下载链接",
+                r.url,
+                'type="url" required placeholder="https://…"',
+              ) +
+              input("code", "提取码（选填）", r.code, 'maxlength="64"') +
+              "</div>"
+            : '<label>资料文件（最大 20 MiB）<input type="file" name="file" accept=".pdf,.txt,.csv,.png,.jpg,.jpeg,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx"></label><small>' +
+              esc(r.file ? "当前文件：" + r.file : "请选择文件。") +
+              " 原型仅记录文件名。</small>";
+      }
+      function mappingFields(r) {
+        let body =
+          '<fieldset><legend>关联分类（取并集）</legend><div class="checks">' +
+          data.categories
+            .filter((c) => c.enabled)
+            .map(
+              (c) =>
+                '<label><input type="checkbox" name="cats" value="' +
+                esc(c.id) +
+                '" ' +
+                (r.cats.includes(c.id) ? "checked" : "") +
+                ">" +
+                esc(c.name) +
+                "</label>",
+            )
+            .join("") +
+          "</div></fieldset>";
+        if (r.qualified)
+          body +=
+            textarea("body", "资格说明正文", r.body) +
+            input("source", "来源单位与文件名称", r.source) +
+            input(
+              "sourceUrl",
+              "正式通知地址（选填）",
+              r.sourceUrl,
+              'type="url"',
+            ) +
+            '<div class="two">' +
+            input("scope", "适用范围", r.scope) +
+            input("year", "适用学年", r.year) +
+            "</div>" +
+            input("date", "依据更新日期", r.date, 'type="date"') +
+            '<p class="hint">保存说明草稿后，在列表中预览并发布。在此期间学生继续看到已发布的说明。</p>';
+        body += '<p class="hint">学生列表仅显示所选分类中已上架的资料。</p>';
+        return body;
+      }
+      function openEditor(id, kind = "edit", collection = page) {
+        const r = get(collection, id) || {};
+        editing = { id, kind, collection };
+        let body = "",
+          verb = "保存";
+        if (kind === "offline") {
+          body =
+            input("reason", "下架理由", "", 'required maxlength="500"') +
+            '<p class="hint">下架后学生无法查看这份资料，可继续编辑并显式重新上架。</p>';
+          verb = "确认下架";
+        } else if (kind === "publish") {
+          body = "<p>将「" + esc(r.name) + "」上架到对应的资料列表。</p>";
+          verb = "确认上架";
+        } else if (collection === "courses")
+          body =
+            input("name", "课程名称", r.name, "required") +
+            select("kind", "课程类型", options(courseTypes, r.kind));
+        else if (collection === "colleges")
+          body = input("name", "学院名称", r.name, "required");
+        else if (collection === "teachers")
+          body =
+            input("name", "教师姓名", r.name, "required") +
+            select(
+              "college",
+              "所属学院",
+              opt("", "请选择学院", r.college || collegeFilter) +
+                refs(
+                  "colleges",
+                  r.college || collegeFilter,
+                  (c) => c.enabled || r.college === c.id,
+                ),
+            );
+        else if (collection === "offerings") body = offerFields(r);
+        else if (collection === "resources") {
+          body = resourceFields(r);
+          verb = id ? "保存修改" : "保存草稿";
+        } else if (collection === "categories")
+          body =
+            input("name", "分类名称", r.name, 'required maxlength="30"') +
+            input(
+              "order",
+              "排序（数字小者优先）",
+              r.order ?? 0,
+              'type="number" required min="0" max="9999" step="1"',
+            );
+        else if (kind === "issue") {
+          body =
+            "<p><strong>" +
+            esc(r.name) +
+            "</strong></p><p>" +
+            esc(r.body || "说明待补充") +
+            '</p><p class="hint">' +
+            esc(
+              [r.scope, r.year, r.source, r.sourceUrl, r.date]
+                .filter(Boolean)
+                .join(" · "),
+            ) +
+            "</p>";
+          verb = "确认发布";
+        } else if (kind === "withdraw") {
+          body =
+            "<p>撤下「" +
+            esc(r.name) +
+            "」后，学生将看到“资格说明待补充”，仍可查看关联的已上架资料。</p>";
+          verb = "确认撤下";
+        } else body = mappingFields(r);
+        if (
+          kind === "edit" &&
+          [
+            "categories",
+            "colleges",
+            "courses",
+            "teachers",
+            "offerings",
+          ].includes(collection)
+        )
+          body += select(
+            "enabled",
+            "状态",
+            opt("true", "启用", String(r.enabled ?? true)) +
+              opt("false", "停用", String(r.enabled ?? true)),
+          );
+        if (kind === "edit" && r.qualified) verb = "保存草稿";
+        $("#edit-title").textContent =
+          kind === "issue"
+            ? "预览资格说明"
+            : kind === "withdraw"
+              ? "撤下资格说明"
+              : kind === "offline"
+                ? "下架资料"
+                : kind === "publish"
+                  ? "上架资料"
+                  : (id ? "编辑" : "新建") +
+                    typeNames[collection] +
+                    (id && ["topics", "shortcuts"].includes(collection)
+                      ? " · " + r.name
+                      : "");
+        $("#fields").innerHTML = body;
+        $("#form-error").textContent = "";
+        $("#save").textContent = verb;
+        if (kind === "edit" && collection === "offerings") scoreHint();
+        if (kind === "edit" && collection === "resources") {
+          bindFields(
+            r.course,
+            r.offering ? "specific" : "course",
+            r.offering,
+            r.use,
+          );
+          sourceFields(r);
+        }
+        $("#editor").showModal();
+      }
+      function save(event) {
+        event.preventDefault();
+        const collection = editing.collection;
+        const f = new FormData($("#edit-form")),
+          v = (n) => String(f.get(n) ?? "").trim(),
+          current = get(collection, editing.id),
+          next = {
+            ...current,
+            id: editing.id || "p" + Math.random().toString(36).slice(2),
+          };
+        try {
+          if (editing.kind === "offline") {
+            if (!v("reason")) stop("请填写下架理由。");
+            next.status = "已下架";
+          } else if (editing.kind === "publish") {
+            if (!get("categories", current.cat)?.enabled)
+              stop("启用当前分类后才能上架。");
+            if (current.course && !get("courses", current.course)?.enabled)
+              stop("课程已停用，请调整归属。");
+            const o = get("offerings", current.offering);
+            if (
+              current.offering &&
+              (!o?.enabled || !get("teachers", o.teacher)?.enabled)
+            )
+              stop("开课或教师已停用，请调整归属。");
+            next.status = "已上架";
+          } else if (editing.kind === "issue") {
+            if (
+              ["body", "source", "scope", "year", "date"].some(
+                (k) => !current[k],
+              )
+            )
+              stop(
+                "发布前请先编辑并补全正文、来源、适用范围、适用学年和依据更新日期。",
+              );
+            next.published = true;
+            next.live = Object.fromEntries(
+              ["body", "source", "sourceUrl", "scope", "year", "date"].map(
+                (k) => [k, current[k]],
+              ),
+            );
+          } else if (editing.kind === "withdraw") {
+            next.published = false;
+            next.live = null;
+          } else if (["colleges", "courses", "teachers"].includes(collection)) {
+            if (!v("name")) stop("请填写名称。");
+            next.name = v("name");
+            if (collection === "courses") next.kind = v("kind");
+            if (collection === "teachers") {
+              next.college = v("college");
+              if (
+                !next.college ||
+                (v("enabled") === "true" &&
+                  !get("colleges", next.college)?.enabled)
+              )
+                stop("请选择启用的学院。");
+            }
+          } else if (collection === "offerings") {
+            Object.assign(next, {
+              course: v("course"),
+              teacher: v("teacher"),
+              style: v("style"),
+              weeks: v("weeks"),
+              lab: v("lab"),
+              scores: null,
+            });
+            if (!next.course || !next.teacher) stop("请先维护课程和教师。");
+            if (
+              v("enabled") === "true" &&
+              (!get("courses", next.course)?.enabled ||
+                !get("teachers", next.teacher)?.enabled)
+            )
+              stop("启用开课前须先启用课程及教师。");
+            if (
+              data.offerings.some(
+                (o) =>
+                  o.id !== next.id &&
+                  o.course === next.course &&
+                  o.teacher === next.teacher,
+              )
+            )
+              stop("该教师已在这门课程下开课，请打开已有记录。");
+            if (
+              current &&
+              (next.course !== current.course ||
+                next.teacher !== current.teacher) &&
+              data.resources.some((r) => r.offering === next.id)
+            )
+              stop("已被专属资料引用，请先调整资料归属再更换课程或教师。");
+            if (v("mode") === "known") {
+              const values = [0, 1, 2, 3].map((i) => v("score" + i));
+              if (
+                values.some(
+                  (i) =>
+                    i === "" ||
+                    !Number.isInteger(Number(i)) ||
+                    Number(i) < 0 ||
+                    Number(i) > 100,
+                ) ||
+                values.reduce((a, i) => a + Number(i), 0) !== 100
+              )
+                stop("请填写四项 0–100 的整数占比，合计须为 100%。");
+              next.scores = values.map(Number);
+            }
+          } else if (collection === "categories") {
+            next.name = v("name");
+            next.enabled = v("enabled") === "true";
+            next.order = Number(v("order"));
+            if (!next.name) stop("请填写分类名称。");
+            if (
+              data.categories.some(
+                (c) =>
+                  c.id !== next.id &&
+                  c.name.toLowerCase() === next.name.toLowerCase(),
+              )
+            )
+              stop("已存在相同分类名称。");
+            if (
+              !next.enabled &&
+              (data.resources.some((r) => r.cat === next.id) ||
+                [...data.shortcuts, ...data.topics].some((x) =>
+                  x.cats.includes(next.id),
+                ))
+            )
+              stop("分类仍被资料或入口引用，请先调整关联。");
+          } else if (collection === "resources") {
+            if (current?.status === "已上架") stop("请先下架再编辑。");
+            if (!v("name") || !get("categories", v("cat"))?.enabled)
+              stop("请填写资料标题并选择启用的分类。");
+            Object.assign(next, {
+              name: v("name"),
+              desc: v("desc"),
+              cat: v("cat"),
+              course: "",
+              offering: "",
+              use: "",
+              source: v("source"),
+              url: "",
+              code: "",
+              file: "",
+              status: current?.status || "草稿",
+            });
+            if (next.cat === "cat0") {
+              next.course = v("course");
+              next.use = v("use");
+              next.offering = v("scope") === "specific" ? v("offering") : "";
+              if (!get("courses", next.course) || !uses.includes(next.use))
+                stop("请核对所属课程和资料用途。");
+              if (
+                v("scope") === "specific" &&
+                get("offerings", next.offering)?.course !== next.course
+              )
+                stop("请选择当前课程下的开课教师。");
+            }
+            if (next.source === "file") {
+              const file = f.get("file");
+              if (
+                file?.name &&
+                (file.size === 0 || file.size > 20 * 1024 * 1024)
+              )
+                stop("请选择大于 0 且不超过 20 MiB 的文件。");
+              next.file = file?.name || current?.file || "";
+              if (!next.file) stop("请选择资料文件。");
+            } else {
+              if (!/^https?:\/\//i.test(v("url")))
+                stop("请填写 HTTP 或 HTTPS 下载链接。");
+              next.url = v("url");
+              next.code = v("code");
+            }
+          } else {
+            next.cats = f.getAll("cats");
+            if (!next.cats.length) stop("至少选择一个启用的分类。");
+            if (current.qualified) {
+              for (const key of [
+                "body",
+                "source",
+                "sourceUrl",
+                "scope",
+                "year",
+                "date",
+              ])
+                next[key] = v(key);
+            }
+          }
+          if (
+            ["colleges", "courses", "teachers", "offerings"].includes(
+              collection,
+            )
+          ) {
+            next.enabled = v("enabled") === "true";
+            if (!next.enabled) {
+              if (
+                collection === "colleges" &&
+                data.teachers.some((t) => t.enabled && t.college === next.id)
+              )
+                stop("学院仍有启用的教师，请先调整教师名录。");
+              if (
+                collection === "courses" &&
+                data.offerings.some((o) => o.enabled && o.course === next.id)
+              )
+                stop("课程仍有启用的开课，请先停用相应开课。");
+              if (
+                collection === "teachers" &&
+                data.offerings.some((o) => o.enabled && o.teacher === next.id)
+              )
+                stop("教师仍有启用的开课，请先停用相应开课。");
+              if (
+                data.resources.some(
+                  (r) =>
+                    r.status === "已上架" &&
+                    ((collection === "courses" && r.course === next.id) ||
+                      (collection === "offerings" && r.offering === next.id)),
+                )
+              )
+                stop("仍有已上架资料引用当前记录，请先下架或调整归属。");
+            }
+          }
+          if (current) Object.assign(current, next);
+          else data[collection].push(next);
+          if (collection === "colleges" && !current) {
+            collegeFilter = next.id;
+            query = "";
+          }
+          $("#editor").close();
+          persist("已保存本地示例。");
+        } catch (error) {
+          $("#form-error").textContent = error.message;
+        }
+      }
+      $("#nav").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-page]");
+        if (b) go(b.dataset.page);
+      });
+      $("#workspace").addEventListener("input", (e) => {
+        if (e.target.name === "search") {
+          query = e.target.value;
+          renderRows();
+        }
+      });
+      $("#workspace").addEventListener("change", (e) => {
+        if (e.target.name === "course-filter") courseFilter = e.target.value;
+        if (e.target.name === "teacher-filter") teacherFilter = e.target.value;
+        if (e.target.name === "category-filter")
+          categoryFilter = e.target.value;
+        if (e.target.name === "filter") filter = e.target.value;
+        renderRows();
+      });
+      $("#workspace").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-act]");
+        if (!b) return;
+        const { act, id } = b.dataset;
+        if (act === "select-college") {
+          collegeFilter = id;
+          renderDirectory();
+          renderRows();
+          return;
+        }
+        if (act === "new-college" || act === "edit-college") {
+          openEditor(id || null, "edit", "colleges");
+          return;
+        }
+        if (act === "new-teacher") {
+          openEditor(null);
+          return;
+        }
+        if (act === "clear") {
+          go(page);
+          return;
+        }
+        if (act === "open-offers") {
+          go("offerings");
+          courseFilter = id;
+          render();
+          return;
+        }
+        openEditor(id, act);
+      });
+      $("#create").addEventListener("click", () => openEditor(null));
+      $("#editor").addEventListener("click", (e) => {
+        if (e.target.closest("[data-close]")) $("#editor").close();
+      });
+      $("#edit-form").addEventListener("submit", save);
+      $("#fields").addEventListener("input", (e) => {
+        if (page === "offerings" && e.target.name.startsWith("score"))
+          scoreHint();
+      });
+      $("#fields").addEventListener("change", (e) => {
+        const key = e.target.name;
+        if (page === "offerings" && key === "mode") scoreHint();
+        if (page !== "resources") return;
+        if (key === "cat") bindFields("", "course", "", "");
+        if (key === "scope" || key === "course")
+          bindFields(
+            $('[name="course"]').value,
+            $('[name="scope"]').value,
+            "",
+            $('[name="use"]').value,
+          );
+        if (key === "source") sourceFields(get("resources", editing.id) || {});
+      });
+      render();
+    </script>
+  </body>
+</html>

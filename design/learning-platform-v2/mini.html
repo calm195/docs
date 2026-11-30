@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习平台与资料广场 · 小程序原型</title>
+<style>
+:root { --ink:#10223b; --sub:#586a79; --line:#dedfd9; --paper:#fbfaf6; --red:#ac3a2e; --red-bg:#fff0e9; --aqua:#17685c; --aqua-bg:#e3f0e9; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:#efeee8; font-synthesis:none; }
+* { box-sizing:border-box; } body { margin:0; } button,input,select { font:inherit; color:inherit; } button,select { cursor:pointer; } button { border:0; background:transparent; text-align:inherit; } button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #29716c; outline-offset:2px; }
+.hide { display:none!important; } .stage { width:min(100%,855px); margin:auto; padding:clamp(14px,3.8vh,40px) 24px; min-height:100dvh; display:grid; grid-template-columns:minmax(190px,295px) minmax(0,426px); align-items:center; justify-content:space-between; gap:48px; }
+.rail { max-width:260px; } .rail .brand { display:flex; gap:8px; align-items:center; font-weight:750; font-size:15px; } .seal { background:#df5945; border-radius:5px; width:10px; height:10px; transform:rotate(-25deg); } h1,h2,h3,p { margin:0; } .rail h1 { font-size:clamp(30px,3.4vw,44px); letter-spacing:-.045em; line-height:1.25; margin:22px 0 12px; } .rail p,.dim { color:var(--sub); } .rail p { font-size:14px; line-height:1.75; } .preview { margin-top:30px; padding-top:20px; border-top:1px solid #d1d3ca; display:flex; flex-direction:column; align-items:flex-start; gap:8px; } .preview label { font-size:13px; font-weight:650; } .preview select { padding:9px 32px 9px 10px; background:#fff; border:1px solid #c7ccc2; border-radius:8px; } .preview small { font-size:12px; line-height:1.6; color:var(--sub); }
+.phone { background:var(--paper); height:min(840px,92dvh); min-height:475px; border:1px solid #c6cbc4; border-radius:30px; overflow:hidden; box-shadow:0 16px 54px #26332416; display:flex; flex-direction:column; min-width:0; isolation:isolate; }
+.native { min-height:50px; border-bottom:1px solid var(--line); background:var(--paper); padding:0 18px; display:grid; grid-template-columns:76px 1fr 76px; align-items:center; text-align:center; font-size:15px; font-weight:680; } .back { justify-self:start; border-radius:8px; padding:7px 4px; color:var(--sub); font-size:13px; } .capsule { justify-self:end; border:1px solid #dadbd4; background:#fff; color:var(--ink); border-radius:16px; height:25px; width:60px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; letter-spacing:1px; }
+.content-viewport { position:relative; flex:1; min-height:0; } #scroll { overflow:auto; height:100%; scrollbar-width:thin; overscroll-behavior:contain; } #app { padding:16px 16px 24px; } .seg { display:grid;grid-template-columns:1fr 1fr;background:#eaece5;border-radius:13px;padding:4px;margin-bottom:18px; } .seg button { text-align:center; padding:9px 4px; border-radius:9px; font-size:14px; font-weight:650; color:var(--sub); } .seg [aria-pressed=true] { background:white; color:var(--ink); box-shadow:0 1px 5px #10223b13; }
+.hero { border-radius:16px; padding:20px; background:#e5efe6; position:relative; overflow:hidden; min-height:115px; display:flex; flex-direction:column; justify-content:center; margin-bottom:16px; } .hero h2,.hero p { position:relative; z-index:1; width:65%; } .hero h2 { font-size:25px; letter-spacing:-.05em; line-height:1.3; margin-bottom:7px; } .hero p { font-size:12px; line-height:1.7; color:#385b52; } .hero img { width:34%; position:absolute; right:6px; bottom:10px; mix-blend-mode:multiply; mask-image:linear-gradient(to right,transparent,#000 19%),linear-gradient(to bottom,transparent,#000 15%,#000 80%,transparent); mask-composite:intersect; pointer-events:none; }
+.block { margin-top:19px; } .section-title { font-size:17px; font-weight:750; line-height:1.4; } .group-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; } .meta,.hint { color:var(--sub);font-size:12px;line-height:1.6; } .cards,.about { background:#fff; border:1px solid var(--line); border-radius:13px; overflow:hidden; } .row { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; padding:13px 15px; border-bottom:1px solid #eaece6; } .cards .row:last-child { border-bottom:0; } .row:hover,.choice:hover { background:#f6f8f2; } .row-main { display:grid; gap:4px; min-width:0; } .row strong { font-size:15px;line-height:1.45;overflow-wrap:anywhere; } .arrow { font-size:18px; color:#768476; flex:none; } .topic-grid,.quick-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; } .quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .topic-card,.quick { border:1px solid var(--line); border-radius:11px; background:#fff; display:flex; align-items:center; justify-content:space-between; gap:4px; padding:12px 9px; font-size:13px; font-weight:650; } .quick.active { border-color:#729982; background:var(--aqua-bg); color:var(--aqua); } .topic-card .arrow,.quick .arrow { font-size:14px; } .search { display:flex; align-items:center; gap:5px; border:1px solid var(--line); background:#fff; border-radius:10px; padding:3px 4px 3px 10px; margin:9px 0; } .search input { min-width:0; flex:1; border:0; background:transparent; padding:9px 1px; font-size:14px; } .search button { font-size:13px; color:var(--aqua); padding:7px 8px; font-weight:650; }
+.filters { display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff; } .select-filter{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub);} .select-filter select{min-width:0;max-width:70%;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px;color:var(--ink);font-size:13px;}
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; } .chip { font-size:12px; border:1px solid var(--line); background:white; padding:6px 9px; border-radius:20px; min-height:32px; } .chip[aria-pressed=true] { border-color:#c98474; background:var(--red-bg); color:var(--red); font-weight:700; } .tag { display:inline-flex; align-items:center; width:max-content; border-radius:5px; padding:2px 6px; font-size:11px; background:var(--aqua-bg); color:var(--aqua); margin-bottom:5px; }
+.about { padding:16px; line-height:1.65; } .about h2 { font-size:22px; margin:0 0 4px; } .about p { font-size:14px;overflow-wrap:anywhere; } .about dl { font-size:13px;line-height:1.6; margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px; } dt { color:var(--sub); } dd { margin:0; } .score { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-top:10px; } .score div { background:#f0f5ed; border-radius:6px; padding:8px 0; text-align:center; } .score strong,.score small { display:block; } .score small { color:var(--sub); font-size:11px; } .pair { display:grid;grid-template-columns:1fr 1fr;gap:6px; } .choice { border:1px solid var(--line);border-radius:9px;padding:11px 10px;display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px;background:white; }
+.btn,.plain,.feedback { min-height:40px; border:1px solid var(--line); border-radius:9px; padding:8px 12px; background:white; font-size:13px;font-weight:650; text-align:center; } .btn { color:white;background:var(--aqua);border-color:var(--aqua); } button:disabled { opacity:.65;cursor:default; } .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .feedback[aria-pressed=true] { background:var(--aqua-bg); color:var(--aqua); border-color:#729982; } .empty { text-align:center; background:#f2f4ec; border-radius:12px; padding:25px 14px; } .empty h3 {font-size:16px;margin-bottom:5px;} .empty p {font-size:13px;line-height:1.6;color:var(--sub);} .empty button { margin-top:12px; } .notice { font-size:13px; line-height:1.6; color:var(--aqua); background:var(--aqua-bg); border-radius:8px; margin-top:10px; padding:8px 10px; }
+#scroll.has-fab #app { padding-bottom:82px; }
+.post-fab { position:absolute; right:16px; bottom:14px; width:50px; height:50px; border-radius:50%; background:var(--aqua); color:#fff; display:grid; place-items:center; font-size:32px; font-weight:400; line-height:1; box-shadow:0 4px 14px #133a303b; }
+.post-fab:hover { background:#10594f; }
+.row-valid { width:max-content; color:var(--aqua); font-size:12px; font-weight:650; font-variant-numeric:tabular-nums; }
+.votes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:8px 0; }
+.votes.styles { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.votes button { display:flex; align-items:center; justify-content:space-between; gap:4px; min-width:0; padding:8px; }
+.votes .tally { font-variant-numeric:tabular-nums; font-weight:750; }
+.phone {position:relative;}
+.sheet-mask { position:absolute; inset:0; z-index:4; display:flex; align-items:flex-end; background:#14251f59; }
+.sheet { background:#fff; width:100%; border-radius:18px 18px 0 0; padding:20px 18px max(20px,env(safe-area-inset-bottom)); box-shadow:0 -10px 32px #10223b14; }
+.sheet h2 { font-size:18px; margin-bottom:5px; } .sheet p { font-size:14px; line-height:1.65; margin:5px 0; color:var(--sub); } .sheet .plain { margin-top:12px; width:100%; }
+.tabbar { display:flex; justify-content:space-around; border-top:1px solid var(--line); background:#fff; padding:8px 0 max(8px,env(safe-area-inset-bottom)); flex:none; } .tabbar span { display:grid; gap:2px; text-align:center; color:#77828a; font-size:10px; } .tabbar b { font-size:15px;line-height:1; } .tabbar .current { color:var(--red);font-weight:700; } .textbtn { font-size:12px; color:var(--aqua);padding:5px;font-weight:650; }
+@media(max-width:680px){ .stage{display:flex;flex-direction:column;gap:0;padding:0;min-height:100dvh;} .rail{max-width:none;width:100%;background:#e7e9e0;display:flex;align-items:center;justify-content:space-between;padding:5px 12px;gap:8px;min-height:38px;} .rail h1,.rail .brand,.rail p,.preview small{display:none;} .rail::before{content:'小程序交互原型 · 演示数据';font-size:11px;color:var(--sub);} .preview{flex-direction:row;align-items:center;margin:0;padding:0;border:0;gap:5px;} .preview label{font-size:11px;} .preview select{font-size:11px;padding:3px;} .phone{width:100%;max-width:480px;height:calc(100dvh - 38px);min-height:0;border:0;border-radius:0;box-shadow:none;} .native{min-height:43px;} }
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="rail"><div class="brand"><i class="seal"></i>鲤愿池</div><h1>学习平台<br>与资料广场</h1><p>从一门课、一位老师或一个备考方向，找到对应的学习资料。</p><div class="preview"><label for="role">预览身份</label><select id="role"><option value="verified">已认证学生</option><option value="guest">游客</option><option value="unverified">未认证学生</option><option value="pending">认证待审核</option><option value="rejected">认证被驳回</option><option value="blocked">账号受限</option></select><small>小程序交互原型。课程、教师、政策及文件均为演示数据。</small></div></aside>
+  <main class="phone" aria-label="小程序原型"><header class="native"><button class="back" data-action="back">‹ 返回</button><span id="title"></span><span class="capsule" aria-hidden="true">••• │ ◉</span></header><div class="content-viewport"><div id="scroll"><div id="app"></div></div><button type="button" data-action="contribute" class="post-fab hide" aria-label="资料投稿" title="资料投稿">+</button></div><nav id="tabs" class="tabbar" aria-label="小程序底栏示意"><span><b>⌂</b>首页</span><span><b>♡</b>心愿池</span><span><b>◌</b>悄悄话</span><span class="current"><b>▤</b>资料</span><span><b>♙</b>我的</span></nav><div class="sheet-mask hide" id="post-mask"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="post-title"><h2 id="post-title">资料投稿</h2><p>添加资料负责人微信，备注“资料投稿”。</p><p>投稿二维码暂未配置。</p><button class="plain" type="button" data-action="close-post">关闭</button></div></div></main>
+</div>
+<script>
+'use strict';
+// 课程 × 教师为一期的开课粒度。null 表示尚未录入，0 保留其实际业务含义。
+const courses = [
+  {id:'ds',name:'数据结构',type:'专业必修课',teachers:[
+    {id:'lin',name:'林澄',college:'信息工程学院',style:'平和',styleCounts:{严格:2,平和:7,放松:1},weeks:[12,4],scores:[30,50,0,20]},
+    {id:'zhou',name:'周宁',college:'信息工程学院',style:'严格',styleCounts:{严格:6,平和:1,放松:0},weeks:[16,0],scores:null}
+  ]},
+  {id:'writing',name:'大学写作',type:'通选课',teachers:[{id:'wen',name:'文可',college:'人文学院',style:'放松',styleCounts:{严格:0,平和:1,放松:4},weeks:[12,null],scores:[40,0,60,0]}]},
+  {id:'visual',name:'信息可视化',type:'专业选修课',teachers:[]},
+  {id:'algorithms',name:'算法基础',type:'专业必修课',teachers:[{id:'lin',name:'林澄',college:'信息工程学院',style:'严格',styleCounts:{},weeks:[10,2],scores:[20,60,0,20]}]}
+];
+const categories = [ ['course','课程'],['award-guide','评优资格'],['award-material','评优材料'],['recommend','保研资格'],['postgrad','考研资料'],['civil-national','国考'],['civil-local','省考'],['english','四六级'],['military','入伍'],['contest','学科竞赛'] ];
+const zones = [ {id:'english',name:'四六级',cats:['english']},{id:'graduate',name:'考研保研',cats:['recommend','postgrad']},{id:'civil',name:'考公',cats:['civil-national','civil-local']},{id:'military',name:'入伍',cats:['military']} ];
+const topics = [ {id:'award',name:'评优',leaves:[['award-guide','评优资格'],['award-docs','评优材料']]},{id:'graduate',name:'保研考研',leaves:[['recommend-guide','保研资格'],['postgrad-docs','考研资料']]},{id:'civil',name:'考公',leaves:[['national-docs','国考'],['local-docs','省考']]} ];
+const guides = {
+  'award-guide':{title:'评优资格',body:'本示例以学院通知为依据，展示学生查询评优资格与材料的方式。具体条件以所在学院发布的正式通知为准。',scope:'示例信息工程学院本科生',year:'2026–2027 学年（示例）',source:'示例学院学生工作办公室 ·《评优说明样例》',updated:'2026-11-20（示例）',cats:['award-guide']},
+  'recommend-guide':{title:'保研资格',cats:['recommend']}
+};
+const leafFilters = { 'award-docs':{cat:'award-material'},'postgrad-docs':{cat:'postgrad'},'national-docs':{cat:'civil-national'},'local-docs':{cat:'civil-local'} };
+// 课程资料以开课标识记录专属归属。空 teacher 表示所选课程下所有老师均适用。
+const materials = [
+  {id:'ds-notes',feedbackCounts:{有效:12,年代久远:2},title:'线性表与树 · 复习笔记',cat:'course',kind:'笔记',course:'ds',desc:'梳理线性表、栈与树的常见操作。'},
+  {id:'ds-slides',feedbackCounts:{有效:3},title:'数据结构课程课件',cat:'course',kind:'课件',course:'ds',desc:'课程通用的章节课件与知识提纲。'},
+  {id:'lin-lab',title:'链表实验讲义',cat:'course',kind:'课件',course:'ds',teacher:'lin',desc:'林澄老师开课使用的链表实现与课堂练习。'},
+  {id:'zhou-notes',title:'复杂度分析课堂笔记',cat:'course',kind:'笔记',course:'ds',teacher:'zhou',desc:'周宁老师开课的课堂笔记。'},
+  {id:'ds-mid',title:'期中模拟试卷',cat:'course',kind:'期中试卷',course:'ds',desc:'覆盖线性表与树，课程通用。'},
+  {id:'zhou-mid',title:'期中练习卷 · 周宁班',cat:'course',kind:'期中试卷',course:'ds',teacher:'zhou',desc:'周宁老师班级的期中练习卷。'},
+  {id:'lin-final',feedbackCounts:{有效:8,链接失效:1,年代久远:0,不全:2},title:'期末复习自测卷 · 林澄班',cat:'course',kind:'期末试卷',course:'ds',teacher:'lin',desc:'林澄老师班级的期末综合自测卷。'},
+  {id:'writing-notes',title:'大学写作随堂笔记',cat:'course',kind:'笔记',course:'writing',desc:'写作课的通用笔记与习作提纲。'},
+  {id:'award-notice',title:'学院评优说明样例',cat:'award-guide',kind:'资格说明',desc:'用于展示资格说明来源与资料详情的关联。'},
+  {id:'award-list',title:'评优材料清单样例',cat:'award-material',kind:'评优材料',desc:'参考用清单，包含申请表和材料整理示例。'},
+  {id:'rec-guide',title:'推免通知检索指引',cat:'recommend',kind:'保研资料',desc:'如何从院校正式渠道查询推免通知。'},
+  {id:'grad-math',title:'考研数学复习提纲',cat:'postgrad',kind:'考研资料',desc:'数学复习的专题安排和参考练习。',external:true},
+  {id:'national',title:'国考行测练习清单',cat:'civil-national',kind:'备考资料',desc:'按题型整理的练习清单。'},
+  {id:'provincial',title:'省考申论练习提纲',cat:'civil-local',kind:'备考资料',desc:'按专题整理的申论写作提纲。'},
+  {id:'english',title:'四六级听力复习提纲',cat:'english',kind:'备考资料',desc:'英语听力训练与复习提纲。'},
+  {id:'military',title:'入伍信息查询指引',cat:'military',kind:'办事资料',desc:'资料样例，具体政策以正式通知为准。'},
+  {id:'contest',title:'学科竞赛备赛笔记',cat:'contest',kind:'竞赛资料',desc:'运营新增分类中的资料示例。'}
+];
+const courseTypes=['通选课','专业必修课','专业选修课'];
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const findCourse = id => courses.find(item => item.id === id);
+const catLabel = id => categories.find(([key])=>key===id)?.[1] ?? '';
+const findMaterial = id => materials.find(item=>item.id===id);
+const findTopic = id => topics.find(item=>item.id===id);
+const findZone = id => zones.find(item=>item.id===id);
+const getTeacher = (course,id) => course?.teachers.find(item=>item.id===id);
+const feedbackKinds=['有效','链接失效','年代久远','不全'];
+const teachingStyles=['严格','平和','放松'];
+const state = { role:'verified', page:{id:'home',type:'',q:''}, stack:[], favorites:new Set(), feedback:new Map(), styleVotes:new Map(), message:'', downloaded:new Set() };
+function go(page) { state.stack.push({page:state.page,scroll:$('#scroll').scrollTop}); state.page=page; state.message=''; render(); $('#scroll').scrollTop=0; }
+function back() { const previous=state.stack.pop(); if(!previous)return; state.page=previous.page;state.message='';render();$('#scroll').scrollTop=previous.scroll; }
+function switchView(id) { state.stack=[]; state.page=id==='home'?{id,type:'',q:''}:{id:'plaza',cat:'',q:'',zone:''}; state.message=''; render(); $('#scroll').scrollTop=0; }
+function touch(action,key,label,cls='',pressed) { return `<button type="button" class="${cls}" data-action="${esc(action)}" data-key="${esc(key)}" ${pressed===undefined?'':`aria-pressed="${pressed}"`}>${esc(label)}</button>`; }
+function row(action,key,title,sub,tag='',validCount) { return `<button class="row" data-action="${esc(action)}" data-key="${esc(key)}"><span class="row-main">${tag?`<span class="tag">${esc(tag)}</span>`:''}<strong>${esc(title)}</strong><span class="meta">${esc(sub)}</span>${validCount===undefined?'':`<span class="row-valid">有效 ${validCount}</span>`}</span><span class="arrow" aria-hidden="true">›</span></button>`; }
+function jump(action,key,label,cls='choice',selected=false) {return `<button class="${cls}${selected?' active':''}" data-action="${esc(action)}" data-key="${esc(key)}">${esc(label)}<span class="arrow" aria-hidden="true">›</span></button>`;}
+function section(title,body) {return `<section class="block"><div class="group-head"><h3 class="section-title">${esc(title)}</h3></div>${body}</section>`;}
+function unheaded(label,body) {
+  return `<section class="block" aria-label="${esc(label)}">${body}</section>`;
+}
+// 样例汇总只含其他学生的评价。本人的选择在同一份资料或同一条开课上最多加一票。
+function tally(base,mine,choice) { return (base?.[choice] ?? 0) + Number(mine===choice); }
+function voteGroup(action,choices,base,mine,label) {
+  const buttons=choices.map(choice=>`<button type="button" class="feedback" data-action="${action}" data-key="${esc(choice)}" aria-pressed="${choice===mine}"><span>${esc(choice)}</span><span class="tally">${tally(base,mine,choice)}</span></button>`);
+  return `<div class="votes${action==='style-vote'?' styles':''}" role="group" aria-label="${esc(label)}">${buttons.join('')}</div><p class="hint">可选一项，再次点击已选项可取消。</p>`;
+}
+function recordVote(votes,id,choice) {
+  if(votes.get(id)===choice)votes.delete(id);
+  else votes.set(id,choice);
+}
+function searchForm(label,value) {return `<form class="search" data-form="search"><input type="search" aria-label="${esc(label)}" placeholder="${esc(label)}" value="${esc(value)}"><button>搜索</button></form>`;}
+function empty(title,desc,action='',key='',label='') {return `<div class="empty"><h3>${esc(title)}</h3><p>${esc(desc)}</p>${action?touch(action,key,label,'plain'):''}</div>`;}
+function chips(action,items,selected){return `<div class="chips">${items.map(([id,name])=>touch(action,id,name,'chip',id===selected)).join('')}</div>`;}
+function hero(title,copy){return `<div class="hero"><h2>${esc(title)}</h2><p>${esc(copy)}</p><img src="data:image/jpeg;base64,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" alt=""></div>`;}
+function segment(selected) {return `<div class="seg">${touch('tab','home','学习平台','',selected==='home')}${touch('tab','plaza','资料广场','',selected==='plaza')}</div>`;}
+const gates={
+  guest:['登录后完成学生认证','通过学生认证后即可使用课程目录、资料和下载。','微信登录'],
+  unverified:['请先完成学生认证','完成认证后可进入学习平台与资料广场。','去认证'],
+  pending:['学生认证审核中','审核通过后可查看目录及资料。','查看认证进度'],
+  rejected:['学生认证未通过','可查看原因并补充认证信息。','查看认证结果'],
+  blocked:['账号当前受限','可前往警告与申诉查看当前限制。','查看警告与申诉']
+};
+function gate() {const [title,summary,action]=gates[state.role];return `<div class="about"><h2>学习平台与资料广场</h2><p class="dim">查询课程与开课教师，浏览学习资料和专题指南。</p></div>${section('访问说明',empty(title,summary,'gate','',action))}`;}
+function home(page) {
+  const list=courses.filter(c=>(!page.type||c.type===page.type)&&(!page.q||[c.name,...c.teachers.map(t=>t.name)].some(v=>v.includes(page.q))));
+  return segment('home')+hero('学习平台','查课程、看开课老师，按学习目标找资料。')+
+    unheaded('学习专题',`<div class="topic-grid">${topics.map(t=>jump('topic',t.id,t.name,'topic-card')).join('')}</div>`)+
+    `<div class="block">${jump('teachers','','教师名录','row about')}</div>`+
+    unheaded('课程目录',searchForm('搜索课程或教师',page.q)+chips('course-type',[['','全部'],...courseTypes.map(n=>[n,n])],page.type)+(list.length?`<div class="cards">${list.map(c=>row('course',c.id,c.name,`${c.teachers.length} 位开课教师${c.teachers.length?' · '+c.teachers.map(t=>t.name).join('、'):''}`,c.type)).join('')}</div>`:empty('未找到课程','可更换关键词或课程类型。','reset','','重置筛选')));
+}
+function teachersView(page) {
+  const matching=new Map();
+  for(const c of courses) for(const t of c.teachers){if(!matching.has(t.id)&&(!page.q||[t.name,t.college].some(value=>value.includes(page.q))))matching.set(t.id,t);}
+  return hero('教师名录','按姓名或学院查找教师，查看对应开课。')+searchForm('搜索姓名或学院',page.q)+(matching.size?`<div class="cards">${[...matching.values()].map(t=>row('teacher-profile',t.id,t.name,t.college)).join('')}</div>`:empty('未找到教师','可更换姓名或学院关键词。','clear-q','','清空关键词'));
+}
+function teacherProfile(page) {
+  const teaching=courses.filter(c=>getTeacher(c,page.teacher)),t=getTeacher(teaching[0],page.teacher);
+  return `<div class="about"><span class="tag">开课教师</span><h2>${esc(t.name)}</h2><p class="dim">${esc(t.college)}</p></div>`+section('开设课程',`<div class="cards">${teaching.map(c=>row('teacher-course',c.id,c.name,c.type)).join('')}</div>`);
+}
+function courseView(page) {
+  const course=findCourse(page.course), teacher=getTeacher(course,page.teacher), basic=`<div class="about"><span class="tag">${esc(course.type)}</span><h2>${esc(course.name)}</h2><p class="dim">${course.teachers.length} 位开课教师</p></div>`;
+  const links=(items)=>`<div class="pair">${items.map(([key,label])=>jump('course-materials',key,label)).join('')}</div>`;
+  const common=section('课程通用资料',links([['课件','课件'],['笔记','笔记']]));
+  const exam=section('本课程试卷',links([['期中试卷','期中试卷'],['期末试卷','期末试卷']]));
+  const weeks=value=>value==null?'待补充':`${value} 周`;
+  const score=teacher?.scores?`<div class="score">${['平时','考试','论文','实验'].map((n,i)=>`<div><strong>${teacher.scores[i]}%</strong><small>${n}</small></div>`).join('')}</div>`:'<p class="hint">计分占比待补充</p>';
+  const offering=teacher?chips('teacher',course.teachers.map(t=>[t.id,t.name]),teacher.id)+`<div class="about"><strong>${esc(teacher.name)}</strong><div class="meta">${esc(teacher.college)}</div><dl><dt>登记风格</dt><dd>${esc(teacher.style)}</dd><dt>课室教学</dt><dd>${weeks(teacher.weeks[0])}</dd><dt>实验教学</dt><dd>${teacher.weeks[1]===0?'0 周 · 无实验':weeks(teacher.weeks[1])}</dd></dl><h3 style="font-size:14px;margin-top:12px">计分占比</h3>${score}<h3 style="font-size:14px;margin-top:12px">上课风格评价</h3>${voteGroup('style-vote',teachingStyles,teacher.styleCounts,state.styleVotes.get(`${course.id}/${teacher.id}`),'上课风格评价')}<div class="actions">${touch('course-materials','teacher',`${teacher.name}老师专属资料`,'btn')}</div></div>`:empty('暂无开课教师','课程通用资料与试卷仍可单独查看。');
+  return basic+section('开课教师',offering)+common+exam;
+}
+function topicView(page){const t=findTopic(page.topic);return hero(t.name,'选择方向，查看说明及相关资料。')+`<div class="cards">${t.leaves.map(([key,name])=>row('leaf',key,name,guides[key]?'资格说明与关联资料':'浏览该方向资料')).join('')}</div>`;}
+function guideView(page){const g=guides[page.guide];const info=g.body?`<div class="about"><span class="tag">示例政策</span><h2>${esc(g.title)}</h2><p>${esc(g.body)}</p><dl>${[['适用范围',g.scope],['适用学年',g.year],['信息出处',g.source],['更新时间',g.updated]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`:`<div class="about"><h2>${esc(g.title)}</h2><p>资格说明待补充，请以学校或学院正式通知为准。</p></div>`;return info+section('关联资料',renderMaterials(materials.filter(m=>g.cats.includes(m.cat))));}
+function materialSubject(m) {if(!m.course)return catLabel(m.cat);const c=findCourse(m.course);const t=getTeacher(c,m.teacher);return `${c.name} · ${t?t.name+'老师专属 · '+t.college:'课程通用'}`;}
+function renderMaterials(list) {return `<div class="cards">${list.map(m=>row('detail',m.id,m.title,`${materialSubject(m)} · ${m.kind}`,'',tally(m.feedbackCounts,state.feedback.get(m.id),'有效'))).join('')}</div>`;}
+function listMatches(page,m) {
+  if(page.zone && !findZone(page.zone).cats.includes(m.cat))return false;
+  if(page.cat && m.cat!==page.cat)return false;
+  if(page.course && m.course!==page.course)return false;
+  if(page.scope==='common' && m.teacher)return false;
+  if(page.scope==='teacher' && m.teacher!==page.teacher)return false;
+  if(page.kind && m.kind!==page.kind)return false;
+  const q=page.q?.toLocaleLowerCase()||'';return !q||`${m.title}\n${m.desc}`.toLocaleLowerCase().includes(q);
+}
+function materialList(page) {
+  const plaza=page.id==='plaza', list=materials.filter(m=>listMatches(page,m));
+  const catOptions=page.zone?categories.filter(([key])=>findZone(page.zone).cats.includes(key)):categories;
+  const selects=(name,label,choices,current)=>`<label class="select-filter">${esc(label)}<select data-select="${name}" aria-label="${esc(label)}">${choices.map(([key,text])=>`<option value="${esc(key)}" ${key===current?'selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
+  const chosen=findCourse(page.course);
+  const chooseCourse=selects('course','课程',[['','全部课程'],...courses.map(c=>[c.id,c.name])],page.course);
+  const chooseScope=selects('scope','资料归属',[['','全部归属'],['common','仅课程通用'],...(chosen?.teachers||[]).map(t=>[t.id,`${t.name} · ${t.college}`])],page.scope==='teacher'?page.teacher:page.scope);
+  const chooseKind=selects('kind','用途',[['','全部用途'],...['课件','笔记','期中试卷','期末试卷','其他'].map(n=>[n,n])],page.kind);
+  const courseFilters=plaza&&page.cat==='course'?`<div class="filters">${chooseCourse}${chooseScope}${chooseKind}</div>`:'';
+  const filterHeader=plaza?segment('plaza')+hero('资料广场','搜索标题或简介，也可以从常用分区开始。')+
+    unheaded('快捷分区',`<div class="quick-grid">${zones.map(z=>jump('zone',z.id,z.name,'quick',z.id===page.zone)).join('')}</div>`):`<div class="about"><span class="tag">${esc(page.context)}</span><h2>${esc(page.title)}</h2><p class="dim">${esc(page.explain)}</p></div>`;
+  return filterHeader+(plaza?unheaded:section)(plaza?'查找资料':'在当前范围内搜索',searchForm('搜索资料标题或简介',page.q)+(plaza?chips('category',[['',page.zone?'分区内全部':'全部分类'],...catOptions],page.cat):'')+courseFilters+(plaza&&(page.q||page.cat||page.zone)?touch('reset','','重置筛选','textbtn'):''))+
+    (plaza?unheaded:section)(plaza&&page.zone?findZone(page.zone).name:'资料列表',list.length?renderMaterials(list):empty('未找到相关资料',page.q?'可清空关键词，重新查看当前范围。':'这个范围暂未收录资料。',page.q?'clear-q':plaza?'reset':'back','',page.q?'清空关键词':plaza?'查看全部资料':'返回上一级'));
+}
+function detailView(page) {
+  const m=findMaterial(page.material);
+  const delivery=m.external?`<p>外链资料 · 含提取码</p><div class="actions">${touch('copy','','复制下载信息（模拟）','btn')}</div>`:`<p>PDF 文件 · ${esc(m.title)}.pdf</p><div class="actions">${touch('download','',state.downloaded.has(m.id)?'重新下载（模拟）':'下载并保存（模拟）','btn')}${state.downloaded.has(m.id)?touch('share','','转发文件（模拟）','plain'):''}</div>`;
+  return `<div class="about"><span class="tag">${esc(m.kind)}</span><h2>${esc(m.title)}</h2><div class="meta">${esc(materialSubject(m))}</div><p style="margin-top:12px">${esc(m.desc)}</p><div class="actions">${touch('favorite','',state.favorites.has(m.id)?'已收藏':'收藏资料','plain',state.favorites.has(m.id))}</div></div>`+section('获取资料',`<div class="about">${delivery}</div>`)+section('资料反馈',`<div class="about">${voteGroup('feedback-select',feedbackKinds,m.feedbackCounts,state.feedback.get(m.id),'资料反馈')}</div>`);
+}
+function render() {
+  const p=state.page,root=['home','plaza'].includes(p.id), gated=state.role!=='verified';
+  const titles={home:'资料',plaza:'资料',teachers:'教师名录',profile:'教师详情',course:'课程详情',topic:'学习专题',guide:'资格说明',results:'资料列表',detail:'资料详情',};
+  $('#title').textContent=titles[p.id];$('.back').classList.toggle('hide',!state.stack.length);$('#title').style.gridColumn='2';$('#tabs').classList.toggle('hide',!root);
+  const showPost=p.id==='plaza'&&!gated;
+  $('.post-fab').classList.toggle('hide',!showPost);$('#scroll').classList.toggle('has-fab',showPost);
+  const views={home,teachers:teachersView,profile:teacherProfile,plaza:materialList,course:courseView,topic:topicView,guide:guideView,results:materialList,detail:detailView};
+  $('#app').innerHTML=(gated?gate():views[p.id](p))+(state.message?`<div class="notice" role="status">${esc(state.message)}</div>`:'');
+}
+function clearCourseFilters(){Object.assign(state.page,{course:'',scope:'',teacher:'',kind:''});}
+const actions={
+  back,tab:switchView,
+  gate(){state.message=`模拟进入「${gates[state.role][2]}」。可用预览身份切换认证状态。`;render();},
+  'course-type'(key){state.page.type=key;render();},
+  teachers(){go({id:'teachers',q:''});},
+  'teacher-profile'(key){go({id:'profile',teacher:key});},
+  'teacher-course'(key){go({id:'course',course:key,teacher:state.page.teacher});},
+  course(key){const c=findCourse(key);go({id:'course',course:key,teacher:c.teachers[0]?.id||''});},
+  teacher(key){state.page.teacher=key;render();},
+  'course-materials'(key){const p=state.page,c=findCourse(p.course),t=getTeacher(c,p.teacher),teacher=key==='teacher',common=['课件','笔记'].includes(key);go({id:'results',course:p.course,scope:teacher?'teacher':common?'common':'',teacher:teacher?t.id:'',kind:teacher?'':key,context:c.name,title:teacher?`${t.name}老师专属资料`:key,explain:teacher?'仅展示这位老师本门开课的资料。':common?'课程通用，适用于所有开课教师。':'包含本课程通用及各开课教师专属试卷。',q:''});},
+  topic(key){go({id:'topic',topic:key});},
+  leaf(key){if(guides[key]){go({id:'guide',guide:key});return;}const t=findTopic(state.page.topic);go({id:'results',context:t.name,title:t.leaves.find(([id])=>id===key)[1],explain:'已按当前专题方向筛选资料。',...leafFilters[key],q:''});},
+  zone(key){clearCourseFilters();state.page.zone=state.page.zone===key?'':key;state.page.cat='';state.page.q='';render();},
+  category(key){clearCourseFilters();state.page.cat=key;render();},
+  reset(){clearCourseFilters();Object.assign(state.page,{cat:'',q:'',zone:'',type:''});render();},
+  'clear-q'(){state.page.q='';render();},
+  detail(key){go({id:'detail',material:key});},
+  favorite(){const id=state.page.material;if(state.favorites.has(id))state.favorites.delete(id);else state.favorites.add(id);state.message='';render();},
+  'feedback-select'(key){recordVote(state.feedback,state.page.material,key);state.message='';render();},
+  'style-vote'(key){recordVote(state.styleVotes,`${state.page.course}/${state.page.teacher}`,key);state.message='';render();},
+  download(){state.downloaded.add(state.page.material);state.message='模拟文件已保存，可体验转发操作。';render();},
+  copy(){state.message='已模拟复制示例外链及提取码。';render();},
+  share(){state.message='已模拟打开微信文件转发。';render();},
+  contribute(){setPostOpen(true);},
+  'close-post'(){setPostOpen(false);}
+};
+function setPostOpen(open) {
+  $('#post-mask').classList.toggle('hide',!open);
+  for(const part of ['.native','.content-viewport','#tabs'])$(part).inert=open;
+  if(open)$('#post-mask button').focus();
+  else if(!$('.post-fab').classList.contains('hide'))$('.post-fab').focus({preventScroll:true});
+}
+$('#post-mask').addEventListener('click',event=>{if(event.target.id==='post-mask')setPostOpen(false);});
+document.addEventListener('keydown',event=>{if($('#post-mask').classList.contains('hide'))return;
+  if(event.key==='Escape'){event.preventDefault();setPostOpen(false);}
+  if(event.key==='Tab'){event.preventDefault();$('#post-mask button').focus();}
+});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button)return;
+  const {action,key}=button.dataset;actions[action]?.(key);
+  if(action==='style-vote'||action==='feedback-select')document.querySelector(`[data-action="${action}"][data-key="${key}"]`)?.focus({preventScroll:true});
+});
+document.addEventListener('change',event=>{const select=event.target.dataset.select;if(!select)return;const page=state.page,key=event.target.value;
+  if(select==='course'){page.course=key;page.scope='';page.teacher='';}
+  if(select==='scope'){page.scope=key&&key!=='common'?'teacher':key;page.teacher=page.scope==='teacher'?key:'';}
+  if(select==='kind')page.kind=key;render();
+});
+document.addEventListener('submit',event=>{if(event.target.dataset.form!=='search')return;event.preventDefault();state.page.q=event.target.querySelector('input').value.trim();render();});
+$('#role').addEventListener('change',event=>{state.role=event.target.value;state.favorites.clear();state.downloaded.clear();state.feedback.clear();state.styleVotes.clear();setPostOpen(false);switchView('home');});
+render();
+</script>
+</body>
+</html>

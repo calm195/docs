@@ -1,5 +1,7 @@
 # 当前契约入口
 
+[学习平台与资料广场 v2 接口增量](learning-platform.v2.md)涵盖课程与教师、资料归属与分区、指南及两类评价。
+
 管理端证据删除任务与普通举报处置前版本读取见[管理端治理工作台增量 v1](admin-governance-workspaces.v1.md)。
 
 暖评署名审核与学生卡回收见[三端评审修复增量 v1](review-remediation.v1.md)。
