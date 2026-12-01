@@ -14,6 +14,7 @@
 
 ## 共享依据
 
+- [学习平台 v2.2 需求评审稿](requirements/learning-platform-v2.2.md)涵盖课程学分与通选类别、学生补充和更正申请、任课信息、按学院查教师及个人中心入口。可从[三端设计方案](design/learning-platform-v2.2/README.md)进入[双端交互原型](design/learning-platform-v2.2/index.html)。
 - 学习目录申请支持新增教师、课程、任课关系，补齐教学信息并表达本人风格票。[接口契约 v2.1](contracts/learning-platform.v2.1.md)覆盖提交、两种计票时点及审核。评审可从[需求修订 3](requirements/learning-platform-v2.1.md)、[详细设计](design/learning-platform-v2.1/README.md)或[双端联动原型](design/learning-platform-v2.1/index.html)进入。
 - [学习平台与资料广场改造方案](requirements/learning-platform-v2.md)涵盖课程与开课教师、专题资格说明、资料归属及四个快捷分区。可分别打开[小程序原型](design/learning-platform-v2/mini.html)与[管理端原型](design/learning-platform-v2/admin.html)。
 - [2026-11-25 两端体验改进方案](design/client-improvements-2026-11-25/README.md)及[可点击原型](design/client-improvements-2026-11-25/index.html)，涵盖小程序资料、认证续办、通知、悄悄话，以及管理端导航、搜索、分页和两端文案。

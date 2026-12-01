@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f0">
+<title>学习平台 v2.2 · 双端交互原型</title>
+<link rel="stylesheet" href="mini.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+:root {color-scheme:light; font:15px/1.55 "Instrument Sans",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#20362f; background:#f7f6f0}
+* {box-sizing:border-box} body {margin:0} [hidden] {display:none!important}
+.studio {background:#fffdf8;border-bottom:1px solid #d7ddd3;display:flex;align-items:center;gap:18px;justify-content:space-between;padding:9px clamp(12px,3.8vw,64px);position:relative;z-index:2}
+.studio-name {display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.studio-name img{width:30px;height:30px;object-fit:contain;mix-blend-mode:multiply}.studio-name small{margin-left:3px;color:#50665d;font-size:12px;font-weight:500}
+.studio nav {display:flex;align-items:center;gap:3px;background:#eaf0e7;border-radius:10px;padding:3px}
+.studio button,.walk button,.walk select,.controls button,.controls select,dialog button {font:inherit;cursor:pointer}
+.studio button,.controls button,dialog button {padding:7px 14px;border:1px solid #ccd5c9;background:#fffdf8;border-radius:7px;color:#254b3d;font-size:13px}
+.studio nav button{background:transparent;border:0;color:#446856;font-weight:600;min-width:78px}.studio nav button[aria-pressed="true"]{background:#224f3e;color:white}
+.studio-actions{display:flex;gap:8px;align-items:center}.studio button:focus-visible,.walk :focus-visible,.controls :focus-visible,dialog :focus-visible{outline:3px solid #9f6038;outline-offset:3px}
+.mini-stage {min-height:calc(100dvh - 56px);display:grid;grid-template-columns:minmax(260px,350px) minmax(355px,435px);justify-content:center;align-items:start;gap:clamp(38px,8vw,135px);padding:clamp(20px,4vh,48px) 28px;background:radial-gradient(ellipse at 72% 25%,#e7eee2 0%,transparent 51%),#f7f6f0}
+.walk{align-self:center;max-width:325px}.walk h1{font-family:"Songti SC","STSong",serif;font-size:clamp(32px,3.5vw,48px);line-height:1.19;letter-spacing:-.04em;margin:0 0 17px;font-weight:650;color:#23483b}.walk p{color:#486258;margin:0 0 23px;font-size:14px}.walk h2,.walk label,.controls label{font-size:13px;font-weight:650}.walk h2{margin:0 0 8px}
+.walk details{border-top:1px solid #cbd5c8;padding:9px 0}.walk summary{cursor:pointer;font-size:14px;font-weight:650;color:#254b3d}.walk details p{margin:8px 0 2px;padding-left:14px;font-size:13px;line-height:1.65}
+.controls{margin-top:18px;display:flex;align-items:center;gap:10px}.controls select{background:#fffdf8;border:1px solid #bdcabb;border-radius:7px;color:#264638;padding:7px 24px 7px 9px;font-size:13px}
+#mini{width:100%;min-width:0;max-width:450px} #admin{min-width:0}.mobile-session{display:none}
+dialog{font:inherit;color:#253e32;background:#fffdf8;width:min(460px,92vw);border:1px solid #ced6c8;border-radius:18px;padding:25px;box-shadow:0 20px 85px #263e3433} dialog::backdrop{background:#243d3590}dialog h2{font-size:21px;margin:0 0 12px}dialog p,dialog ol{font-size:14px;line-height:1.75}dialog ol{padding-left:22px}dialog footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:18px}dialog .confirm{color:white;background:#24513e;border-color:#24513e}
+@media(min-width:761px) and (min-height:600px) {#mini .m-device{display:flex;flex-direction:column;height:min(840px,calc(100dvh - 115px))}#mini .m-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}#mini .m-bar,#mini .m-bottom{flex:none}}
+@media(max-width:760px){.walk{display:none}.studio{gap:5px;padding:6px 8px}.studio-name{gap:4px;font-size:13px}.studio-name img{width:24px;height:24px}.studio-name small{display:none}.studio nav button{padding:6px 9px;min-width:0;font-size:12px}.studio-actions{gap:4px}.studio-actions button{padding:5px 7px;font-size:12px}.studio-actions #guide{display:none}.mini-stage{display:block;min-height:0;padding:8px 0;background:#edf1e8}#mini{margin:auto}.mobile-session{display:flex;justify-content:center;gap:9px;align-items:center;font-size:12px;margin:0 0 6px;color:#486355}.mobile-session select{color:inherit;background:#fafcf7;font:inherit;border:1px solid #c5cfbf;padding:3px;border-radius:4px}}
+</style>
+</head>
+<body>
+<header class="studio">
+  <div class="studio-name"><img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt=""><span>学习平台 <small>v2.2 交互原型</small></span></div>
+  <nav aria-label="原型视图"><button id="show-mini" type="button">小程序</button><button id="show-admin" type="button">管理端</button></nav>
+  <div class="studio-actions"><button id="guide" type="button">走查说明</button><button id="reset" type="button">重置演示</button></div>
+</header>
+<main>
+<div id="mini-stage" class="mini-stage">
+  <aside class="walk" aria-label="原型走查">
+    <h1>课程学分与<br>任课信息</h1>
+    <p>用学生身份查课、提交更正，再切换到管理端审核。两端共用本页的演示数据。</p>
+    <h2>走查场景</h2>
+    <details name="scenario" open><summary>从学分更正到审核发布</summary><p>以学生甲打开《艺术与生活》，把人文 2 分更正为艺术 3 分。切换到管理端处理甲的申请，再从「我的」查看结果。</p></details>
+    <details name="scenario"><summary>组合筛选与学院查询</summary><p>在「资料 → 学习平台」组合「人文」和「2分」。点专题下方的「教师名录」搜索林澄，切换学院比较同名教师。查资料时切到顶部的「资料广场」。</p></details>
+    <details name="scenario"><summary>补充指定教师的教学信息</summary><p>进入《艺术与生活》，选一位教师补实验周数，再对照「补充任课教师」中可选择的另一方。</p></details>
+    <div class="controls"><label for="actor">演示学生</label><select id="actor"><option value="甲">学生甲</option><option value="乙">学生乙</option></select></div>
+  </aside>
+  <div class="mobile-session"><label for="mobile-actor">演示学生</label><select id="mobile-actor"><option value="甲">学生甲</option><option value="乙">学生乙</option></select></div>
+  <section id="mini" aria-label="学生小程序"></section>
+</div>
+<section id="admin" aria-label="运营管理端" hidden></section>
+</main>
+<dialog id="help"><h2>走查说明</h2><ol><li>在课程目录选择「人文」和「2分」，进入《艺术与生活》，提交学分更正。</li><li>切换到管理端，在学习目录申请里选择刚提交的记录，对照提交时、申请和当前正式值。可先去课程管理修改该课程，再回到原审核页核对版本冲突。</li><li>通过或填写原因驳回后，切回小程序，从「我的」进入「我的学习申请」。切换学生可查看另一账号的目录和本人记录。</li></ol><p>此原型使用合成数据。操作只影响当前浏览器中的预览。</p><footer><button class="confirm" id="close-help">返回原型</button></footer></dialog>
+<dialog id="reset-dialog"><h2>重置演示数据？</h2><p>本次预览提交的申请和编辑将被清除，两端恢复初始样例。</p><footer><button id="cancel-reset">取消</button><button class="confirm" id="confirm-reset">重置</button></footer></dialog>
+<script src="model.js"></script>
+<script src="plaza.js"></script>
+<script src="mini.js"></script>
+<script src="admin.js"></script>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const actors = [el('actor'),el('mobile-actor')];
+  function display(reset = false) {
+    const admin = location.hash === '#admin';
+    el('mini-stage').hidden = admin;
+    el('admin').hidden = !admin;
+    el('show-mini').setAttribute('aria-pressed',String(!admin));
+    el('show-admin').setAttribute('aria-pressed',String(admin));
+    if (reset || !admin) window.renderMini(reset);
+    if (reset || admin) window.renderAdmin(reset);
+  }
+  for (const view of ['mini','admin']) el('show-'+view).onclick = () => {location.hash = view;};
+  addEventListener('hashchange',() => {display();window.scrollTo(0,0);});
+  actors.forEach(control => control.onchange = () => {
+    Learn.setUser(control.value);
+    actors.forEach(other => other.value = Learn.user);
+    window.renderMini(true);
+  });
+  el('guide').onclick = () => el('help').showModal();
+  el('close-help').onclick = () => el('help').close();
+  el('reset').onclick = () => el('reset-dialog').showModal();
+  el('cancel-reset').onclick = () => el('reset-dialog').close();
+  el('confirm-reset').onclick = () => {
+    Learn.reset();
+    LearningResources.reset();
+    actors.forEach(control => control.value = Learn.user);
+    el('reset-dialog').close();
+    display(true);
+  };
+  display();
+})();
+</script>
+</body>
+</html>
