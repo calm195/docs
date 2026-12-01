@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学习目录申请 · 联动原型</title>
+  <style>
+    :root { color-scheme:light; font:14px/1.5 "Instrument Sans",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#152b38; background:#f5f4ef; }
+    * { box-sizing:border-box; } body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; }
+    header { background:#152b38; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:9px clamp(12px,3vw,48px); }
+    header h1 { margin:0; font-size:16px; font-weight:650; letter-spacing:.02em; } header h1 small { font-size:12px; font-weight:400; color:#c6d1d6; margin-left:8px; }
+    nav { display:flex; gap:3px; background:#243c49; border-radius:8px; padding:3px; }
+    button { font:inherit; cursor:pointer; } nav button,.guide { color:#e7f0f1; border:0; padding:6px 15px; border-radius:6px; background:transparent; }
+    nav button[aria-pressed="true"] { background:#f3faf7; color:#163d3c; font-weight:650; } .guide { border:1px solid #678087; padding:6px 12px; }
+    button:focus-visible { outline:3px solid #f3bd68; outline-offset:2px; } iframe { border:0; width:100%; flex:1; min-height:0; background:#fbfaf7; } [hidden] { display:none !important; }
+    dialog { width:min(470px,92vw); border:0; border-radius:16px; padding:26px; box-shadow:0 20px 100px #152b3855; color:#172f37; } dialog::backdrop { background:#12273380; }
+    dialog h2 { margin:0 0 12px; font-size:22px; } dialog p, dialog li { line-height:1.7; } dialog ol { padding-left:21px; } dialog li { margin-bottom:8px; }
+    dialog footer { display:flex; justify-content:space-between; gap:12px; margin-top:18px; }
+    dialog button { border-radius:8px; padding:8px 13px; color:#173d3c; border:1px solid #a7bab5; background:white; } dialog .primary { background:#185952; color:#fff; border-color:#185952; }
+    @media(max-width:620px) { header { padding:7px 8px; gap:5px; } header h1 { font-size:12px; } header h1 small { display:none; } nav button,.guide { padding:5px 8px; font-size:12px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>学习目录申请<small>联动原型</small></h1>
+    <nav aria-label="选择原型"><button id="show-mini" aria-pressed="true">小程序</button><button id="show-admin" aria-pressed="false">管理端</button></nav>
+    <button class="guide" id="guide">走查说明</button>
+  </header>
+  <iframe name="lyc-mini" title="学生小程序原型" id="mini"></iframe>
+  <iframe name="lyc-admin" title="运营管理端原型" id="admin" hidden></iframe>
+  <dialog id="help">
+    <h2>从提交走到发布</h2>
+    <ol>
+      <li>在小程序用学生甲打开《数据结构》，补充任课教师「苏禾」。填课室 12 周、实验 0 周，投「平和」一票并提交。</li>
+      <li>切换到管理端，在待审核队列找到同一门课和教师，核对后点「通过并发布」。</li>
+      <li>回到小程序，从「我的申请」打开已通过记录，或换学生乙查看课程。应能找到苏禾、看到「无实验」，以及「平和」1 票。</li>
+    </ol>
+    <p>两端共用本浏览器中的合成数据。重置会清除本次预览操作，恢复初始申请和票数。</p>
+    <footer><button id="reset">重置演示数据</button><button class="primary" id="close">返回原型</button></footer>
+  </dialog>
+  <dialog id="confirm-reset"><h2>重置演示数据？</h2><p>两端将回到初始场景。</p><footer><button id="cancel-reset">取消</button><button class="primary" id="do-reset">确认重置</button></footer></dialog>
+  <script src="model.js"></script>
+  <script>
+    const el = id => document.getElementById(id);
+    const tabs = ['mini','admin'];
+    const frames = tabs.map(el);
+    LearningDemo.hostFrames(frames);
+    function activate(tab) {
+      for (const name of tabs) {
+        const active = tab === name;
+        el(name).hidden = !active;
+        el('show-' + name).setAttribute('aria-pressed', String(active));
+        if (active && !el(name).getAttribute('src')) el(name).src = name + '.html';
+      }
+    }
+    tabs.forEach(name => el('show-' + name).addEventListener('click', () => {
+      location.hash = name;
+      activate(name);
+    }));
+    window.addEventListener('hashchange', () => activate(location.hash === '#admin' ? 'admin' : 'mini'));
+    el('guide').onclick = () => el('help').showModal();
+    el('close').onclick = () => el('help').close();
+    el('reset').onclick = () => { el('help').close(); el('confirm-reset').showModal(); };
+    el('cancel-reset').onclick = () => el('confirm-reset').close();
+    el('do-reset').onclick = () => {
+      LearningDemo.reset();
+      frames.filter(frame => frame.getAttribute('src')).forEach(frame => { frame.src = frame.getAttribute('src'); });
+      el('confirm-reset').close();
+    };
+    activate(location.hash === '#admin' ? 'admin' : 'mini');
+  </script>
+</body>
+</html>

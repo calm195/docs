@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学习目录申请 · 鲤源池管理端</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink:#282437; --muted:#676477; --line:#e1deea; --paper:#fff; --bg:#f5f4f8;
+      --purple:#6146a4; --deep:#4a327f; --tint:#f1edf9; --mint:#e2f2e9; --green:#286247;
+      --amber:#80581b; --gold:#fbf1d9; --red:#974649; --rose:#f9e9e9;
+      font:14px/1.6 "Instrument Sans","PingFang SC","Microsoft YaHei",sans-serif;
+      color:var(--ink); background:var(--bg);
+    }
+    *,*::before,*::after {box-sizing:border-box}
+    body,h1,h2,h3,h4,p,ul,dl,dd {margin:0}
+    button,input,select,textarea {font:inherit;color:inherit}
+    button,select,a {touch-action:manipulation}
+    button {cursor:pointer}
+    a {color:var(--purple);text-decoration:none}
+    button:disabled {cursor:not-allowed;opacity:.46}
+    :focus-visible {outline:3px solid #8764cc;outline-offset:3px}
+    [hidden] {display:none!important}
+    h1 {font-size:clamp(25px,3vw,34px);line-height:1.32;letter-spacing:-.035em;font-weight:700}
+    h2 {font-size:19px;line-height:1.5} h3 {font-size:15px}
+    small,time,.muted,.hint {color:var(--muted)}
+    .shell {min-height:100vh;display:grid;grid-template-columns:180px minmax(0,1fr)}
+    .rail {background:#fbfafd;border-right:1px solid var(--line);padding:30px 15px;display:flex;flex-direction:column;gap:40px}
+    .brand {display:flex;align-items:center;gap:10px;padding-left:5px}
+    .brand-symbol {display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--deep);color:#fff;font:23px/1 "Songti SC",serif}
+    .brand strong,.brand small {display:block}
+    .brand strong {font-size:17px;letter-spacing:.06em;line-height:1.3}
+    .brand small {font-size:11px;letter-spacing:.13em}
+    .rail-label {color:var(--muted);font-size:12px;display:block;margin:0 10px 9px}
+    .nav-item {border:0;border-radius:8px;min-height:41px;padding:8px 12px;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+    .nav-item.current {color:var(--deep);background:#eae4f5;font-weight:650}
+    .nav-item:hover {background:var(--tint)}
+    .nav-item .external {margin-left:auto;font-weight:400;color:var(--muted)}
+    .rail-bottom {margin-top:auto}
+    .icon {width:18px;height:18px;display:inline-block;vertical-align:middle;flex:none}
+    .stage {min-width:0}
+    .topbar {min-height:60px;border-bottom:1px solid var(--line);background:#fcfbfd;padding:12px clamp(18px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .crumb {font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+    .crumb b {font-weight:550;color:var(--ink)}
+    .role {display:flex;align-items:center;gap:9px}
+    .role span {font-size:12px;color:var(--muted)}
+    select,input,textarea {border:1px solid #d5d1df;background:white;border-radius:7px}
+    select {min-height:35px;padding:5px 8px}
+    main {max-width:1690px;margin:auto;padding:27px clamp(18px,3vw,44px) 40px}
+    .headline {display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
+    .headline p {margin-top:5px;color:var(--muted)}
+    .btn {display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:7px 13px;min-height:38px;line-height:1.4;border:1px solid #d6d2df;border-radius:8px;background:white;font-weight:550}
+    .btn:not(:disabled):hover {background:var(--tint);border-color:#ac9cc8}
+    .btn.primary {color:white;background:var(--purple);border-color:var(--purple)}
+    .btn.primary:not(:disabled):hover {background:var(--deep)}
+    .btn.danger {color:var(--red)}
+    .btn.small {min-height:31px;font-size:12px;padding:5px 8px}
+    .link-btn {border:0;background:transparent;color:var(--purple);font-weight:570;padding:3px 0}
+    .link-btn:hover {text-decoration:underline}
+    .toolbar {background:var(--paper);border:1px solid var(--line);border-radius:11px;margin-bottom:18px}
+    .tabs {display:flex;align-items:stretch;gap:18px;padding:0 17px;border-bottom:1px solid var(--line);overflow-x:auto}
+    .tab {white-space:nowrap;display:inline-flex;gap:6px;align-items:center;padding:12px 1px 10px;border:0;border-bottom:2px solid transparent;color:var(--muted);background:none}
+    .tab[aria-pressed=true] {border-bottom-color:var(--deep);color:var(--deep);font-weight:650}
+    .count {font:600 11px/1.6 "Instrument Sans",sans-serif;min-width:18px;padding:0 5px;border-radius:8px;background:#f0eff3;color:#666174}
+    .tab[aria-pressed=true] .count {background:#e9e2f5;color:var(--deep)}
+    .filters {display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+    .search {display:flex;align-items:center;gap:8px;border:1px solid #d5d1df;border-radius:7px;padding:0 9px;background:white;width:min(340px,100%)}
+    .search .icon {color:var(--muted);width:16px}
+    .search:focus-within {outline:2px solid #a894ca}
+    .search input {min-height:35px;border:0;outline:0;min-width:0;flex:1}
+    .workspace {display:grid;grid-template-columns:minmax(270px,.82fr) minmax(410px,1.55fr);gap:16px;align-items:start}
+    .card {min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden}
+    .card-head {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 18px;border-bottom:1px solid var(--line)}
+    .card-head h2 {font-size:15px}
+    .card-head small {font-size:12px}
+    .requests {max-height:715px;overflow-y:auto}
+    .row {position:relative;font:inherit;display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:white;padding:14px 18px}
+    .row:last-child {border-bottom:0}
+    .row[aria-current=true] {background:#f4f0fa;box-shadow:inset 3px 0 0 var(--purple)}
+    .row:hover {background:#f6f4fa}
+    .row:focus-visible {outline-offset:-3px}
+    .row-head,.row-foot,.detail-meta,.actionbar,.modal-foot {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .row-head,.row-foot {justify-content:space-between}
+    .row-title {display:block;overflow-wrap:anywhere;font-size:15px;font-weight:650;margin:5px 0 6px}
+    .row-kind {font-size:12px;color:var(--muted)}
+    .row-foot {font-size:12px;color:var(--muted)}
+    .badge {display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:650;white-space:nowrap;background:var(--tint);color:var(--deep)}
+    .badge.pending {background:var(--gold);color:var(--amber)}
+    .badge.approved,.badge.good {background:var(--mint);color:var(--green)}
+    .badge.rejected,.badge.conflict {background:var(--rose);color:var(--red)}
+    .detail-top {padding:19px 22px;border-bottom:1px solid var(--line)}
+    .detail-title {display:flex;justify-content:space-between;gap:9px;align-items:center;margin-bottom:8px}
+    .detail-title h2 {font-size:21px;overflow-wrap:anywhere}
+    .detail-meta {font-size:12px;color:var(--muted);gap:8px 14px}
+    .detail-body {padding:0 22px}
+    .section {padding:17px 0;border-bottom:1px solid var(--line)}
+    .section:last-child {border-bottom:0}
+    .section h3 {margin-bottom:9px}
+    .facts {display:grid;grid-template-columns:minmax(80px,100px) minmax(0,1fr);gap:5px 9px;font-size:13px}
+    .facts dt {color:var(--muted)}
+    .facts dd,.note,.record,.reason {overflow-wrap:anywhere;white-space:pre-line}
+    .table-wrap {overflow:auto}
+    table {width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.5}
+    th {background:#f6f5f8;font-weight:550;color:#605a6d;white-space:nowrap}
+    th,td {border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top}
+    tbody tr:last-child td {border-bottom:0}
+    .cell-conflict {background:#fcf1f1;color:var(--red)}
+    .cell-fill {color:var(--green)}
+    .candidate {display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .candidate:last-child {border-bottom:0}
+    .candidate label {display:flex;align-items:center;flex:1;gap:8px;overflow-wrap:anywhere}
+    .candidate input {accent-color:var(--purple)}
+    .notice {margin:10px 0 0;padding:9px 12px;border-radius:7px;background:var(--tint);color:var(--deep);font-size:13px}
+    .notice.warning {background:var(--gold);color:var(--amber)}
+    .notice.error {background:var(--rose);color:var(--red)}
+    .notice.success {background:var(--mint);color:var(--green)}
+    .note,.hint {font-size:13px}
+    .actionbar {padding:14px 22px;border-top:1px solid var(--line);background:#fcfbfe;justify-content:flex-end}
+    .empty {padding:35px 17px;text-align:center;color:var(--muted)}
+    .empty h2,.empty h3 {color:var(--ink);margin-bottom:4px}
+    .empty .btn {margin-top:11px}
+    dialog {border:1px solid var(--line);background:white;color:var(--ink);width:min(490px,calc(100% - 28px));padding:20px 22px;border-radius:12px;box-shadow:0 20px 80px #24213030}
+    dialog::backdrop {background:#211a2d55}
+    dialog h2 {margin-bottom:10px}
+    dialog textarea {width:100%;min-height:95px;resize:vertical;padding:8px 10px;margin-top:5px;display:block}
+    .modal-foot {justify-content:flex-end;margin-top:17px}
+    .modal-error {min-height:20px;color:var(--red);font-size:13px}
+    .toast {position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#322943;color:white;border-radius:8px;padding:9px 15px;max-width:calc(100vw - 28px);box-shadow:0 3px 12px #261b3720;z-index:3}
+    @media(min-width:921px) {
+      #detail {display:flex;flex-direction:column;max-height:max(500px,calc(100vh - 324px))}
+      .detail-body {overflow-y:auto;min-height:0;scrollbar-gutter:stable}
+      .detail-top,.actionbar {flex-shrink:0}
+      .requests {max-height:max(448px,calc(100vh - 376px))}
+    }
+    @media(min-width:1500px){.shell{grid-template-columns:206px minmax(0,1fr)}}
+    @media(max-width:1190px){.shell{grid-template-columns:155px minmax(0,1fr)}main{padding:22px 17px}.rail{padding-inline:10px}.workspace{grid-template-columns:minmax(240px,.78fr) minmax(380px,1.4fr)}}
+    @media(max-width:920px){.shell{display:block}.rail{display:none}.topbar{padding-inline:18px}.workspace{grid-template-columns:minmax(230px,.8fr) minmax(360px,1.45fr)}}
+    @media(max-width:680px){.workspace{display:block}.card+.card{margin-top:12px}.requests{max-height:305px}.topbar{padding:9px 12px;gap:6px}.role{gap:3px}.role span{display:none}main{padding:17px 12px 28px}.crumb{font-size:12px;gap:4px}.headline{gap:7px}.headline p{font-size:12px}.tabs{gap:12px;padding:0 10px}.filters{padding:10px;gap:7px}.search{width:auto;flex:1;min-width:130px}.filters select{max-width:125px}.detail-top,.detail-body,.actionbar{padding-inline:14px}.row{padding:10px 13px}.detail-title h2{font-size:18px}.actionbar .btn{flex:1;white-space:nowrap}th,td{padding:7px 5px}table{font-size:12px}.facts{grid-template-columns:80px minmax(0,1fr)}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3.5-.8 6.5-.3 9 1.4C14.5 4.7 17.5 4.2 21 5v13c-3.5-.8-6.5-.3-9 1.4C9.5 17.7 6.5 17.2 3 18zM12 6.5v13"/></g></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></g></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M18.8 10a7 7 0 0 0-11.5-4M5.2 14a7 7 0 0 0 11.5 4"/></g></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true">鲤</span><div><strong>鲤源池</strong><small>管理端</small></div></div>
+      <nav aria-label="学习平台导航"><span class="rail-label">学习平台</span><a href="#workspace" class="nav-item current" aria-current="page"><svg class="icon"><use href="#list"/></svg>学习目录申请</a><a class="nav-item" href="../learning-platform-v2/admin.html" target="_blank" rel="noopener" title="打开学习平台 v2 的独立目录维护原型"><svg class="icon"><use href="#book"/></svg>目录维护<span class="external">↗</span></a></nav>
+      <div class="rail-bottom"><a class="nav-item" href="./index.html" target="_top">双端原型入口<span class="external">↗</span></a></div>
+    </aside>
+    <div class="stage">
+      <header class="topbar"><div class="crumb"><span>管理端</span><span>/</span><span>学习平台</span><span>/</span><b>学习目录申请</b></div><label class="role"><span>预览身份</span><select id="role" aria-label="预览身份"><option value="review">审核运营</option><option value="super">超级管理员</option><option value="crisis">危机处置员</option></select></label></header>
+      <main id="workspace">
+        <div class="headline"><div><h1>学习目录申请</h1><p>审核学生提交的教师、课程及任课关系。</p></div><button class="btn" id="refresh-btn"><svg class="icon"><use href="#refresh"/></svg>刷新</button></div>
+        <div id="authorized">
+          <section class="toolbar" aria-label="筛选申请"><div class="tabs" id="tabs" aria-label="按处理状态筛选"></div>
+            <div class="filters"><label class="search"><svg class="icon"><use href="#search-icon"/></svg><input type="search" id="search" aria-label="搜索教师或课程名称" placeholder="搜索教师或课程名称"></label>
+              <select id="kind" aria-label="申请类型"><option value="all">全部申请类型</option><option value="teacher">新增教师</option><option value="course">新增课程</option><option value="offering">任课关系</option></select>
+              <button id="clear" class="link-btn" hidden>清除筛选</button></div>
+          </section>
+          <div class="workspace">
+            <section class="card" aria-label="申请列表"><header class="card-head"><h2>申请列表</h2><small id="total"></small></header><div id="requests" class="requests"></div></section>
+            <article class="card" id="detail" aria-label="申请详情" tabindex="-1"></article>
+          </div>
+        </div>
+        <div id="unavailable" class="card empty" hidden><h2>当前岗位无法查看学习目录申请</h2><p>可切换至审核运营或超级管理员预览。</p></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="modal-title"><form id="dialog-form"><h2 id="modal-title"></h2><div id="modal-body"></div><div class="modal-error" id="modal-error" role="alert"></div><div class="modal-foot"><button id="close-dialog" type="button" class="btn">取消</button><button id="confirm-dialog" class="btn primary" type="submit">确认</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="./model.js"></script>
+  <script>
+    "use strict";
+    const D = window.LearningDemo;
+    const el = id => document.getElementById(id);
+    const appLabels = {teacher:"新增教师", course:"新增课程", offering:"任课关系"};
+    const statusLabels = {pending:"待审核", approved:"已通过", rejected:"已驳回", all:"全部"};
+    const results = {created:"新建并发布", completed:"已补齐教学信息", existing:"目录已有"};
+    const users = {a:"学生甲", b:"学生乙"};
+    const gradeLabels = {regular:"平时", exam:"考试", paper:"论文", lab:"实验"};
+    const state = {
+      role:"review", status:"pending", kind:"all", search:"", data:null,
+      shown:null, selected:null, snapshot:null, candidate:"", warning:"", modal:null
+    };
+    if (window.parent!==window) document.querySelector(".rail-bottom").hidden=true;
+    let toastTimer;
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function notice(message, tone="") {
+      return '<p class="notice '+tone+'">'+esc(message)+'</p>';
+    }
+    function toast(message) {
+      clearTimeout(toastTimer);
+      el("toast").textContent=message; el("toast").hidden=false;
+      toastTimer=setTimeout(()=>{el("toast").hidden=true},2700);
+    }
+    function collection(kind) {
+      return ({teacher:"teachers",course:"courses",offering:"offerings",college:"colleges"})[kind];
+    }
+    function find(kind,id) {
+      return state.data?.[collection(kind)]?.find(record=>record.id===id);
+    }
+    function titleFor(app) {
+      const p=app.payload;
+      if (app.kind==="offering") return (find("teacher",p.teacherId)?.name || "教师档案不可用")+" · "+(find("course",p.courseId)?.name || "课程档案不可用");
+      return p.name;
+    }
+    function date(value) {
+      if (!value) return "—";
+      const d=new Date(value);
+      if (!Number.isFinite(d.getTime())) return "—";
+      return new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+    }
+    function grade(value) {
+      if (value == null) return "待补充";
+      return Object.entries(gradeLabels).map(([key,label])=>label+" "+value[key]+"%").join(" · ");
+    }
+    function weeks(value,lab=false) {
+      if (value==null) return "待补充";
+      return lab && value===0 ? "无实验（0 周）" : value+" 周";
+    }
+    function facts(fields) {
+      return '<dl class="facts">'+fields.map(([key,value])=>'<dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd>').join("")+'</dl>';
+    }
+    function badge(status) {
+      return '<span class="badge '+esc(status)+'">'+esc(statusLabels[status]||status)+'</span>';
+    }
+    function selectRequest(id) {
+      state.selected=id || null;
+      state.shown=state.data?.applications.find(app=>app.id===id) || null;
+      state.snapshot=null; state.candidate=""; state.warning="";
+      if (!state.shown) return;
+      if (state.shown.status==="pending") {
+        try {state.snapshot=D.inspect(state.role,id)}
+        catch(error) {state.warning=error.message}
+      }
+    }
+    function filtered() {
+      const q=state.search.trim().toLocaleLowerCase();
+      return (state.data?.applications || []).filter(app=>
+        (state.status==="all" || app.status===state.status) && (state.kind==="all" || app.kind===state.kind)
+        && (!q || titleFor(app).toLocaleLowerCase().includes(q))
+      ).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
+    }
+    function renderTabs() {
+      el("tabs").innerHTML=Object.entries(statusLabels).map(([key,label])=>{
+        const n=state.data.applications.filter(app=>key==="all" || key===app.status).length;
+        return '<button class="tab" data-status="'+key+'" aria-pressed="'+(state.status===key)+'">'+label+'<span class="count">'+n+'</span></button>';
+      }).join("");
+    }
+    function renderList() {
+      const list=filtered();
+      el("total").textContent=list.length+" 条";
+      el("clear").hidden=!state.search && state.kind==="all";
+      el("requests").innerHTML=list.length ? list.map(app=>
+        '<button class="row" data-id="'+esc(app.id)+'" aria-current="'+(app.id===state.selected)+'"><span class="row-head"><span class="row-kind">'+esc(appLabels[app.kind])+'</span>'+badge(app.status)+'</span><span class="row-title">'+esc(titleFor(app))+'</span><span class="row-foot"><span>'+esc(users[app.owner] || "学生")+'</span><time>'+esc(date(app.createdAt))+'</time></span></button>'
+      ).join("") : '<div class="empty"><h3>没有符合条件的申请</h3><p>可以切换状态或清除筛选。</p><button class="btn small" data-reset-filters>查看全部申请</button></div>';
+    }
+    function recordLink(kind,id,label) {
+      return '<button class="link-btn" data-record-kind="'+esc(kind)+'" data-record-id="'+esc(id)+'">'+esc(label)+'</button>';
+    }
+    function offeringSection(app, check) {
+      const p=app.payload, t=find("teacher",p.teacherId), c=find("course",p.courseId);
+      const o=check ? check.offering : state.data.offerings.find(row=>row.teacherId===p.teacherId && row.courseId===p.courseId);
+      const rows=[
+        {key:"grading",name:"计分占比",format:grade},
+        {key:"classroomWeeks",name:"课室周数",format:weeks},
+        {key:"labWeeks",name:"实验周数",format:v=>weeks(v,true)}
+      ];
+      const stateText=o ? o.enabled ? "已启用" : "已停用" : "尚未建立";
+      let html='<section class="section"><h3>任课关系</h3>'+facts([
+        ["教师 / 学院",(t?.name || "教师档案不可用")+" · "+(find("college",t?.collegeId)?.name || "学院不可用")],
+        ["课程 / 类型",(c?.name || "课程档案不可用")+" · "+(c?.type || "类型不可用")],
+        ["当前组合",stateText]
+      ])+(o?recordLink("offering",o.id,"打开开课档案 ↗"):"")+'</section>';
+      html+='<section class="section"><h3>教学安排对照</h3><div class="table-wrap"><table><thead><tr><th>项目</th><th>申请值</th><th>当前正式值</th><th>核对结果</th></tr></thead><tbody>';
+      for (const row of rows) {
+        const supplied=p[row.key], current=o?.[row.key];
+        const equal=supplied!=null && current!=null && (row.key==="grading"
+          ? Object.keys(gradeLabels).every(key=>current[key]===supplied[key])
+          : supplied===current);
+        const conflict=supplied!=null && current!=null && !equal;
+        const fill=supplied!=null && current==null;
+        const label=supplied==null ? "本次未填" : equal ? "已一致" : conflict ? "值冲突" : o ? "可补齐" : "随开课发布";
+        html+='<tr><td>'+row.name+'</td><td>'+esc(supplied==null?"未填写":row.format(supplied))+'</td><td>'+esc(current==null?(o?"待补充":"—"):row.format(current))+'</td><td class="'+(conflict?"cell-conflict":fill?"cell-fill":"")+'">'+label+'</td></tr>';
+      }
+      html+='</tbody></table></div>';
+      if (app.status==="pending") html+='<p class="hint" style="margin-top:8px">上课风格由学生本人投票，审核员只核对任课关系与教学安排。</p>';
+      return html+'</section>';
+    }
+    function directorySection(app,check) {
+      const p=app.payload, isTeacher=app.kind==="teacher";
+      const fields=isTeacher ? [["教师姓名",p.name],["所属学院",find("college",p.collegeId)?.name || "学院不可用"]] : [["课程名称",p.name],["课程类型",p.type]];
+      if (!check) return '<section class="section"><h3>原始申请</h3>'+facts(fields)+'</section>';
+      const candidates=check.candidates || [];
+      const column=isTeacher?"教师及所属学院":"课程及类型";
+      let html='<section class="section"><h3>原始申请与同名候选</h3><div class="table-wrap"><table><thead><tr><th>申请值</th><th>正式目录 · '+column+'</th></tr></thead><tbody><tr><td>'+esc(p.name)+'<br><span class="muted">'+esc(fields[1][1])+'</span></td><td>';
+      if (!candidates.length) html+='<span class="muted">暂无同名条目</span>';
+      candidates.forEach(row=>{
+        const context=isTeacher ? (find("college",row.collegeId)?.name || "学院不可用") : row.type;
+        const active=row.enabled && (!isTeacher || find("college",row.collegeId)?.enabled);
+        const sameContext=isTeacher ? row.collegeId===p.collegeId : row.type===p.type;
+        const canAdopt=active && sameContext && row.canAdopt!==false;
+        const why=!active ? "已停用" : !sameContext ? (isTeacher ? "学院不同，仅供区分" : "类型不同，仅供区分") : "已启用，可采用";
+        html+='<div class="candidate"><label><input type="radio" name="candidate" value="'+esc(row.id)+'"'+(state.candidate===row.id?' checked':'')+(canAdopt?'':' disabled')+'><span>'+esc(row.name)+' · '+esc(context)+'<br><small>'+ esc(why)+'</small></span></label>'+recordLink(app.kind,row.id,"档案 ↗")+'</div>';
+      });
+      html+='</td></tr></tbody></table></div>';
+      if (candidates.length) html+=notice("核对同名候选。确认是不同对象时，可单独发布。");
+      return html+'</section>';
+    }
+    function renderDetail() {
+      const app=state.shown, check=state.snapshot;
+      if (!app) {
+        el("detail").innerHTML='<div class="empty"><h2>尚未选择申请</h2><p>从左侧列表选择一条申请查看详情。</p></div>';return;
+      }
+      let html='<header class="detail-top"><div class="detail-title"><h2>'+esc(titleFor(app))+'</h2>'+badge(app.status)+'</div><div class="detail-meta"><span>'+esc(appLabels[app.kind])+'</span><span>申请人 '+esc(users[app.owner] || "学生")+'</span><span>提交于 '+esc(date(app.createdAt))+'</span></div></header><div class="detail-body">';
+      html+= app.kind==="offering" ? offeringSection(app,check) : directorySection(app,check);
+      html+='<section class="section"><h3>申请信息</h3>'+facts([["申请编号",app.id],["核对说明",app.payload.note || "未填写"],...(app.parentId ? [["关联原申请",app.parentId]] : [])])+'</section>';
+      if (app.status==="pending") {
+        html+='<section class="section"><h3>审核处理</h3>';
+        if (state.warning) html+=notice(state.warning,"warning")+'<button class="link-btn" data-refresh>重新读取详情</button>';
+        else if (check?.message) html+=notice(check.message,check.mode==="blocked"?"error":"");
+        html+='</section>';
+      } else {
+        html+='<section class="section"><h3>处理结果</h3>'+facts([
+          ["处理时间",date(app.decidedAt)],...(app.status==="rejected" ? [["驳回原因",app.reason]] : [["处理结论",results[app.result] || "已通过"],["正式编号",app.targetId]])
+        ]);
+        if (app.status==="approved" && app.targetId) html+=recordLink(app.kind,app.targetId,app.kind==="offering"?"查看对应开课档案 ↗":"查看对应目录档案 ↗");
+        html+='</section>';
+      }
+      html+='</div>';
+      if (app.status==="pending") {
+        const blocked=!check || check.mode==="blocked" || Boolean(state.warning);
+        const d=blocked?' disabled':'';
+        const isOffering=app.kind==="offering";
+        html+='<footer class="actionbar"><button class="btn danger" data-action="reject"'+(!check || state.warning?' disabled':'')+'>驳回申请</button>';
+        if (!isOffering && (check?.candidates || []).length) html+='<button class="btn" data-action="adopt"'+(blocked || !state.candidate?' disabled':'')+'>采用已有条目</button>';
+        if (isOffering && check?.mode==="existing") html+='<button class="btn primary" data-action="adopt"'+d+'>采用已有条目</button>';
+        else html+='<button class="btn primary" data-action="approve"'+d+'>'+ (check?.mode==="complete"?"通过并补齐":"通过并发布")+'</button>';
+        html+='</footer>';
+      }
+      el("detail").innerHTML=html;
+    }
+    function deny(message) {
+      state.data=null;state.shown=null;state.selected=null;state.snapshot=null;state.candidate="";
+      el("authorized").hidden=true;el("unavailable").hidden=false;
+      el("unavailable").innerHTML='<h2>'+esc(message || "当前岗位无法查看学习目录申请")+'</h2><p>可切换至审核运营或超级管理员预览。</p>';
+      el("requests").replaceChildren();el("detail").replaceChildren();el("tabs").replaceChildren();
+    }
+    function load({keep=false}={}) {
+      try { state.data=D.admin(state.role) }
+      catch(error) {deny(error.message);return}
+      el("authorized").hidden=false;el("unavailable").hidden=true;
+      const previous=state.selected;
+      const saved=keep && state.data.applications.some(app=>app.id===previous);
+      selectRequest(saved?previous:filtered()[0]?.id);
+      renderTabs(); renderList(); renderDetail();
+    }
+    function refilter() {
+      const list=filtered();
+      if (!list.some(app=>app.id===state.selected)) selectRequest(list[0]?.id);
+      renderTabs();renderList();renderDetail();
+    }
+    function allFilters() {
+      state.search="";state.kind="all";el("search").value="";el("kind").value="all";
+    }
+    function closeModal() {
+      state.modal=null;el("dialog").close();el("modal-body").replaceChildren();
+    }
+    function showModal(title,body,confirmLabel,action,options={}) {
+      state.modal=action;
+      el("modal-title").textContent=title;el("modal-body").innerHTML=body;el("modal-error").textContent="";
+      el("confirm-dialog").textContent=confirmLabel||"确认";el("confirm-dialog").hidden=!action;
+      el("close-dialog").textContent=action?"取消":"关闭";
+      el("dialog").showModal();
+      if(options.focusReason) el("reason").focus();
+    }
+    function showRecord(kind,id) {
+      const record=find(kind,id);
+      if (!record) {toast("该正式档案当前不可查看");return}
+      let fields=[];
+      if (kind==="offering") fields=[
+        ["教师",find("teacher",record.teacherId)?.name||"教师档案不可用"],["课程",find("course",record.courseId)?.name||"课程档案不可用"],
+        ["计分占比",grade(record.grading)],["课室周数",weeks(record.classroomWeeks)],["实验周数",weeks(record.labWeeks,true)],
+        ["运营登记风格",record.style||"待补充"]
+      ];
+      if (kind==="teacher") fields=[["教师姓名",record.name],["所属学院",find("college",record.collegeId)?.name||"学院不可用"]];
+      if (kind==="course") fields=[["课程名称",record.name],["课程类型",record.type]];
+      showModal(({teacher:"教师档案",course:"课程档案",offering:"开课管理 · 正式档案"})[kind],facts([...fields,["启用状态",record.enabled?"已启用":"已停用"],["正式编号",record.id]]),null,null);
+    }
+    function startDecision(action) {
+      const app=state.shown, check=state.snapshot;
+      if (!check || app?.status!=="pending" || state.warning) return;
+      const subject=esc(titleFor(app));
+      if (action==="reject") {
+        showModal("驳回申请",'<p class="hint">'+subject+'</p><label for="reason">驳回原因</label><textarea id="reason" required placeholder="写明需要修正的字段和原因"></textarea>',"确认驳回","reject",{focusReason:true});return;
+      }
+      if (check.mode==="blocked") return;
+      if (action==="adopt") {
+        const targetId=app.kind==="offering"?check.offering?.id:state.candidate;
+        if (!targetId) return;
+        const target=find(app.kind,targetId);
+        const context=app.kind==="teacher" ? " · "+(find("college",target?.collegeId)?.name || "学院不可用") : app.kind==="course" ? " · "+(target?.type||"") : "";
+        showModal("采用已有条目",'<p>将「'+subject+'」关联到正式档案「'+esc(target?.name || titleFor(app))+esc(context)+'」。</p><p class="hint">正式编号 '+esc(targetId)+'</p>',"确认采用","adopt");return;
+      }
+      const complete=check.mode==="complete";
+      const hasCandidates=app.kind!=="offering" && (check.candidates||[]).length>0;
+      const copy=complete ? "将申请中仍缺失的教学信息写入当前开课，沿用原开课编号。" : hasCandidates ? "目录中有同名候选。确认本次申请属于另一对象后，将创建一条独立的正式档案。" : "审核通过后，具备学习平台访问资格的学生可查看正式条目。";
+      showModal(complete?"通过并补齐":"通过并发布",'<p>'+subject+'</p><p class="hint">'+copy+'</p>',complete?"确认补齐":"确认发布","approve");
+    }
+    function commit(event) {
+      event.preventDefault();
+      const action=state.modal;
+      if (!action) {closeModal();return}
+      const app=state.shown, check=state.snapshot;
+      if (!app || !check) {closeModal();return}
+      const command={action,token:check.token};
+      if (action==="reject") {
+        command.reason=el("reason").value.trim();
+        if (!command.reason) {el("modal-error").textContent="请填写具体驳回原因。";el("reason").focus();return}
+      }
+      if (action==="adopt") command.targetId=app.kind==="offering" ? check.offering?.id : state.candidate;
+      try {
+        const done=D.review(state.role,app.id,command);
+        closeModal();state.selected=done.id;load({keep:true});toast(done.status==="rejected"?"申请已驳回":results[done.result]||"申请已通过");
+      } catch(error) {
+        closeModal();state.warning=error.message+" 请重新读取详情后再处理。";
+        renderDetail();toast("审核未完成");
+      }
+    }
+    el("role").addEventListener("change",event=>{
+      if(el("dialog").open) closeModal();
+      state.role=event.target.value;state.status="pending";allFilters();load();
+    });
+    el("refresh-btn").addEventListener("click",()=>{load({keep:true});if(state.data) toast("已读取最新申请")});
+    el("kind").addEventListener("change",event=>{state.kind=event.target.value;refilter()});
+    el("search").addEventListener("input",event=>{state.search=event.target.value;refilter()});
+    el("clear").addEventListener("click",()=>{allFilters();refilter()});
+    el("tabs").addEventListener("click",event=>{
+      const tab=event.target.closest("[data-status]");
+      if(tab){state.status=tab.dataset.status;refilter()}
+    });
+    el("requests").addEventListener("click",event=>{
+      if (event.target.closest("[data-reset-filters]")) {allFilters();state.status="all";refilter();return}
+      const row=event.target.closest("[data-id]");
+      if (!row) return;
+      try {state.data=D.admin(state.role)} catch(error){deny(error.message);return}
+      selectRequest(row.dataset.id);renderTabs();renderList();renderDetail();
+      if (matchMedia("(max-width:680px)").matches) el("detail").focus();
+    });
+    el("detail").addEventListener("click",event=>{
+      const link=event.target.closest("[data-record-kind]");
+      if(link){showRecord(link.dataset.recordKind,link.dataset.recordId);return}
+      if(event.target.closest("[data-refresh]")){load({keep:true});return}
+      const action=event.target.closest("[data-action]");
+      if(action && !action.disabled) startDecision(action.dataset.action);
+    });
+    el("detail").addEventListener("change",event=>{
+      if (event.target.name==="candidate") {
+        state.candidate=event.target.value;
+        const adopt=el("detail").querySelector('[data-action="adopt"]');
+        if(adopt) adopt.disabled=state.snapshot?.mode==="blocked" || Boolean(state.warning);
+      }
+    });
+    el("close-dialog").addEventListener("click",closeModal);
+    el("dialog").addEventListener("cancel",()=>{state.modal=null;el("modal-body").replaceChildren()});
+    el("dialog-form").addEventListener("submit",commit);
+    window.addEventListener("storage",()=>{
+      if (state.role==="crisis") return;
+      try {
+        state.data=D.admin(state.role);
+        renderTabs();renderList();
+        if (!state.shown) {selectRequest(filtered()[0]?.id);renderDetail();return}
+        if (state.shown.status!=="pending") {selectRequest(state.selected);renderDetail();return}
+        if (!state.data.applications.some(app=>app.id===state.selected)) {
+          if (el("dialog").open) closeModal();
+          selectRequest(filtered()[0]?.id);renderList();renderDetail();toast("原申请已移出审核队列");return;
+        }
+        const live=D.inspect(state.role,state.selected);
+        if (live.token!==state.snapshot?.token) {
+          state.warning="这条申请的审核依据已变化，请重新读取并核对。";
+          if (el("dialog").open) closeModal();
+          renderDetail();
+        }
+      } catch(error) {
+        if (el("dialog").open) closeModal();
+        state.warning=error.message+" 请重新读取详情。";renderDetail();
+      }
+    });
+    load();
+  </script>
+</body>
+</html>
