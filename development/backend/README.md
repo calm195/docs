@@ -1,5 +1,9 @@
 # 后端现状
 
+## 授课体验评论 v2.3
+
+2026-12-02，`develop@ec29d9c6fdf0b36d40fe9694fd03327e0743a6e4` 实现独立评论读写、人工复核、举报下架结案及注销清理。迁移 `0041_learning_comments` 约束同人同开课有效评论唯一。隔离 PostgreSQL、Redis 全量通过 26 组原生集成、57 个必需用例。本机 API 与小程序、管理端联调使用合成文本检测结果。[接口增量](../../contracts/learning-platform.v2.3.md) · [联调记录](../../design/learning-platform-v2.3/delivery.md#2026-12-02-本地实施与联调)
+
 ## 目录名称审核与学生卡回收
 
 2026-12-02，`develop@211ba0443e095adf295cfe9186e5f5d71f6cf1ba`。后端在学生送审时检测公开名称，并把检测凭据保存在原申请的加密数据中。发布时复核最新词库及资格。旧任课补充重提复核原教师与课程。学生卡 worker 的扫描与废弃照片清理轮流优先，历史审核引用和有效租约仍受保护。[接口补充](../../contracts/learning-platform-name-review.v1.md) · [修复与回归](../../reviews/three-client-code-review-2026-12-02.md#修复回归)

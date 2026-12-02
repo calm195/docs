@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6ef">
+  <title>授课体验 · 鲤源池学习平台</title>
+  <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="mini.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="studio-top">
+    <div class="studio-bar">
+      <div class="studio-brand">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="" width="35" height="35">
+        <span>鲤源池 <small>学习平台</small></span>
+      </div>
+      <nav class="studio-switch" aria-label="原型视图">
+        <a id="nav-mini" href="#mini">学生小程序</a>
+        <a id="nav-admin" href="#admin">治理管理端</a>
+      </nav>
+      <button type="button" id="reset-preview" class="studio-reset">重置演示</button>
+    </div>
+  </header>
+  <main>
+    <div id="student-stage" class="studio-stage">
+      <section id="mini-root" aria-label="学生小程序"></section>
+      <aside class="studio-panel" aria-label="原型走查">
+        <div class="studio-intro">
+          <h1>授课体验评论</h1>
+          <p>在课程里选择一位任课老师，阅读同学的课堂体验，或匿名写下自己的感受。</p>
+        </div>
+        <details id="demo-settings" class="studio-card">
+          <summary>演示设置</summary>
+          <div class="studio-fields">
+            <label for="demo-account">学生身份</label>
+            <select id="demo-account">
+              <option value="a">学生甲 · 已认证</option>
+              <option value="b">学生乙 · 已认证</option>
+              <option value="muted">禁言学生</option>
+              <option value="unverified">未认证学生</option>
+              <option value="guest">游客</option>
+              <option value="banned">封禁账号</option>
+            </select>
+            <label for="demo-mode">模拟文本检测结果</label>
+            <select id="demo-mode">
+              <option value="pass">检测通过，直接公开</option>
+              <option value="review">进入人工复核</option>
+              <option value="block">明确违规，提示修改</option>
+              <option value="error">检测暂不可用，可重试</option>
+            </select>
+            <div class="studio-offering">
+              <span>当前任课记录</span>
+              <button type="button" id="toggle-offering"></button>
+            </div>
+          </div>
+        </details>
+        <details class="studio-walk">
+          <summary>怎样走查双端流程？</summary>
+          <ol>
+            <li>选「进入人工复核」，以学生甲写一条授课体验。</li>
+            <li>到「治理管理端」打开这条待审评论并通过。</li>
+            <li>回小程序切换学生乙，查看匿名效果并举报。到管理端处理举报，再回到课程核对公开条数。</li>
+          </ol>
+        </details>
+      </aside>
+    </div>
+    <section id="admin-root" aria-label="治理管理端" hidden></section>
+  </main>
+  <dialog id="reset-dialog" class="studio-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">重置本次演示？</h2>
+    <p>两端会恢复为初始样例，此次新增的评论、草稿和处理记录将清除。</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>取消</button>
+      <button value="reset" class="studio-confirm">重置演示</button>
+    </form>
+  </dialog>
+  <script src="model.js"></script>
+  <script src="mini.js"></script>
+  <script src="admin.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
