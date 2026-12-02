@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>独立话题标签 · 鲤愿池小程序设计</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="interaction.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap bar">
+    <div class="brand"><i aria-hidden="true">#</i><strong>鲤愿池</strong><span>小程序设计</span></div>
+    <a href="../index.html">上版对照</a>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>独立话题标签</h1>
+      <p>在标题或正文里输入 <kbd>#</kbd>，接着写话题名。看它怎样从输入框进入标签行。</p>
+    </section>
+    <div class="board">
+      <section class="panel composer" aria-labelledby="write-label">
+        <div class="panel-bar"><h2 id="write-label">写心事</h2><button type="button" id="reset-demo">重置示例</button></div>
+        <div class="panel-body">
+          <div class="field"><label for="title-input">标题</label><input id="title-input" autocomplete="off" placeholder="给心事起个名字"></div>
+          <div class="field"><label for="body-input">正文</label><textarea id="body-input" rows="3" placeholder="写下想说的话"></textarea></div>
+          <section class="editor-topics" aria-label="已识别的话题">
+            <h3>已识别的话题</h3><div id="draft-tags" class="topics"></div>
+            <p class="hint">点标签名可修改，点 × 移除。</p>
+          </section>
+          <p id="draft-tip" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="panel reader" aria-labelledby="read-label">
+        <div class="panel-bar"><h2 id="read-label">详情预览</h2><span class="preview-type">悄悄话</span></div>
+        <div class="reading-canvas">
+          <article class="post">
+            <h3 id="detail-title"></h3>
+            <p class="author">小鲤鱼</p>
+            <p id="detail-body"></p>
+            <div id="detail-tags" class="topics" aria-label="帖子话题"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <section class="try" aria-labelledby="try-title">
+      <h2 id="try-title">试试看</h2>
+      <p>在正文末尾输入 <kbd>#</kbd> 和「自习」，按空格继续写正文。再把「自习」改成「晚自习」，查看右侧预览。</p>
+    </section>
+  </main>
+</body>
+</html>

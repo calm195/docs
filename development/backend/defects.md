@@ -1,5 +1,7 @@
 # 后端缺陷与缺口
 
+课程评论的本地联调环境在新发评论时收到微信文本检测依赖 503，本轮使用已有的合成评论验收举报与撤回。正式检测服务的授课体验发表仍待目标环境验收。[课程评论与标签联调](../../design/campus-improvements-2026-12-02/README.md#本地实施与联调) 独立话题的微信命中转人工已用模拟提供方验证，正式 AppID 的检测结果待目标环境验收。[话题版本与审核](../../contracts/content-topics.v2.md)
+
 授课体验评论在隔离数据库与合成检测结果下通过。本次仍待正式微信文本服务和目标环境迁移账本验证。[授课体验评论接口](../../contracts/learning-platform.v2.3.md)
 
 学习目录申请的正式 AppID 内容检测、目标库迁移与生产角色授权、真实申请处置仍待在目标环境验证。名称预检的隔天收录使用合成微信结果回归，正式 AppID 的提交与旧申请过窗恢复待验收。[接口补充](../../contracts/learning-platform-name-review.v1.md) · [联调与交付记录](../../design/learning-platform-v2.1/delivery.md)

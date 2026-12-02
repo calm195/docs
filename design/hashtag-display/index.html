@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>话题标签显示 · 鲤愿池小程序设计</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">#</span><strong>鲤愿池</strong><span class="brand-divider"></span><span class="brand-context">小程序设计</span></div>
+      <a class="jump" href="v2/index.html">独立标签新版 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="page-intro">
+      <h1>话题标签显示<span class="heading-period" aria-hidden="true"></span></h1>
+      <p>正文折叠后，末尾的话题也能被看见和点开。</p>
+    </div>
+
+    <div class="studio">
+      <aside class="controls" aria-label="原型设置">
+        <div class="control-group">
+          <h2>预览场景</h2>
+          <nav id="scenes" aria-label="预览场景">
+            <button type="button" data-scene="feed" aria-pressed="true"><i class="scene-icon feed-icon" aria-hidden="true"></i>广场卡片</button>
+            <button type="button" data-scene="topic" aria-pressed="false"><i class="scene-icon hash-icon" aria-hidden="true">#</i>话题聚合</button>
+            <button type="button" data-scene="detail" aria-pressed="false"><i class="scene-icon detail-icon" aria-hidden="true"></i>原帖详情</button>
+            <button type="button" data-scene="editor" aria-pressed="false"><i class="scene-icon edit-icon" aria-hidden="true">✎</i>发帖输入</button>
+          </nav>
+        </div>
+        <div class="control-group sample-group">
+          <h2>内容样例</h2>
+          <div id="samples" role="group" aria-label="内容样例">
+            <button type="button" data-sample="normal" aria-pressed="true">普通帖</button>
+            <button type="button" data-sample="long" aria-pressed="false">长文尾标</button>
+            <button type="button" data-sample="many" aria-pressed="false">多个标签</button>
+            <button type="button" data-sample="none" aria-pressed="false">无标签</button>
+          </div>
+        </div>
+        <p class="rail-note">可直接点预览中的话题、帖子和返回按钮。两侧展示同一份内容。</p>
+      </aside>
+
+      <section class="comparisons" aria-label="方案对照">
+        <div class="mobile-mode" role="group" aria-label="对照版本">
+          <button type="button" data-view="after" aria-pressed="true">优化方案</button>
+          <button type="button" data-view="before" aria-pressed="false">当前显示</button>
+        </div>
+        <div id="screens" data-view="after">
+          <article class="design-panel proposal" data-panel="after">
+            <header class="panel-head"><span class="swatch" aria-hidden="true"></span><h2>优化方案</h2></header>
+            <div class="device">
+              <div class="system" aria-hidden="true"><b>09:41</b><span class="signals"><i></i><i></i><i></i><i></i></span><span class="battery"></span></div>
+              <div class="app-viewport" id="after-screen" aria-label="优化方案小程序"></div>
+              <div class="system-bottom" aria-hidden="true"><i></i></div>
+            </div>
+          </article>
+          <article class="design-panel baseline" data-panel="before">
+            <header class="panel-head"><span class="swatch" aria-hidden="true"></span><h2>当前显示</h2></header>
+            <div class="device">
+              <div class="system" aria-hidden="true"><b>09:41</b><span class="signals"><i></i><i></i><i></i><i></i></span><span class="battery"></span></div>
+              <div class="app-viewport" id="before-screen" aria-label="现状小程序"></div>
+              <div class="system-bottom" aria-hidden="true"><i></i></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="rules" class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">交互规则</h2>
+      <dl>
+        <div><dt>广场里找话题</dt><dd>从公开标题和全文提取，折叠前去重。默认显示两枚，更多话题可展开。点话题进聚合，点帖子进详情。</dd></div>
+        <div><dt>打开后读原文</dt><dd>详情保留作者写法。聚合页标明每条结果的广场来源，当前话题只作标题，返回可回到原来的阅读位置。</dd></div>
+        <div><dt>发帖时看识别结果</dt><dd>在标题或正文输入井号，预览只展示有效话题。识别结果随输入变化，草稿和待审内容不会因此进入广场。</dd></div>
+      </dl>
+    </section>
+  </main>
+  <script>
+    const screens = document.querySelector('#screens');
+    for (const button of document.querySelectorAll('[data-view][type=button]')) {
+      button.addEventListener('click', () => {
+        screens.dataset.view = button.dataset.view;
+        for (const item of document.querySelectorAll('.mobile-mode button')) {
+          item.setAttribute('aria-pressed', String(item === button));
+        }
+      });
+    }
+  </script>
+</body>
+</html>

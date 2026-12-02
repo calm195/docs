@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>广场话题 · 交互原型</title>
+  <link rel="stylesheet" href="prototype.css">
+  <style>
+    .tag-layout { display:grid; grid-template-columns:minmax(0, 29rem) minmax(15rem, 22rem); gap:1.5rem; align-items:start; justify-content:center }
+    .tag-layout * { box-sizing:border-box }
+    .tag-layout .panel { min-width:0 }
+    .tag-screen { background:#fff; border-radius:1rem; overflow:hidden }
+    .tag-screen-head { padding:1.25rem 1.35rem; background:#f2f7f5; border-bottom:1px solid #d7e4de }
+    .tag-screen-head h2 { margin:.45rem 0 0; color:#162d30; line-height:1.35; overflow-wrap:anywhere }
+    .tag-screen-body { padding:0 1.25rem 1.25rem }
+    .tag-entry { padding:1rem 0; border-bottom:1px solid #e0e9e5 }
+    .tag-entry h3 { font-size:1.08rem; line-height:1.55; margin:.4rem 0 .25rem }
+    .tag-entry p { margin:.25rem 0 .6rem; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere }
+    .tag-byline, .tag-help { color:#52645c; font-size:.88rem; line-height:1.6 }
+    button.tag-link, button.tag-text { appearance:none; background:transparent; border:0; padding:0; border-radius:0; min-height:0; font:inherit; cursor:pointer; color:#116663 }
+    button.tag-link { font-weight:650; text-decoration:underline; text-decoration-color:#a2c8bf; text-underline-offset:.18em; overflow-wrap:anywhere }
+    button.tag-text { display:inline-block; min-height:2rem }
+    .tag-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem }
+    .tag-tools label { display:block; font-size:.9rem; margin:.75rem 0 .3rem }
+    .tag-tools textarea, .tag-tools input { width:100%; padding:.5rem .65rem; font:inherit; color:#172a2b; border:1px solid #b4c3bd; border-radius:.45rem; background:white }
+    .tag-tools textarea { min-height:5.3rem; resize:vertical }
+    .tag-tools p { margin:.6rem 0 }
+    .tag-tools hr { border:0; border-top:1px solid #d8e4df; margin:1rem 0 }
+    .tag-space { margin-top:.8rem }
+    @media (max-width:720px) { .tag-layout { grid-template-columns:minmax(0,1fr) } }
+  </style>
+  <script src="tags.js" defer></script>
+</head>
+<body>
+  <header class="mast"><a href="index.html">← 原型总览</a><h1>广场话题</h1></header>
+  <main class="stage tag-layout">
+    <section class="panel tag-screen" aria-label="小程序预览">
+      <div id="screen-head" class="tag-screen-head"></div>
+      <div id="screen-body" class="tag-screen-body"></div>
+    </section>
+    <section class="panel tag-tools" aria-label="评审走查">
+      <h2>走查样例</h2>
+      <p class="tag-help">从任一广场点「#考研」，查看三处公开的相关内容。重复使用该标签的帖子只出现一次。每次加载两条，便于试翻页。</p>
+      <button type="button" class="tag-text" id="open-empty">查看 #安静角落 →</button>
+      <hr>
+      <h3>模拟一条心事</h3>
+      <label for="draft-title">标题</label><input id="draft-title" value="找到了适合自习的角落">
+      <label for="draft-body">正文</label><textarea id="draft-body">图书馆东侧很安静。 #安静角落</textarea>
+      <p class="tag-help" id="preview" aria-live="polite"></p>
+      <div class="tag-controls"><button class="primary" id="toggle-public" type="button">模拟审核通过并公开</button></div>
+      <p class="tag-help" id="draft-status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

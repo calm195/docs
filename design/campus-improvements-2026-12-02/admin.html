@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理导航与举报类型 · 鲤源池</title>
+  <link rel="stylesheet" href="prototype.css">
+  <style>
+    .admin-demo { max-width: 28rem; margin: 0 auto; }
+    .admin-demo.wide { max-width: none; display: grid; grid-template-columns: minmax(11rem, 1fr) 3fr; }
+    .admin-demo.wide .topline { grid-column: 2; grid-row: 1; }
+    .admin-demo.wide nav { grid-column: 1; grid-row: 1 / 3; max-height: none; }
+    .admin-demo.wide .admin-content { grid-column: 2; grid-row: 2; }
+    .admin-demo nav, .topline { padding: .7rem; border-bottom: 1px solid var(--line); }
+    .admin-demo nav { background: #e9f3ed; max-height: 55dvh; overflow: auto; }
+    .admin-demo nav button { text-align: left; width: 100%; margin: .18rem 0; }
+    .admin-demo nav details { margin: .2rem 0; }
+    .admin-demo nav summary { cursor: pointer; padding: .55rem .2rem; font-weight: 650; }
+    .admin-demo [aria-current="page"] { color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+    .admin-demo .topline { display:flex; align-items:center; justify-content: space-between; gap:.5rem; }
+    .admin-content { padding: 1rem; }
+    .admin-content li { padding: .4rem 0; }
+    .admin-content ul { padding-left: 1.3rem; }
+    .demo-controls { margin: 0 auto 1rem; max-width: 28rem; }
+    .demo-controls select { width: 100%; padding: .4rem; margin: .25rem 0; }
+    #nav-notice { margin: 0; padding: .5rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-bottom: 1px solid #c6dbce; background: #f1f8ef; color: #225940; }
+    .admin-demo.wide .admin-content { grid-row: 2 / 4; }
+  </style>
+</head>
+<body>
+  <header class="mast"><a href="index.html">‹ 返回原型目录</a><h1>管理端导航</h1></header>
+  <main class="stage">
+    <div class="demo-controls">
+      <label for="layout">预览布局</label>
+      <select id="layout"><option value="phone">手机 · 菜单按需展开</option><option value="desktop">桌面 · 侧栏常驻</option></select>
+      <button type="button" id="login-again">重播登录成功提示</button>
+    </div>
+    <section class="panel admin-demo" id="shell" aria-label="超级管理员工作台">
+      <nav aria-label="管理菜单" id="menu" hidden>
+        <button type="button" data-page="首页" aria-current="page">首页</button>
+        <details><summary>学习平台</summary><button type="button" data-page="课程管理">课程管理</button><button type="button" data-page="教师与学院">教师与学院</button></details>
+        <details><summary>系统管理</summary><button type="button" data-page="举报类型">举报类型</button></details>
+      </nav>
+      <div class="topline"><button type="button" aria-controls="menu" aria-expanded="false" id="toggle">展开菜单</button><span>超级管理员</span></div>
+      <article class="admin-content" aria-live="polite">
+        <div id="nav-notice" hidden><span role="status">登录成功</span><button type="button" aria-label="关闭登录提示" id="dismiss">关闭</button></div>
+        <h2 id="heading">首页</h2>
+        <div id="home">待办事项</div>
+        <ul id="courses" hidden><li>城市与建筑</li><li>数据结构</li></ul>
+        <ul id="teachers" hidden><li>林老师 · 建筑学院</li></ul>
+        <div id="dictionary" hidden>
+          <p>课程评论专用 · 已发布</p>
+          <ol><li>非议学校</li><li>非议老师</li><li>内容不实</li><li>意图引战</li></ol>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const select = document.getElementById("layout");
+    const menu = document.getElementById("menu");
+    const toggle = document.getElementById("toggle");
+    const shell = document.getElementById("shell");
+    const destinations = { "首页": "home", "课程管理": "courses", "教师与学院": "teachers", "举报类型": "dictionary" };
+    function displayMenu(open) {
+      const wide = select.value === "desktop";
+      shell.classList.toggle("wide", wide);
+      toggle.hidden = wide;
+      menu.hidden = !(open || wide);
+      toggle.textContent = open ? "收起菜单" : "展开菜单";
+      toggle.setAttribute("aria-expanded", String(open || wide));
+    }
+    select.addEventListener("change", () => displayMenu(false));
+    toggle.addEventListener("click", () => displayMenu(menu.hidden));
+    const notice = document.getElementById("nav-notice");
+    let noticeTimer;
+    function closeNotice() {
+      clearTimeout(noticeTimer);
+      notice.hidden = true;
+    }
+    function showNotice() {
+      closeNotice();
+      notice.hidden = false;
+      noticeTimer = setTimeout(closeNotice, 3000);
+    }
+    document.getElementById("dismiss").addEventListener("click", closeNotice);
+    document.getElementById("login-again").addEventListener("click", () => {
+      displayMenu(false);
+      showNotice();
+    });
+    showNotice();
+    for (const item of menu.querySelectorAll("[data-page]")) {
+      item.addEventListener("click", () => {
+        const page = item.dataset.page;
+        for (const link of menu.querySelectorAll("[data-page]")) link.removeAttribute("aria-current");
+        item.setAttribute("aria-current", "page");
+        document.getElementById("heading").textContent = page;
+        for (const [name, id] of Object.entries(destinations)) document.getElementById(id).hidden = page !== name;
+        displayMenu(false);
+        if (!toggle.hidden) toggle.focus();
+      });
+    }
+  </script>
+</body>
+</html>

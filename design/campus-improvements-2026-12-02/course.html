@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授课体验 · 课程评论原型</title>
+  <link rel="stylesheet" href="./prototype.css">
+  <style>
+    [hidden] { display: none !important; }
+    .course-stage { max-width: 44rem; display: grid; gap: .8rem; }
+    .course-row, .course-actions, .course-tools { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+    .course-row { justify-content: space-between; }
+    .course-stage h1, .course-stage h2, .course-stage p { margin: .35rem 0 .65rem; }
+    .course-meta, .review-date { color: #516663; font-size: .88rem; }
+    .course-tools { padding: .5rem 0; }
+    .course-tools select, .course-tools button, .course-actions button, .review-action, #course-feedback button { min-height: 44px; }
+    .course-tools select { max-width: 100%; padding: .45rem; border-radius: .5rem; border: 1px solid #b4c7c3; background: white; color: inherit; }
+    .course-reviews { margin: .5rem 0; padding: 0; list-style: none; }
+    .course-reviews li { border-top: 1px solid #dce7e4; padding: .65rem 0; }
+    .review-date { display: block; }
+    .course-hero { border-left: .28rem solid #39756c; }
+    .course-dialog { width: min(26rem, 91vw); box-sizing: border-box; border: 1px solid #c8d8d3; border-radius: 1rem; padding: 1.3rem; color: #173c35; box-shadow: 0 1.5rem 4rem #153c353d; }
+    .course-dialog::backdrop { background: #112e2a75; }
+    .course-dialog h2 { margin-top: 0; }
+    .course-dialog fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+    .course-dialog label { display: flex; align-items: center; gap: .6rem; min-height: 44px; border-bottom: 1px solid #e3ece8; }
+    #course-feedback { position: fixed; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 3.8rem); left: 50%; transform: translateX(-50%); width: min(27rem, calc(100% - 1.5rem)); box-sizing: border-box; padding: .3rem .6rem .3rem .3rem; border: 1px solid #65968c; border-radius: .8rem; background: #f4fcf8; color: #163c32; box-shadow: 0 .3rem 1rem #173c3526; }
+    #course-feedback[data-kind="error"] { background: #fff5ee; border-color: #ae7154; color: #733e2f; }
+    #course-feedback[data-kind="uncertain"] { background: #fff9e9; border-color: #b69a50; color: #664d16; }
+    #course-feedback button { margin-left: auto; }
+  </style>
+  <script defer src="./course.js"></script>
+</head>
+<body>
+  <header class="mast"><a href="./index.html">‹ 返回原型目录</a></header>
+  <main class="stage course-stage">
+    <section class="panel course-hero">
+      <p class="course-meta" id="page-name">课程详情</p>
+      <h1>城市与建筑</h1>
+      <p>林老师 · 建筑学院 · 2 学分</p>
+    </section>
+    <section class="panel" aria-labelledby="reviews-heading">
+      <div class="course-row"><h2 id="reviews-heading">授课体验</h2><span id="review-total" class="course-meta"></span></div>
+      <ul id="reviews" class="course-reviews"></ul>
+      <div class="course-actions">
+        <button hidden id="retry" class="primary" type="button"></button>
+        <button hidden id="all" type="button">查看全部评论</button>
+        <button hidden id="more" type="button">继续加载</button>
+        <button hidden id="verify" class="primary" type="button">核实本次操作</button>
+        <button hidden id="receipt" type="button">查看本人回执</button>
+        <button hidden id="back" type="button">返回课程详情</button>
+      </div>
+    </section>
+    <section class="panel" aria-label="评审场景">
+      <div class="course-tools">
+        <label for="scenario">评审场景</label>
+        <select id="scenario">
+          <option value="normal">正常读取与举报</option>
+          <option value="first">首屏读取失败</option>
+          <option value="next">全部评论续页失败</option>
+          <option value="uncertain">撤回请求超时</option>
+        </select>
+        <button type="button" id="reset">重置场景</button>
+      </div>
+    </section>
+  </main>
+  <div id="course-feedback" class="course-row" hidden>
+    <span id="feedback-copy" role="status"></span><button type="button" id="dismiss" aria-label="关闭提示">×</button>
+  </div>
+  <dialog id="report" class="course-dialog" aria-labelledby="report-title">
+    <h2 id="report-title">举报授课体验</h2>
+    <form id="reasons">
+      <fieldset><legend>请选择一个举报原因</legend>
+        <label><input type="radio" name="reason" value="非议学校">非议学校</label>
+        <label><input type="radio" name="reason" value="非议老师">非议老师</label>
+        <label><input type="radio" name="reason" value="内容不实">内容不实</label>
+        <label><input type="radio" name="reason" value="意图引战">意图引战</label>
+      </fieldset>
+      <div class="course-actions"><button type="button" data-close="report">取消</button><button type="submit" class="primary" id="send-report" disabled>提交举报</button></div>
+    </form>
+  </dialog>
+  <dialog id="withdraw" class="course-dialog" aria-labelledby="withdraw-title">
+    <h2 id="withdraw-title">撤回这条授课体验？</h2>
+    <p>撤回后其他同学无法查看，你可以重新撰写。</p>
+    <div class="course-actions"><button type="button" data-close="withdraw">取消</button><button id="confirm-withdraw" type="button" class="primary">确认撤回</button></div>
+  </dialog>
+  <dialog id="history" class="course-dialog" aria-labelledby="history-title">
+    <h2 id="history-title">我的授课体验</h2><p>已撤回</p>
+    <button type="button" class="primary" data-close="history">关闭</button>
+  </dialog>
+</body>
+</html>

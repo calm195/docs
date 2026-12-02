@@ -8,6 +8,8 @@
 
 当前两端视觉与交互依据：[原型 v2 与开发参考](design/prototypes-v2/README.md)、[小程序路由映射](design/prototypes-v2/routes-mini.json)、[管理端路由映射](design/prototypes-v2/routes-admin.json)，实施顺序见[跨端计划](plans/README.md)。已有实现与字段追溯继续使用[页面与组件设计](design/client-experience-v1.md)、[全路由结构设计](design/client-page-families-v1.md)、[小程序全路由清单](design/client-pages-miniprogram-v1.md)、[管理端全路由清单](design/client-pages-admin-v1.md)、[样板接口边界](design/client-sample-api-v1.md)和[管理内容统计](contracts/admin-content-stats.v1.md)。原型合成数据不变更下列业务协议。
 
+公开内容发现、学习平台举报与两端外壳本轮共用[体验优化需求](requirements/campus-improvements-2026-12-02.md)、[跨广场标签、短提示及导航设计](design/campus-improvements-2026-12-02/README.md)、[标签与课程举报接口](contracts/campus-improvements.v1.md)和[人工审核通过后的公开提示](contracts/reviewed-content-notices.v2.md)。小程序标签的视觉交互评审见[显示设计与可点击原型](design/hashtag-display/README.md)。 独立话题的输入、阅读和版本字段见[交互设计 v2](design/hashtag-display/v2/README.md)与[话题契约 v2](contracts/content-topics.v2.md)。
+
 | 模块 | 当前范围 | 需求/设计 | 协议入口 |
 | --- | --- | --- | --- |
 | 包分配活动 | 公开活动浏览、活动报名、审核、个人与理想型标签、候选评分、全员自动分配、人工配对、结果发布和每日任务 | [需求v1](requirements/matchmaking-v1.md)、[设计v1](design/matchmaking-v1.md)、[自动分配设计v3](design/matchmaking-auto-pairing-v3.md) | [活动协议v1](contracts/matchmaking.v1.md)、[活动协议v2](contracts/matchmaking.v2.md)、[活动协议v3](contracts/matchmaking.v3.md)、[理想型特质v4](contracts/matchmaking.v4.md)、[个人特质与自动分配v6](contracts/matchmaking.v6.md)、[偏好与年级v7](contracts/matchmaking.v7.md)、[分类与结果状态v8](contracts/matchmaking.v8.md)、[公开活动v9](contracts/matchmaking.v9.md) |
