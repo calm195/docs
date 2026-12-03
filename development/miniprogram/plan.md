@@ -1,5 +1,7 @@
 # 小程序后续计划
 
+使用同一公开心愿和两个学生账号，在 iOS、Android 真机分别验证站内、好友、朋友圈和带码卡片回流，核对取消或完成登录与认证后的页面位置和操作续接，并回归半匿名本人、已申请和链接失效的路径。[心愿详情验收](../../design/wish-share-admin-ui-2026-12-03/README.md#开发顺序与验收)
+
 使用含心愿、悄悄话与还愿故事的同一组标签，在 iOS 和 Android 微信各验证三处跳转、从展开卡片返回的阅读位置、全角输入预览、弱网和大字号。目标环境完成回填与字典初始化后再开放入口。[验收范围](../../requirements/campus-improvements-2026-12-02.md) · [显示与交互](../../design/hashtag-display/README.md) 独立输入还需验证选中文候选时不提交、软键盘完成后回到原字段、连续输入两个话题。[输入与验收](../../design/hashtag-display/v2/README.md)
 
 授课体验评论在 iOS 和 Android 微信用相同课程样例验收输入法、返回、长文、换号与弱网回执，核对正式文本检测四种结果。[小程序逐项验收](../../design/learning-platform-v2.3/delivery.md#小程序任务)

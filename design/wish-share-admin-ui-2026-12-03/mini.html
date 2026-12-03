@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小程序 · 分享的心愿</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="mini.js" defer></script>
+</head>
+<body class="review-page">
+  <header class="review-bar">
+    <a class="review-brand" href="index.html"><img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="">原型目录</a>
+    <a href="admin.html">管理端原型 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="mini-layout">
+    <section class="mini-controls" aria-labelledby="mini-title">
+      <h1 id="mini-title">心愿详情</h1>
+      <p>切换入口，查看同一条心愿。点点赞、收藏、分享或应愿，比较不同登录与认证状态下的操作。</p>
+      <div class="scenario-panel">
+        <h2>样例设置</h2>
+        <label>入口
+          <select id="entry">
+            <option value="friend">微信好友卡片</option>
+            <option value="poster">带码卡片</option>
+            <option value="timeline">朋友圈单页</option>
+            <option value="ordinary">心愿池</option>
+            <option value="home">首页与热榜</option>
+            <option value="topic">话题页</option>
+            <option value="favorite">收藏与消息</option>
+            <option value="mine">我的心愿</option>
+          </select>
+        </label>
+        <label>当前身份
+          <select id="account">
+            <option value="guest">游客</option>
+            <option value="verified">已登录且认证</option>
+            <option value="unverified">已登录，待认证</option>
+            <option value="owner">半匿名心愿的作者</option>
+            <option value="pending">已有进行中申请</option>
+          </select>
+        </label>
+        <label>登录结果
+          <select id="login-outcome">
+            <option value="verified">登录成功，已有认证</option>
+            <option value="unverified">登录成功，需要认证</option>
+            <option value="fail">登录失败</option>
+            <option value="invalid">登录期间心愿下架</option>
+          </select>
+        </label>
+        <label>心愿样例
+          <select id="fixture">
+            <option value="full">有图片、话题和统计</option>
+            <option value="plain">纯文字，缺少可选信息与统计</option>
+            <option value="zero">纯文字，只有评论数 0</option>
+            <option value="invalid">分享已失效</option>
+            <option value="archived">本人已实现的心愿</option>
+          </select>
+        </label>
+        <label>评论状态
+          <select id="comments-state">
+            <option value="empty">暂无公开评论</option>
+            <option value="closed">评论已关闭</option>
+            <option value="failure">评论读取失败</option>
+            <option value="withdrawn">存在已撤回楼层</option>
+          </select>
+        </label>
+        <button type="button" id="reset" class="review-button">重置样例</button>
+      </div>
+    </section>
+    <section class="phone-stage" aria-label="小程序预览">
+      <div class="phone">
+        <header class="phone-header"><span aria-hidden="true">❮</span><strong>心愿详情</strong><span class="phone-capsule" aria-hidden="true">•••　◉</span></header>
+        <div class="mini-readonly" id="readonly-host" hidden>微信朋友圈单页 <button type="button" class="mini-button" data-action="enter">前往小程序</button></div>
+        <div class="phone-scroll" id="phone-scroll" tabindex="0" aria-label="心愿详情内容">
+          <div id="wish-content"></div>
+        </div>
+        <div class="mini-overlay" id="mini-overlay" hidden>
+          <section id="mini-dialog" class="mini-dialog" role="dialog" aria-labelledby="mini-dialog-title" tabindex="-1"></section>
+        </div>
+        <div class="mini-toast" role="status" id="mini-toast" hidden></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

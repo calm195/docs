@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鲤源池管理端 · 工作台原型</title>
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-preview">
+  <a class="admin-skip" href="#workspace">跳到页面内容</a>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a class="admin-brand" data-page="home" href="?page=home"><span aria-hidden="true">鲤</span><div>鲤源池<small>管理端</small></div></a>
+      <nav aria-label="管理菜单">
+        <a class="admin-home" data-page="home" href="?page=home">首页</a>
+        <section>
+          <h2>内容治理</h2>
+          <a data-page="wordlists" href="?page=wordlists">词库管理</a>
+          <div class="nav-leaves">
+            <a data-page="builtin" href="?page=builtin">内置词库</a>
+            <a data-page="history" href="?page=history">发布记录</a>
+          </div>
+        </section>
+        <section><h2>学习平台</h2><a data-page="courses" href="?page=courses">课程管理</a></section>
+        <section><h2>资料管理</h2><a data-page="resources" href="?page=resources">资料列表</a></section>
+        <section><h2>用户管理</h2><a data-page="users" href="?page=users">平台用户</a></section>
+      </nav>
+    </aside>
+    <div class="admin-body">
+      <header class="admin-header">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="admin-sidebar" aria-expanded="false">展开菜单</button>
+        <nav class="breadcrumbs" aria-label="面包屑">管理端 <span aria-hidden="true">/</span> <strong id="breadcrumb" aria-current="page">词库管理</strong></nav>
+        <div class="admin-tools">
+          <label for="theme">主题</label>
+          <select id="theme">
+            <option value="system">跟随系统</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+          <span class="demo-operator">演示运营</span>
+        </div>
+      </header>
+      <main class="admin-workspace" id="workspace" tabindex="-1">
+        <header class="admin-heading">
+          <div><h1 id="page-title"></h1><p id="page-description"></p></div>
+          <div id="page-actions" hidden></div>
+        </header>
+        <div id="page-output"></div>
+      </main>
+      <footer class="admin-footer">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2025460136号-1</a>
+        <a href="index.html">原型目录</a>
+      </footer>
+    </div>
+  </div>
+  <dialog id="import-dialog" class="admin-dialog" aria-labelledby="import-title">
+    <form method="dialog">
+      <header><h2 id="import-title">批量导入词条</h2></header>
+      <div class="admin-dialog-body">
+        <label for="import-entries">词条文本，每行一条</label>
+        <textarea id="import-entries" rows="8" aria-describedby="import-help"></textarea>
+        <p id="import-help">空行会跳过，重复词条只添加一次。导入的词条进入当前样例草稿。</p>
+        <section aria-label="导入预览"><h3>导入预览</h3><p id="import-summary" role="status">请输入词条。</p><ol id="import-preview" hidden></ol></section>
+      </div>
+      <footer><button id="import-cancel" value="cancel" type="submit">取消</button><button value="import" id="import-submit" class="admin-primary" type="submit" disabled>加入草稿</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

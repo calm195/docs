@@ -14,6 +14,7 @@
 
 ## 共享依据
 
+- [分享心愿页与管理端界面调整](requirements/wish-share-admin-ui-2026-12-03.md)列出游客分享与应愿、心愿详情空占位、词库滚动及管理端跨页样式的验收条件。可打开[双端交互原型](design/wish-share-admin-ui-2026-12-03/index.html)及[设计与开发方案](design/wish-share-admin-ui-2026-12-03/README.md)。
 - [校园体验优化需求](requirements/campus-improvements-2026-12-02.md)涵盖课程举报原因、跨广场标签、小程序短提示和管理端手机导航。可查看[本地缺陷分析](reviews/campus-improvements-2026-12-02.md)、[设计与开发计划](design/campus-improvements-2026-12-02/README.md)或直接[打开交互原型](design/campus-improvements-2026-12-02/index.html)。
 - [学习平台 v2.3 授课体验评论需求评审稿](requirements/learning-platform-v2.3.md)说明学生怎样评价某位老师讲授的具体课程。[三端设计方案](design/learning-platform-v2.3/README.md)与[双端交互原型](design/learning-platform-v2.3/index.html)覆盖发评、撤回、内容复核和举报处置。[开发计划](design/learning-platform-v2.3/delivery.md)列出双端逐页任务和联调验收条件。
 - [学习平台 v2.2 需求评审稿](requirements/learning-platform-v2.2.md)涵盖课程学分与通选类别、学生补充和更正申请、任课信息、按学院查教师及个人中心入口。可从[三端设计方案](design/learning-platform-v2.2/README.md)进入[双端交互原型](design/learning-platform-v2.2/index.html)。
