@@ -1,5 +1,7 @@
 # 当前契约入口
 
+资料负责人二维码的公开读取、管理端上传与更换采用[资料投稿二维码 v1](resource-submission-qr.v1.md)。
+
 [独立话题 v2](content-topics.v2.md)定义独立话题、父标题来源、版本审核和旧帖兼容。
 
 [人工审核通过后的公开提示 v2](reviewed-content-notices.v2.md)定义历史帖子及新版本的展示规则、涉校审核记录和旧小程序兼容。
