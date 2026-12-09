@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鲤愿池管理端 · 交互原型</title>
+  <link rel="icon" href="../prototypes-v2/assets/admin-favicon.svg">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到页面内容</a>
+  <div class="admin-shell">
+    <aside class="sidebar" id="admin-menu">
+      <a class="brand" href="index.html" aria-label="鲤愿池 · 返回原型目录">
+        <span class="brand-mark" aria-hidden="true">鲤</span>
+        <span>鲤愿池<small>管理端</small></span>
+      </a>
+      <nav aria-label="管理菜单">
+        <h2>用户管理</h2>
+        <a href="#identity" data-route="identity"><img src="../prototypes-v2/assets/icons/user.svg" alt="">身份审核</a>
+        <a href="#feedback" data-route="feedback"><img src="../prototypes-v2/assets/icons/chat.svg" alt="">反馈建议</a>
+        <h2>内容治理</h2>
+        <a href="#whisper-review" data-route="whisper-review"><img src="../prototypes-v2/assets/icons/shield.svg" alt="">树洞审核</a>
+      </nav>
+      <a class="sidebar-return" href="index.html">返回原型目录 <span aria-hidden="true">↗</span></a>
+    </aside>
+    <div class="admin-main">
+      <header class="topbar">
+        <button id="menu-button" type="button" aria-controls="admin-menu" aria-expanded="false">展开菜单</button>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <span>管理端</span><span aria-hidden="true">/</span><span id="current-group"></span><span aria-hidden="true">/</span><strong id="current-route" aria-current="page"></strong>
+        </nav>
+        <label class="account">
+          <span class="avatar" aria-hidden="true">运</span>
+          <select id="demo-role" aria-label="演示账号">
+            <option value="operator">演示账号 · 审核运营</option>
+            <option value="crisis">演示账号 · 危机专岗</option>
+          </select>
+        </label>
+      </header>
+      <main class="workspace" id="workspace" tabindex="-1">
+        <div id="page"></div>
+      </main>
+    </div>
+  </div>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div id="drawer-content" class="drawer-content"></div>
+  </dialog>
+  <dialog class="image-preview" id="image-preview" aria-labelledby="image-title">
+    <div class="dialog-head">
+      <h2 id="image-title">图片预览</h2>
+      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    </div>
+    <div id="large-image" class="campus-picture" role="img" aria-label="悄悄话配图"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # 当前契约入口
 
+[发布认证限制 v1](content-publishing-policy.v1.md)定义管理端三项开关、小程序配置读写边界、送审资格和切换行为。
+
 资料负责人二维码的公开读取、管理端上传与更换采用[资料投稿二维码 v1](resource-submission-qr.v1.md)。
 
 [独立话题 v2](content-topics.v2.md)定义独立话题、父标题来源、版本审核和旧帖兼容。

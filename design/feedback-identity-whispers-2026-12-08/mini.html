@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鲤愿池 · 小程序交互原型</title>
+  <link rel="stylesheet" href="mini.css">
+  <script src="mini.js" defer></script>
+</head>
+<body>
+  <header class="review-header">
+    <a class="brand" href="index.html"><img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="">鲤愿池</a>
+    <nav aria-label="设计文档"><a href="README.md">设计方案</a><a href="admin.html">管理端原型 ↗</a></nav>
+  </header>
+  <main class="review-layout">
+    <section class="review-tools" aria-labelledby="review-title">
+      <h1 id="review-title">小程序交互原型</h1>
+      <p class="lead">提交反馈并查看运营回复，或打开悄悄话，体验配图和微信分享。</p>
+      <nav class="review-links" aria-label="跳转原型页面">
+        <a href="#profile" data-nav="profile"><strong>我的</strong><span>反馈入口 →</span></a>
+        <a href="#feedback" data-nav="feedback"><strong>反馈建议</strong><span>填写与提交 →</span></a>
+        <a href="#whisper" data-nav="whisper"><strong>悄悄话详情</strong><span>预览与分享 →</span></a>
+        <a href="#editor" data-nav="editor"><strong>发布悄悄话</strong><span>添加配图 →</span></a>
+      </nav>
+      <section class="scenario" aria-labelledby="scenario-title">
+        <header><h2 id="scenario-title">样例设置</h2><button id="reset" type="button" class="review-reset">重置</button></header>
+        <p>样例设置在原型外模拟账号、网络和审核状态。</p>
+        <div class="scenario-grid">
+          <label>当前账号
+            <select id="account">
+              <option value="verified">已登录 · 已认证</option>
+              <option value="unverified">已登录 · 未认证</option>
+              <option value="guest">游客</option>
+              <option value="other">另一个账号 · 未认证</option>
+            </select>
+          </label>
+          <label>下次反馈提交
+            <select id="feedback-outcome">
+              <option value="success">提交成功</option>
+              <option value="timeout">提交结果未知</option>
+            </select>
+          </label>
+          <label>下次图片上传
+            <select id="upload-outcome">
+              <option value="success">上传成功</option>
+              <option value="fail">网络异常</option>
+            </select>
+          </label>
+          <label>样例帖子状态
+            <select id="post-stage">
+              <option value="published">原版已公开</option>
+              <option value="pending">改稿待审</option>
+              <option value="republished">重审通过 · 新版已公开</option>
+              <option value="unavailable">已下架</option>
+            </select>
+          </label>
+        </div>
+        <div class="scenario-actions">
+          <button id="simulate-reply" type="button">模拟运营回复</button>
+          <button id="edit-sample" type="button">编辑已公开的样例帖</button>
+        </div>
+        <div class="scenario-status" id="scenario-status" aria-live="polite"></div>
+        <section class="received-share" id="received-share" aria-labelledby="received-share-title" hidden>
+          <h3 id="received-share-title">接收者预览</h3>
+          <button id="open-saved-share" type="button"></button>
+        </section>
+      </section>
+    </section>
+    <section class="device-stage" aria-label="小程序预览">
+      <div class="phone">
+        <div class="phone-status" aria-hidden="true"><span>9:41</span><span>●●●　▰</span></div>
+        <header class="phone-header">
+          <button type="button" class="icon-button" id="phone-back" data-action="back" aria-label="返回" hidden></button>
+          <strong id="phone-title">我的</strong>
+          <button type="button" class="wx-capsule" id="wx-capsule" data-action="menu" aria-label="微信右上角菜单" hidden>
+            <span aria-hidden="true">···</span><i aria-hidden="true"></i><b aria-hidden="true"></b>
+          </button>
+        </header>
+        <div class="phone-content" id="phone-content"></div>
+        <nav class="phone-tabs" id="phone-tabs" aria-label="原型小程序导航" hidden></nav>
+        <div class="phone-home" aria-hidden="true"></div>
+        <div class="phone-toast" id="toast" role="status" hidden></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog" class="phone-dialog" aria-labelledby="dialog-title">
+    <section id="dialog-content"></section>
+  </dialog>
+</body>
+</html>
