@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>攻略正文 · 编辑与阅读样式参考</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #edf2f1;
+        color: #091d3d;
+        font:
+          15px/1.6 'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      main {
+        max-width: 870px;
+        margin: auto;
+        padding: 32px 24px;
+      }
+      header,
+      .row,
+      .nav,
+      .meta,
+      .tools,
+      .actions,
+      .caption,
+      label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row,
+      .caption,
+      .nav,
+      .actions {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      blockquote,
+      ol,
+      ul {
+        margin: 0;
+      }
+      h1 {
+        font-size: 25px;
+        letter-spacing: 0.02em;
+      }
+      header p,
+      small,
+      .caption {
+        color: #506171;
+        font-size: 13px;
+      }
+      label {
+        font-weight: 600;
+        cursor: pointer;
+        flex: none;
+        gap: 6px;
+        font-size: 14px;
+      }
+      input {
+        width: 17px;
+        height: 17px;
+        accent-color: #137e83;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 390px));
+        gap: 32px;
+        justify-content: center;
+        margin-top: 26px;
+      }
+      section {
+        min-width: 0;
+      }
+      .caption {
+        margin: 0 6px 10px;
+      }
+      .caption b {
+        font-size: 16px;
+        color: #091d3d;
+      }
+      .screen,
+      .admin {
+        --paper: #fcfaf7;
+        --card: white;
+        --ink: #091d3d;
+        --sub: #617184;
+        --line: #e9e9e7;
+        --mint: #e1f7f4;
+        --teal: #137e83;
+        --brand: #ff4c3e;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 0 14px 14px;
+        border-radius: 26px;
+        box-shadow:
+          0 14px 36px #19383210,
+          0 0 0 1px #19383212;
+        min-height: calc(100% - 36px);
+      }
+      main:has(#dark:checked) .screen,
+      main:has(#dark:checked) .admin {
+        --paper: #0f172a;
+        --card: #1e293b;
+        --ink: #e2e8f0;
+        --sub: #b6c2d2;
+        --line: #526176;
+        --mint: #193a3d;
+        --teal: #8fdbd6;
+        --brand: #ff9288;
+      }
+      .nav {
+        height: 54px;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 0 2px;
+      }
+      .nav > span {
+        width: 62px;
+      }
+      .back {
+        display: flex;
+        align-items: center;
+      }
+      svg {
+        width: 21px;
+        height: 21px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .capsule {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        height: 26px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        font-size: 12px;
+      }
+      .capsule i {
+        height: 14px;
+        border-right: 1px solid var(--line);
+      }
+      .capsule::after {
+        content: '';
+        width: 9px;
+        height: 9px;
+        border: 2px solid;
+        border-radius: 50%;
+      }
+      .card {
+        padding: 16px;
+        border-radius: 17px;
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .card + .card {
+        margin-top: 10px;
+      }
+      .row {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .tag,
+      .link,
+      li::marker {
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .tag {
+        background: var(--mint);
+        display: inline-block;
+        padding: 2px 10px;
+        font-size: 13px;
+        border-radius: 20px;
+      }
+      .title {
+        font-size: 22px;
+        line-height: 1.42;
+        margin: 10px 0;
+        text-wrap: balance;
+      }
+      .edit-title {
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      .meta,
+      .muted {
+        font-size: 13px;
+        color: var(--sub);
+        font-weight: 400;
+      }
+      .meta {
+        margin: 11px 0 22px;
+      }
+      .avatar {
+        background: var(--mint);
+        color: var(--teal);
+        border-radius: 50%;
+        padding: 3px 7px;
+        font-weight: 700;
+      }
+      .tools {
+        gap: 2px;
+        justify-content: space-between;
+        font-size: 14px;
+        white-space: nowrap;
+        padding: 9px 0;
+        margin: 6px -3px 16px;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+      }
+      .tools span,
+      .tools b {
+        padding: 4px 5px;
+      }
+      .tools span:first-child::after {
+        content: '';
+        display: inline-block;
+        margin: 0 2px 3px 5px;
+        width: 5px;
+        height: 5px;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
+      }
+      .tools b {
+        background: var(--mint);
+        border-radius: 7px;
+        color: var(--teal);
+      }
+      .tools svg {
+        flex: none;
+        margin: auto 2px;
+        width: 17px;
+        height: 17px;
+      }
+      .copy {
+        font-size: 16px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+      .copy h3 {
+        font-size: 19px;
+        line-height: 1.45;
+        margin: 22px 0 8px;
+      }
+      .copy h3:first-child {
+        margin-top: 0;
+      }
+      .copy p,
+      .copy li + li {
+        margin-top: 6px;
+      }
+      .copy strong {
+        font-weight: 700;
+      }
+      figure {
+        margin: 14px 0 0;
+        text-align: center;
+      }
+      .photo {
+        position: relative;
+        border-radius: 10px;
+      }
+      .photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: inherit;
+      }
+      figcaption {
+        color: var(--sub);
+        font-size: 13px;
+        margin-top: 5px;
+        line-height: 1.5;
+      }
+      .selected {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .selected::after {
+        content: '更换  ·  移除';
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        border-radius: 20px;
+        padding: 3px 10px;
+        background: #091d3dde;
+        font-size: 12px;
+        color: white;
+        white-space: pre;
+      }
+      details {
+        margin: 24px 0 0;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: #ffffffad;
+        color: #33495c;
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      code {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        margin: 12px 0 6px;
+        color: #126565;
+      }
+      ol {
+        padding-left: 1.6em;
+      }
+      li {
+        padding-left: 4px;
+      }
+      blockquote {
+        border-left: 3px solid var(--teal);
+        background: var(--mint);
+        margin-top: 20px;
+        padding: 11px 14px;
+        font-size: 15px;
+        line-height: 1.65;
+        border-radius: 2px 10px 10px 2px;
+      }
+      .actions {
+        border-top: 1px solid var(--line);
+        margin-top: 23px;
+        padding-top: 15px;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .actions span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .actions span:first-child {
+        color: var(--brand);
+      }
+      @media (max-width: 780px) {
+        main {
+          padding: 20px 12px;
+        }
+        header {
+          flex-wrap: wrap;
+        }
+        .pair {
+          grid-template-columns: minmax(0, 390px);
+          gap: 24px;
+        }
+        .screen {
+          padding: 0 10px 10px;
+        }
+        .card {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 380px) {
+        .tools {
+          gap: 1px;
+          font-size: 13px;
+        }
+        .tools span,
+        .tools b {
+          padding: 5px 2px;
+        }
+        .tools svg {
+          margin: auto 1px;
+          width: 15px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="guide-markdown.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>攻略正文排版</h1>
+          <p>校园攻略 · 创作、阅读与版本审阅样式</p>
+        </div>
+        <label><input id="dark" type="checkbox" />深色预览</label>
+      </header>
+      <nav class="switches" aria-label="原型场景">
+        <a href="#write">编辑阅读</a><a href="#insert">插入配图</a><a href="#remove">图注移除</a
+        ><a href="#review">版本审核</a>
+      </nav>
+      <div id="write" class="scene">
+        <div class="pair">
+          <section>
+            <div class="caption"><b>作者编辑</b><span>点「插图」选择本篇配图</span></div>
+            <div class="screen">
+              <div class="nav">
+                <span class="back"
+                  ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+                >编辑稿件<span class="capsule">•••<i></i></span>
+              </div>
+              <div class="card">
+                <div class="row"><span>攻略内容</span><span class="muted">草稿</span></div>
+                <h2 class="edit-title">图书馆自习，怎样选到合适的座位？</h2>
+                <div class="row"><span class="muted">分类</span><span>生活　›</span></div>
+              </div>
+              <div class="card">
+                <div class="row"><span>正文</span><span class="link">预览</span></div>
+                <div class="tools">
+                  <span>小标题</span><span>加粗</span><b>插图</b><span>步骤</span><span>清单</span
+                  ><span>引用</span>
+                  <span class="tool-group"
+                    ><svg viewBox="0 0 24 24" aria-label="撤销">
+                      <path d="M9 5l-5 5 5 5M4 10h10a6 6 0 0 1 6 6v2" /></svg
+                  ></span>
+                  <span class="tool-group"
+                    ><svg viewBox="0 0 24 24" aria-label="重做">
+                      <path d="M15 5l5 5-5 5M20 10H10a6 6 0 0 0-6 6v2" /></svg
+                  ></span>
+                </div>
+                <article class="copy">
+                  <h3>先选区域</h3>
+                  <p><strong>安静区</strong>适合刷题。要和队友讨论，建议提前约好研讨间。</p>
+                  <figure>
+                    <div class="photo selected">
+                      <img src="guide-markdown-library.png" width="960" height="640" alt="图书馆正门" />
+                    </div>
+                    <figcaption>图书馆正门</figcaption>
+                  </figure>
+                  <h3>三步选好座位</h3>
+                  <ol>
+                    <li>先确定能到馆的时间。</li>
+                    <li>带电脑的话，优先找标有电源的座位。</li>
+                    <li>记下楼层和座号，到馆后签到。</li>
+                  </ol>
+                  <blockquote>靠窗的位置下午容易晒。要坐一整个下午，可以往里面选两排。</blockquote>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section>
+            <div class="caption"><b>读者查看</b><span>图片随正文显示</span></div>
+            <div class="screen">
+              <div class="nav">
+                <span class="back"
+                  ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+                >攻略详情<span class="capsule">•••<i></i></span>
+              </div>
+              <div class="card">
+                <span class="tag">生活</span>
+                <h2 class="title">图书馆自习，怎样选到合适的座位？</h2>
+                <div class="meta"><span class="avatar">夏</span>小夏同学</div>
+                <article class="copy">
+                  <h3>先选区域</h3>
+                  <p><strong>安静区</strong>适合刷题。要和队友讨论，建议提前约好研讨间。</p>
+                  <figure>
+                    <div class="photo">
+                      <img src="guide-markdown-library.png" width="960" height="640" alt="图书馆正门" />
+                    </div>
+                    <figcaption>图书馆正门</figcaption>
+                  </figure>
+                  <h3>三步选好座位</h3>
+                  <ol>
+                    <li>先确定能到馆的时间。</li>
+                    <li>带电脑的话，优先找标有电源的座位。</li>
+                    <li>记下楼层和座号，到馆后签到。</li>
+                  </ol>
+                  <blockquote>靠窗的位置下午容易晒。要坐一整个下午，可以往里面选两排。</blockquote>
+                </article>
+                <div class="actions">
+                  <span
+                    ><svg viewBox="0 0 24 24">
+                      <path
+                        d="M6 10v11H3V10zM6 11c4-2 5-6 6-9 3 0 3 3 2 7h5a2 2 0 0 1 2 2l-2 8q-.3 2-3 2H6"
+                      /></svg
+                    >28</span
+                  >
+                  <span
+                    ><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z" /></svg>6</span
+                  >
+                  <span
+                    ><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z" /></svg>收藏</span
+                  >
+                  <span
+                    ><svg viewBox="0 0 24 24"><path d="M14 5l7 6-7 6v-4c-5 0-8 1-11 6 1-8 5-10 11-10z" /></svg
+                    >分享</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <details>
+          <summary>查看示例图片对应的 Markdown</summary>
+          <code>![图书馆正门](guide-image:6a0e4a7b-a423-46c8-ac46-2d6b64e612c1)</code>
+          作者选图后由编辑器自动生成。移动配图顺序或更换封面时，正文仍引用同一张图。
+        </details>
+      </div>
+      <div id="insert" class="scene" hidden>
+        <div class="pair">
+          <section>
+            <div class="caption"><b>键盘上方工具栏</b><span>左右滑动查看更多格式</span></div>
+            <div class="screen">
+              <div class="nav">
+                <span class="back"
+                  ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+                >编辑稿件<span class="capsule">•••<i></i></span>
+              </div>
+              <div class="card">
+                <div class="row"><span>正文</span><span class="link">预览</span></div>
+                <article class="copy">
+                  <h3>先选区域</h3>
+                  <p>
+                    <strong>安静区</strong>适合刷题。要和队友讨论，建议提前约好研讨间。<i class="dot"></i>
+                  </p>
+                  <h3>三步选好座位</h3>
+                  <ol>
+                    <li>先确定能到馆的时间。</li>
+                    <li>带电脑时优先选有电源的座位。</li>
+                    <li>记下楼层和座号。</li>
+                  </ol>
+                </article>
+              </div>
+              <div class="kbd-wrap">
+                <div class="tools">
+                  <span>小标题</span><span>加粗</span><b>插图</b><span>步骤</span><span>清单</span
+                  ><span>引用</span>
+                  <span class="tool-group"
+                    ><svg viewBox="0 0 24 24" aria-label="撤销">
+                      <path d="M9 5l-5 5 5 5M4 10h10a6 6 0 0 1 6 6v2" /></svg
+                  ></span>
+                  <span class="tool-group"
+                    ><svg viewBox="0 0 24 24" aria-label="重做">
+                      <path d="M15 5l5 5-5 5M20 10H10a6 6 0 0 0-6 6v2" /></svg
+                  ></span>
+                </div>
+                <div class="keyboard" aria-hidden="true">
+                  <div class="keys">
+                    <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span
+                    ><span>U</span><span>I</span><span>O</span><span>P</span>
+                  </div>
+                  <div class="keys">
+                    <span>A</span><span>S</span><span>D</span><span>F</span><span>G</span><span>H</span
+                    ><span>J</span><span>K</span><span>L</span>
+                  </div>
+                  <div class="keys">
+                    <span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span
+                    ><span>M</span>
+                  </div>
+                  <div class="keys">
+                    <span class="wide">123</span><span class="space">空格</span><span class="wide">换行</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section>
+            <div class="caption"><b>插入配图</b><span>保留选图前的光标位置</span></div>
+            <div class="screen">
+              <div class="nav">
+                <span class="back"
+                  ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+                >编辑稿件<span class="capsule">•••<i></i></span>
+              </div>
+              <div class="card">
+                <div class="row"><span>正文</span><span class="link">预览</span></div>
+                <article class="copy">
+                  <h3>先选区域</h3>
+                  <p>
+                    <strong>安静区</strong>适合刷题。要和队友讨论，建议提前约好研讨间。<i class="dot"></i>
+                  </p>
+                </article>
+              </div>
+              <div class="tray">
+                <div class="row">
+                  <h3>选择配图</h3>
+                  <span class="link">取消</span>
+                </div>
+                <p class="hint">已添加 5 / 10 张。同一张图可多次插入。</p>
+                <div class="pick">
+                  <img src="guide-markdown-library.png" alt="" />
+                  <div>
+                    <strong>配图 1</strong> <span class="tag">封面</span
+                    ><span class="muted">正文已使用 2 次</span>
+                  </div>
+                  <em class="teal">再次插入</em>
+                </div>
+                <div class="pick">
+                  <img src="guide-markdown-pavilion.png" alt="" />
+                  <div><strong>配图 2</strong><span class="muted">当前在文末显示</span></div>
+                  <em class="teal">插入</em>
+                </div>
+                <div class="pick">
+                  <span class="thumb">···</span>
+                  <div><strong>配图 3</strong><span class="muted">检测中 · 可以存草稿</span></div>
+                  <em class="teal">插入</em>
+                </div>
+                <div class="pick">
+                  <span class="thumb">↑</span>
+                  <div><strong>配图 4</strong><span class="muted">上传中</span></div>
+                  <em>取消上传</em>
+                </div>
+                <div class="pick">
+                  <span class="thumb">!</span>
+                  <div><strong>配图 5</strong><span class="muted">上传失败</span></div>
+                  <em class="teal">重试 · 移除</em>
+                </div>
+                <div class="wait">还有 2 张未上传完成。请等待上传或移除图片，再保存或送审。</div>
+                <div class="subtle">＋ 添加配图</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="sample-note">不同状态的样式示例。选图和上传未完成时，保留本地输入。</p>
+      </div>
+      <div id="remove" class="scene" hidden>
+        <div class="pair">
+          <section>
+            <div class="caption"><b>编辑图注</b><span>每处引用可有不同说明</span></div>
+            <div class="screen">
+              <div class="nav">
+                <span class="back"
+                  ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+                >编辑稿件<span class="capsule">•••<i></i></span>
+              </div>
+              <div class="card">
+                <div class="row">
+                  <span>配图 1　<span class="tag">封面</span></span
+                  ><span class="muted">正文使用 1 次</span>
+                </div>
+                <figure>
+                  <div class="photo"><img src="guide-markdown-library.png" alt="图书馆正门" /></div>
+                  <figcaption>图书馆正门</figcaption>
+                </figure>
+              </div>
+              <div class="tray">
+                <div class="row">
+                  <h3>图片说明</h3>
+                  <span class="link">取消</span>
+                </div>
+                <p class="hint">只修改这里的说明，其他位置不变。</p>
+                <div class="mockform">
+                  <span>图书馆正门<i class="dot"></i></span><span class="muted">选填</span>
+                </div>
+                <div class="cta">保存说明</div>
+                <div class="subtle">更换这一处图片</div>
+                <div class="negative">移除这一处图片</div>
+              </div>
+            </div>
+          </section>
+          <section>
+            <div class="caption"><b>移除或替换</b><span>最后一处需要确认原图去向</span></div>
+            <div class="screen">
+              <div class="nav">
+                <span class="back"
+                  ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+                >编辑稿件<span class="capsule">•••<i></i></span>
+              </div>
+              <div class="card">
+                <div class="row">
+                  <span>配图 1　<span class="tag">封面</span></span
+                  ><span class="muted">正文使用 1 次</span>
+                </div>
+                <figure>
+                  <div class="photo"><img src="guide-markdown-library.png" alt="图书馆正门" /></div>
+                  <figcaption>图书馆正门</figcaption>
+                </figure>
+              </div>
+              <div class="tray">
+                <h3>保留这张封面图吗？</h3>
+                <p class="hint">这是正文中最后一处引用。此次修改只影响当前稿件。</p>
+                <div class="option">
+                  <img class="thumb" src="guide-markdown-library.png" alt="" />
+                  <div>
+                    <strong>保留原封面</strong><span class="muted">原图仍在文末展示，也会参与审核。</span>
+                  </div>
+                </div>
+                <div class="option">
+                  <img class="thumb" src="guide-markdown-pavilion.png" alt="" />
+                  <div>
+                    <strong>删除后由配图 2 作封面</strong
+                    ><span class="muted">图书馆正门将从本稿中移除。</span>
+                  </div>
+                </div>
+                <div class="subtle">仅移出正文，保留在文末</div>
+                <div class="negative">从本稿删除</div>
+                <div class="row" style="justify-content: center">取消</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="sample-note">
+          更换最后一处插图时也要说明原图去向。撤销可一起恢复正文、图注、配图顺序和封面。
+        </p>
+      </div>
+      <div id="review" class="scene" hidden>
+        <div class="variants" aria-label="选择审阅场景">
+          <button data-case="cover" aria-pressed="true">只换封面</button>
+          <button data-case="changed">图文改稿</button>
+          <button data-case="fault">送审缺图</button>
+          <button data-case="compare">对照缺图</button>
+          <button data-case="first">首次送审</button>
+          <button data-case="hidden">已隐藏</button>
+        </div>
+        <section class="compare">
+          <div class="caption"><b>我的攻略</b><span>作者查看</span></div>
+          <div class="screen">
+            <div class="nav">
+              <span class="back"
+                ><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span
+              >审核中的稿件<span class="capsule">•••<i></i></span>
+            </div>
+            <div class="picks">
+              <button data-version="submitted" aria-pressed="true">送审版本</button
+              ><button data-version="public" aria-pressed="false">公开版本</button>
+            </div>
+            <div id="owner" class="card"></div>
+          </div>
+        </section>
+        <section class="admin">
+          <div class="row">
+            <h2>攻略审核</h2>
+            <span class="muted">小夏同学 · 待审核</span>
+          </div>
+          <div class="columns">
+            <div class="column">
+              <div class="row">当前获批版<span class="muted" id="released-label"></span></div>
+              <div id="released"></div>
+            </div>
+            <div class="column">
+              <div class="row">本次送审版<span class="muted" id="submitted-label"></span></div>
+              <div id="submitted"></div>
+            </div>
+          </div>
+          <div id="decision-status" aria-live="polite"></div>
+          <div class="approve">
+            <span class="muted">管理端样式示例</span><button class="secondary" disabled>驳回</button
+            ><button id="allow" disabled>通过</button>
+          </div>
+        </section>
+        <p class="sample-note">切换场景或重试图片可查看不同状态。示例不提交审核决定。</p>
+      </div>
+    </main>
+    <script src="guide-markdown.js"></script>
+  </body>
+</html>
