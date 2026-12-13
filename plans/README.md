@@ -1,6 +1,47 @@
 # 跨端后续安排
 
-更新于 2026-12-06。本页维护跨端依赖和执行顺序，各端滚动文档记录源码、验证和缺口。
+更新于 2026-12-13。本页维护跨端依赖和执行顺序，各端滚动文档记录源码、验证和缺口。
+
+## 鲤愿池社区优化
+
+### 攻略正文排版
+
+[开发总计划与验收](../design/community-optimization-2026-12-10/guide-markdown.md) · [交互样式](../design/community-optimization-2026-12-10/guide-markdown.html) · [后端 B35–B37](../development/backend/plan.md#攻略正文排版) · [管理端 A35–A36](../development/admin/plan.md#攻略正文排版) · [小程序 M29–M32](../development/miniprogram/plan.md#攻略正文排版)
+
+1. M29 与 B35 同时启动。以[v8 草案](../contracts/community-optimization.v8.md)及[共享样例](../contracts/community-optimization.v8.examples.json)验证输入与图片回填，先确定保存版本、上传未决和人工审核缺图三项处理规则。M29 给出选型结果，B35 完成三端契约定稿。
+2. 两项完成后，B36 做服务端解析、回执与授权，A35 做人工通过前的图文核对和双栏展示，M30 做阅读、预览和版本切换。三端可并行，按同一批样例对齐。
+3. M31 在 M29、M30、B36 后接通编辑与保存恢复。B37 在 B36 后备好联调数据，A36 在 A35、B36 后完成审核浏览器用例，M32 在 M31 后重建主工程。
+4. B37、A36、M32 共同验收同篇攻略。按[13 项矩阵](../design/community-optimization-2026-12-10/guide-markdown.md#联调验收)先测多窗口重试、慢上传、缺图审核，再测首稿、改稿、权限、撤回与公开切换。
+
+### 攻略 Markdown 实现复审修复
+
+[修复总计划](../design/community-optimization-2026-12-10/guide-markdown-repair.md) · [后端 B38–B40](../development/backend/plan.md#攻略-markdown-实现复审修复) · [管理端 A37–A38](../development/admin/plan.md#攻略-markdown-实现复审修复) · [小程序 M33–M37](../development/miniprogram/plan.md#攻略-markdown-实现复审修复)
+
+1. B38 与 M33 对齐原键回执和写入次数，M34 并行关闭撤销迟到回填。两个小程序任务合并后复验三项 P1。
+2. A37 接 B38 的回执定义，B39 与 M35 接通语义校验和独立仓共享样例，M36 接 M34 补编辑、原图和检测状态。
+3. B40 准备同一篇双版攻略与真实 API 断言，A38 与 M37 用最终构建联合验收。微信主工程分别实测 320 × 692、390 × 844，再按修复计划记录真机及实际供应商结果。
+
+### 第五轮修复
+
+按[第五轮修复计划](../design/community-optimization-2026-12-10/delivery-v5.md)先由 B30 联动 A27、M23，分别修复审核中断后无法核实及登录后点赞反转。B31 交两端操作提示与恢复样例，A28、M24 接入。管理端分线处理编辑保护、自动刷新和素材回执，小程序并行处理分享、搜索及本机草稿。B32、B33 对齐首图与轮播，B34、A34、M28 在完整后台和最终微信主工程联调。[后端 B30–B34](../development/backend/plan.md#社区优化第五轮修复) · [管理端 A27–A34](../development/admin/plan.md#社区优化第五轮修复) · [小程序 M23–M28](../development/miniprogram/plan.md#社区优化第五轮修复)
+
+### 第四轮修复
+
+[第四轮修复计划](../design/community-optimization-2026-12-10/delivery-v4.md)先处理上传误报与原表单归属，再并行补回执、推荐、轮播、公开心愿卡片及管理端反馈。跨端接口对齐后，用最终源码重建主工程，在微信开发者工具验证 320／390 像素页面、可见首图、实际选图和审核链。[后端 B24–B29](../development/backend/plan.md#社区优化第四轮修复) · [管理端 A22–A26](../development/admin/plan.md#社区优化第四轮修复) · [小程序 M19–M22](../development/miniprogram/plan.md#社区优化第四轮修复)
+
+### 第三轮修复
+
+本轮按[第三轮修复计划](../design/community-optimization-2026-12-10/delivery-v3.md)先补复现和接口样例，再并行处理轮播回执、素材发布、上传恢复、旧卡复核和攻略大图。其后接通推荐快照、授权与提示、版本审计、首图与文章预览、广场轮次，最后在完整后台与微信开发者工具联调，补旧包、媒体和真机验证。[后端 B16–B23](../development/backend/plan.md#社区优化第三轮修复) · [管理端 A14–A21](../development/admin/plan.md#社区优化第三轮修复) · [小程序 M14–M18](../development/miniprogram/plan.md#社区优化第三轮修复)
+
+### 第二轮修复
+
+[第二轮修复计划](../design/community-optimization-2026-12-10/delivery-v2.md)先按后端治理权限修正管理端，再并行推进全局提示、小程序首页和广场、攻略管理与排行、轮播扩库。素材上传和版本绑定共用一套服务，完成后并行接入运营轮播、固定首图，最后用同一后台与微信开发者工具联调。[后端 B10–B15](../development/backend/plan.md#社区优化第二轮修复) · [管理端 A07–A13](../development/admin/plan.md#社区优化第二轮修复) · [小程序 M10–M13](../development/miniprogram/plan.md#社区优化第二轮修复)
+
+### 首轮开发与修复
+
+先按专题定版公开、本人、运营接口与角色样例，再并行推进社区、攻略、活动。社区先补匿名与隐藏读链，攻略先建版本与审核，活动先建轮播及活动配置。两端可按契约同步开发，随后分别走通隐藏与旧链接、稿件审核与推荐、活动投稿与回执。各线汇合到实际首页和个人中心，完成旧包、开发库及微信真机验收后按兼容顺序交付。[开发顺序与十组验收](../design/community-optimization-2026-12-10/delivery.md) · [后端任务](../development/backend/plan.md#社区优化开发计划) · [管理端任务](../development/admin/plan.md#社区优化开发计划) · [小程序任务](../development/miniprogram/plan.md#社区优化开发计划)
+
+12 月 12 日三端联调评审后，先修复独立运营授权、旧包升级提示及退役码恢复，再分线修复社区、攻略、活动，合包验证分阶段放行和停写回退。[缺陷与遗漏修复计划](../design/community-optimization-2026-12-10/delivery.md#缺陷与遗漏修复计划)
 
 ## 发布认证限制
 

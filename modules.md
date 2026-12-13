@@ -1,6 +1,14 @@
 # 模块文档总览
 
-更新：2026-11-16。本页集中模块范围与有效输入；实现、缺陷、计划只在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+更新于 2026-12-13。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+
+社区优化设计稿覆盖匿名昵称、运营可见性、广场与评论、校园攻略及活动投稿。可查阅[已确认需求](reviews/community-optimization-2026-12-10.md)、[三端详细方案](design/community-optimization-2026-12-10/README.md)和[可交互原型](design/community-optimization-2026-12-10/index.html)。
+
+首页、广场换批、攻略管理与推荐、后台操作提示、轮播素材和固定首图见[第二轮需求和验收](design/community-optimization-2026-12-10/delivery-v2.md#范围与验收)。失效图片、重试、推荐、治理、授权、文章预览及广场恢复按[第三轮修复与验收](design/community-optimization-2026-12-10/delivery-v3.md)补充。接口见[原契约](contracts/community-optimization.v1.md)、[第二轮增量契约](contracts/community-optimization.v2.md)和[第三轮增量契约](contracts/community-optimization.v3.md)。
+
+上传回执及编辑归属、推荐、失效对象、轮播和心愿公开卡片的复审修复见[第四轮修复及微信验收](design/community-optimization-2026-12-10/delivery-v4.md)和[第四轮增量契约草案](contracts/community-optimization.v4.md)。验收反馈里的原始首图与裁切、活动删除、攻略标题搜索见[社区验收反馈增量契约](contracts/community-optimization.v5.md)。
+
+攻略首稿和改稿的自动通过条件、人工复核与审核回执见[攻略自动审核增量契约](contracts/community-optimization.v6.md)。
 
 心愿详情、词库管理与管理端公共布局共用[分享心愿页与管理端界面调整需求](requirements/wish-share-admin-ui-2026-12-03.md)、[设计与开发方案](design/wish-share-admin-ui-2026-12-03/README.md)及[双端交互原型](design/wish-share-admin-ui-2026-12-03/index.html)。
 
@@ -16,6 +24,7 @@
 | --- | --- | --- | --- |
 | 包分配活动 | 公开活动浏览、活动报名、审核、个人与理想型标签、候选评分、全员自动分配、人工配对、结果发布和每日任务 | [需求v1](requirements/matchmaking-v1.md)、[设计v1](design/matchmaking-v1.md)、[自动分配设计v3](design/matchmaking-auto-pairing-v3.md) | [活动协议v1](contracts/matchmaking.v1.md)、[活动协议v2](contracts/matchmaking.v2.md)、[活动协议v3](contracts/matchmaking.v3.md)、[理想型特质v4](contracts/matchmaking.v4.md)、[个人特质与自动分配v6](contracts/matchmaking.v6.md)、[偏好与年级v7](contracts/matchmaking.v7.md)、[分类与结果状态v8](contracts/matchmaking.v8.md)、[公开活动v9](contracts/matchmaking.v9.md) |
 | 展示字典 | 两端共用名称与排序、后台维护与版本审计 | 三端维护优化 | [展示字典增量](contracts/display-dictionaries.v0.2.1-r1.md) |
+| 校园攻略 | 分类、推荐、作者编辑、审核和互动 | [Markdown 正文与插图](design/community-optimization-2026-12-10/guide-markdown.md)、[样式原型](design/community-optimization-2026-12-10/guide-markdown.html)、[其余攻略设计](design/community-optimization-2026-12-10/guides.md) | [图文契约草案](contracts/community-optimization.v8.md)、[自动审核](contracts/community-optimization.v6.md)、[作者待审版本](contracts/community-optimization.v7.md) |
 | 随机个人资料 | 头像、形容词和名词维护，小程序候选预览与资料保存 | [跨端安排](plans/README.md#随机头像和昵称) | [随机头像和昵称增量 v1](contracts/random-profiles.v1.md) |
 | 身份、学生认证与后台账号 | 微信会话、学生卡、人工审核、后台本地账号及角色 | [基础需求](requirements/baseline.md)、[身份与接口设计](design/api.md) | [学生会话](contracts/student-auth.v0.2.0.md)、[学生卡](contracts/student-card.v0.2.0.md)、[人工认证](contracts/verification.v0.2.0.md)、[审核历史增量](contracts/verification-history.v1.md)、[后台账号](contracts/admin-accounts.v0.2.0.md)、[头像](contracts/avatar.v0.2.1-r2.md)、[会话恢复与统计增量](contracts/trial-improvements.v0.2.1-r2.md) |
 | 心愿、应愿与匹配 | 文字许愿、审核、主动上架、唯一匹配与生命周期 | [基础需求](requirements/baseline.md)、[领域/API设计](design/api.md) | [全站0.2.1](contracts/openapi.v0.2.1.json)、[基础语义](contracts/semantics.md)、[体验版增量](contracts/trial-experience.v0.2.1-r1.md)、[支持与热点](contracts/wish-support-hot.v1.md)、[许愿身份标签](contracts/wish-identity.v1.md) |
