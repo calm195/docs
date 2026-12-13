@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>首页与活动征集 · 鲤愿池</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="events.css" />
+    <script src="events.js" defer></script>
+  </head>
+  <body class="ev-body">
+    <aside class="ev-side">
+      <a class="ev-back" href="index.html">‹ 原型目录</a>
+      <div class="ev-brand">
+        <img
+          src="../prototypes-v2/assets/illustrations/brand-koi.png"
+          alt=""
+        /><span>鲤愿池</span>
+      </div>
+      <h1>首页与活动征集</h1>
+      <nav class="ev-navigation" aria-label="原型视图">
+        <a href="#home" data-view="home">小程序首页</a>
+        <a href="#activity" data-view="activity">征集活动</a>
+        <a href="#mine" data-view="mine">我的</a>
+        <a href="#admin" data-view="admin">活动运营台</a>
+      </nav>
+      <div class="ev-lab">
+        <p class="ev-kicker">走查设置</p>
+        <label
+          >投稿人<select id="actor" aria-label="投稿人">
+            <option value="a">学生甲 · 阿禾</option>
+            <option value="b">学生乙 · 小满</option>
+            <option value="visitor">游客 · 未登录</option>
+          </select></label
+        >
+        <label
+          >后台身份<select id="role" aria-label="运营权限">
+            <option value="manager">运营甲 · 兼轮播及活动配置</option>
+            <option value="operator">运营乙 · 稿件处理</option>
+            <option value="banner">轮播运营 · 兼轮播配置</option>
+            <option value="guest">非运营人员</option>
+          </select></label
+        >
+        <label
+          >下次站内提交<select id="network" aria-label="下次站内提交">
+            <option value="ok">正常返回</option>
+            <option value="after">已受理，回执中断</option>
+            <option value="before">请求未送达</option>
+          </select></label
+        >
+        <small>演示时点 12 月 10 日 14:00（北京时间）</small>
+        <button type="button" class="ev-mini" id="reset-events">
+          重置活动样例
+        </button>
+      </div>
+    </aside>
+    <main class="ev-main">
+      <header class="ev-heading">
+        <div>
+          <small id="eyebrow">小程序</small>
+          <h2 id="heading">首页</h2>
+        </div>
+        <a href="events.md">方案说明 ↗</a>
+      </header>
+      <div id="flash" class="ev-flash" aria-live="polite"></div>
+      <section id="surface" aria-label="原型操作区"></section>
+    </main>
+  </body>
+</html>

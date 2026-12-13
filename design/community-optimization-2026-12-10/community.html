@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>社区广场与内容运营 · 鲤愿池</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="community.css" />
+    <script defer src="community.js"></script>
+  </head>
+  <body class="community">
+    <header class="c-top">
+      <a href="index.html"
+        ><img
+          src="../prototypes-v2/assets/illustrations/brand-koi.png"
+          alt=""
+        />鲤愿池 <span>／ 交互原型</span></a
+      ><a class="c-back" href="index.html">返回原型目录 ↗</a>
+    </header>
+    <main class="c-shell">
+      <aside class="c-tools">
+        <p class="c-kicker">社区体验</p>
+        <h1>广场与内容运营</h1>
+        <p class="c-intro">
+          在同一份样例上切换视角，查看一条内容从发布、互动到隐藏后的变化。
+        </p>
+        <nav class="c-nav" aria-label="社区原型视角">
+          <a href="#plaza" data-view="plaza">广场与评论 <span>↗</span></a
+          ><a href="#identity" data-view="identity">我的署名 <span>↗</span></a
+          ><a href="#mine" data-view="mine">我的内容 <span>↗</span></a
+          ><a href="#reference" data-view="reference"
+            >已有引用与旧链接 <span>↗</span></a
+          ><a href="#moderation" data-view="moderation"
+            >运营管理 <span>↗</span></a
+          >
+          <a href="#resources" data-view="resources">资料筛选 <span>↗</span></a>
+        </nav>
+        <div id="plaza-shortcuts" class="c-shortcuts">
+          <a href="#wishes">心愿广场</a><a href="#whispers">悄悄话广场</a>
+        </div>
+        <section class="c-scenario">
+          <h2>走查场景</h2>
+          <p id="scenario"></p>
+          <button class="c-reset" id="reset">重置本页样例</button>
+        </section>
+      </aside>
+      <section class="c-stage" aria-label="原型画布">
+        <div class="c-canvas-label">
+          <span><i></i> <b id="role-label">小程序 · 读者</b></span
+          ><small>本地交互样例</small>
+        </div>
+        <div id="surface" class="c-phone">
+          <header class="c-appbar">
+            <span>鲤愿池</span><span aria-hidden="true">•••　◉</span>
+          </header>
+          <div id="screen"></div>
+        </div>
+        <div id="status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
