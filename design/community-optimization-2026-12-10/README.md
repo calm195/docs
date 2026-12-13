@@ -1,5 +1,7 @@
 # 鲤愿池社区优化详细设计
 
+**2026-12-13 第四轮计划**　采纳第三轮复审意见，补充[第四轮修复计划](delivery-v4.md)和[增量契约草案](../../contracts/community-optimization.v4.md)，其中列有最终主工程的微信开发者工具验收。
+
 **2026-12-13 更新**　交叉复审后补充[第三轮修复与验证](delivery-v3.md)及[增量契约](../../contracts/community-optimization.v3.md)。其余首页、广场、管理端操作提示、攻略管理和轮播调整沿用[第二轮修复计划](delivery-v2.md)及[接口契约](../../contracts/community-optimization.v2.md)。以下专题和原型保留首轮设计，重叠部分按最新验收标准执行。
 
 2026-12-11 · 产品取值已定稿 · [已确认需求](../../reviews/community-optimization-2026-12-10.md) · [打开可交互原型](index.html) · [开发计划与验收标准](delivery.md)
