@@ -1,5 +1,10 @@
 # 小程序后续计划
 
+## 统一发行包首次发布
+
+1. 优先核对体验 API、worker、数据库迁移和微信审核配置。首页首图、轮播及攻略推荐接口通过后，准备审核可用的测试数据，记录候选提交、构建指纹和微信版本号，上传一次并设为体验版。[当前体验缺口](defects.md#统一发行包首次发布)
+2. 在 iOS 和 Android 微信用该版本验收登录、首页、攻略配图上传与实际审核、分享打开和账号隔离。验收通过后提审同一个开发版本。生产迁移、旧图转换和旧包兼容验证通过后，发布该审核版本并核对正式 API 请求。生产悄悄话热修按既有条件单独撤回。[生产兼容与热修恢复](../backend/plan.md#恢复生产悄悄话公开标签)
+
 ## 攻略正文排版
 
 本地实现完成 · [联调与补验](../../design/community-optimization-2026-12-10/guide-markdown-delivery.md) · [总方案及 13 项验收](../../design/community-optimization-2026-12-10/guide-markdown.md#联调验收) · [v8 契约](../../contracts/community-optimization.v8.md) · [共享样例](../../contracts/community-optimization.v8.examples.json) · [跨端顺序](../../plans/README.md#攻略正文排版)
