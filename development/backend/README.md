@@ -1,5 +1,15 @@
 # 后端现状
 
+## Excel 资料批量上架
+
+2026-12-14，`develop@d554613706a8bc95c923824ae868daa5b335e750` 通过 `make check`、`make build`，以及带 `hide_public_whisper_topics` 标签的 HTTP 测试和编译。保留现有固定匿名名称协议。本次合并未新增迁移。隔离 PostgreSQL 与 Redis 的 `resource_import`、`resourceplaza` 专项通过，覆盖草稿、上架、学生读取、目录冲突、整批回滚及同键重放。Chrome 联调在首次回执中断后核对了两次提交的资料标识和实际入库数量。
+
+从正式后端 `0a4b3adb99ab204b6077e7c8de19875dfd00def5` 和线上话题热修差异开发。2026-12-13 只读核对正式 API 运行制品 SHA-256 `5fd9f09df83603c9e48b0b09e1b732bd173db15a04d9f850658b45122ea976e6`、管理端 `dfdd5d3c71f974729d018cd4e6cef24f8e7ae686` 及数据库账本 `0050`。候选后端制品沿用正式构建标签 `hide_public_whisper_topics`。本功能复用已有表及审计。
+
+资料运营 API 在 `/api/v1/admin/resources/import` 下提供 `GET /template`、`POST /preview` 和 `POST /commit`。模板实时读取启用分类。预检按现有分类、课程和有效开课解析归属，返回 Excel 行号和需处理项。提交复核岗位和目录版本，在同一事务创建新增且启用的目录条目、资料、审计及回执。确认令牌有效期为 30 分钟，成功提交可在回执保留期内按原键重放。[管理端填写规则](../admin/README.md#excel-资料批量上架)
+
+2026-12-13，`codex/resource-batch-publish@09b87617bb49cb3e2d566f966ea9e643c17760e8` 通过 `make check`、线上热修标签构建及 HTTP 回归。隔离 PostgreSQL 原生 `resource_import` 与 `resourceplaza` 专项验证了真实路由、动态下拉、提取码前导零、权限、重名消歧、目录变化、草稿可见性、整批回滚、上架后的学生读取及同键重放。隔离测试数据和临时进程已清理。
+
 ## 攻略 Markdown 与正文插图
 
 2026-12-14 · `develop` 提交 `280ea23b48460e92586af4abd25d167fbcf9311a`。三组攻略 PostgreSQL 与 Redis 集成验证原键写入次数和审核快照，Go 常规测试包含 13 份正文和 13 个容量向量。`make check`、`make build` 通过。[复审修复与补验](../../design/community-optimization-2026-12-10/guide-markdown-delivery.md#2026-12-14-复审修复)

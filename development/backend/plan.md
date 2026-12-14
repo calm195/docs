@@ -1,5 +1,7 @@
 # 后端后续计划
 
+发布资料批量上架时先核对候选后端保留线上话题热修构建标签，再配套管理端。通过目标代理核对模板、预检、提交、同键回执，以及已认证学生读取路径。[资料批量上架](README.md#excel-资料批量上架)
+
 ## 攻略正文排版
 
 本地实现完成 · [联调与补验](../../design/community-optimization-2026-12-10/guide-markdown-delivery.md) · [总方案及 13 项验收](../../design/community-optimization-2026-12-10/guide-markdown.md#联调验收) · [v8 契约](../../contracts/community-optimization.v8.md) · [共享样例](../../contracts/community-optimization.v8.examples.json) · [跨端顺序](../../plans/README.md#攻略正文排版)

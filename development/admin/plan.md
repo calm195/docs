@@ -1,5 +1,7 @@
 # 管理端后续计划
 
+配套 API 就绪后，用正式运营岗下载模板，核对分类下拉和现有目录，并用实际工作簿验证草稿、上架和原提交核实。[资料批量上架](README.md#excel-资料批量上架)
+
 ## 攻略正文排版
 
 本地实现完成 · [联调与补验](../../design/community-optimization-2026-12-10/guide-markdown-delivery.md) · [总方案及 13 项验收](../../design/community-optimization-2026-12-10/guide-markdown.md#联调验收) · [v8 契约](../../contracts/community-optimization.v8.md) · [共享样例](../../contracts/community-optimization.v8.examples.json) · [跨端顺序](../../plans/README.md#攻略正文排版)
