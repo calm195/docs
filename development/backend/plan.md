@@ -94,6 +94,8 @@ B24 通过后关闭后端 P1，B25–B29 可并行。候选版本执行 `make ch
 
 ## 社区优化开发计划
 
+[生产](README.md#生产固定匿名署名)和[体验](README.md#体验版固定匿名署名)的固定匿名署名已随悄悄话自动启用。后续在真实旧包核对匿名送审的升级提示，用正式包核对帖子、暖评、回复和被回复称呼。在隔离环境演练独立存储与数据库分开恢复，验证退役码不复用和存续账号保码。服务器操作沿用 Termius，体验更新不做例行备份。
+
 修复后的本轮停写配置分别为 `business.pauseguidesubmissions`、`business.runtime.pausecommunityvisibility` 和 `business.pauseeventsubmissions`。在目标环境试用对应读链、已受理重放与续办后，按专题验证启停。攻略和运营隐藏沿用原有删除及隐私状态。活动回退保留个人回执与运营处理。
 
 迁移已有匿名旧目录前，协调停止旧格式分配实例，备份独立存储和数据库。使用独立保全、已核对完整的码值清册生成 SHA-256 校验，把摘要放到原 `anonymous-codes` 目录中的 `.legacy-verified.sha256`。摘要输入为按 ASCII 升序排列的唯一六位原码，每行一个，末尾无换行。程序会对实际旧占用逐项核验后原子建立 `.reservations`，已经归档的环境遇到缺件须恢复可信归档。清册和归档只包含码值。[修复验收条件](../../design/community-optimization-2026-12-10/delivery.md#逐项修复与关闭标准)
