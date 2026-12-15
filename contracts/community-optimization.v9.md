@@ -7,7 +7,7 @@
 ## 本人能力与选择
 
 - 新版请求带单值 `X-Comment-Experience-Version: 1`，不接受其他版本或重复声明。响应禁止缓存。原包不带该头，保留原有字段和提交流程。新包不可通过去掉头来重试新版写入。
-- 登录后读 `GET /me/comment-capabilities`，按 `wish`、`whisper`、`guide` 分别检查 `read/write/reconcile/min_write`。当前仅开发与集成环境对已装配板块启用新版正常写入，未强行提升旧包最低版本。不可写与结果未知分开处理。
+- 登录后读 `GET /me/comment-capabilities`，按 `wish`、`whisper`、`guide` 分别检查 `read/write/reconcile/min_write`。已装配板块在各运行环境直接支持新版写入，保留已有板块状态、发言资格和旧包兼容规则。不可写与结果未知分开处理。
 - `GET /me/comment-identities` 只给本人。完全匿名使用固定署名。半匿名按 `profile_tags` 中真实有效的校区、年级、性别逐项开关，已认证和未认证一致。空资料时该档不可用，旧偏好也要重新核对。至少启用一项，携带当前 `dictionary_version`。昵称档只接受已生效的 `nickname_version`。三档均显示本人的有效个人头像，签名资源缺失时客户端显示默认图。
 - 偏好由两处评论、回复和设置共用，按本机环境与账号隔离。本人有效标签之外的值即使属于字典也不能提交。公开端只用审核通过的署名和当前允许展示的标签。不发送原资料、身份输入、内部账号或审核凭据。本人记录按条读 `public_visible`，公开列表不贴发布标签。
 
