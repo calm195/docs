@@ -1,5 +1,9 @@
 # 管理端现状
 
+## 体验环境评论优化
+
+2026-12-16，部署 `develop@f2658cf37d9caed06513a6df6f1aeaa9b154cbeb`。构建成功，服务器回环入口及 `/assets/index-B12IpsJG.js` 与制品逐字节一致，Termius 转发可读。真实审核接口读取同版半匿名署名、携带凭据通过，另驳回一条测试评论并验证同键重放。管理界面交互仍以开发阶段浏览器回归为依据。[体验库迁移](../backend/README.md#体验环境评论优化)
+
 ## 评论身份与审核后定位
 
 本轮源码为 `develop@f2658cf37d9caed06513a6df6f1aeaa9b154cbeb`，2026-12-15 完成验证。[接口 v9](../../contracts/community-optimization.v9.md) · [方案 A39–A42](plan.md#评论身份与审核后定位)
