@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+  <title>内容审核案件详情 · 鲤愿池管理端局部原型</title>
+  <style>
+    :root { --ink:#111827; --muted:#545d70; --line:#dce3eb; --violet:#6d28d9; --lavender:#f0e8ff; --paper:#f6f7fb }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+    button, textarea, input, select { font:inherit; color:inherit; accent-color:var(--violet) }
+    select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; margin-top:6px }
+    a, summary { color:var(--violet) }
+    a { text-decoration:none }
+    a:hover { text-decoration:underline }
+    button, summary { cursor:pointer }
+    button, textarea { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 16px }
+    button { min-height:40px; font-size:13px }
+    button:hover:not(:disabled) { border-color:var(--violet) }
+    :focus-visible { outline:3px solid #8b5cf6; outline-offset:2px }
+    button:disabled { opacity:.5; cursor:default }
+    button.primary { background:var(--violet); color:#fff; border-color:var(--violet) }
+    h1,h2,h3,p { margin:0 }
+    h1 { font-size:26px; line-height:1.35; letter-spacing:-.4px }
+    h2 { font-size:20px; line-height:28px }
+    h3 { font-size:15px }
+    p, small { color:var(--muted) }
+    .layout { display:grid; grid-template-columns:minmax(300px,1fr) minmax(480px,640px); max-width:1360px; margin:auto }
+    .lab { max-width:510px; width:100%; margin:0 auto; padding:36px 36px 42px }
+    .eyebrow { display:flex; align-items:center; gap:12px; font-size:13px; margin-bottom:38px }
+    .eyebrow span { border-left:1px solid var(--line); padding-left:12px; color:var(--muted) }
+    .intro { margin:12px 0 26px }
+    .samples { display:grid; gap:10px; margin:12px 0 24px }
+    .samples button { display:grid; grid-template-columns:24px minmax(0,1fr) auto; align-items:center; gap:2px 10px; text-align:left; padding:14px 16px; border-radius:12px; min-width:0 }
+    .samples span,.nickname strong { min-width:0; max-width:100%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+    .samples button[aria-pressed=true] { border-color:var(--violet); box-shadow:0 0 0 1px var(--violet) }
+    .samples span { font-weight:650; font-size:14px }
+    .samples b { color:var(--violet); font-size:12px; font-variant-numeric:tabular-nums }
+    .samples small { grid-column:2/-1; font-size:12px }
+    .samples em { font-size:12px; font-style:normal; color:var(--muted) }
+    .testbar { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px }
+    .guide { padding-top:20px; margin-top:22px; border-top:1px solid var(--line); font-size:13px }
+    .guide p { margin-top:7px }
+    code { font:12px/1.4 ui-monospace,monospace; color:#56359c; background:var(--lavender); padding:2px 4px; border-radius:4px }
+    .drawer { display:flex; flex-direction:column; height:100vh; height:100dvh; position:sticky; top:0; background:#fff; box-shadow:-6px 0 32px #1f293710; font-size:13px }
+    header { padding:24px 24px 20px; display:flex; justify-content:space-between; align-items:start; gap:12px; border-bottom:1px solid var(--line) }
+    header p { margin-top:6px; font-size:13px }
+    .close { min-height:32px; width:32px; border:0; color:var(--muted); font-size:25px; padding:0; line-height:1 }
+    .close:hover { background:var(--paper) }
+    .body { padding:24px; overflow:auto; flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-content:start }
+    .body>* { min-width:0 }
+    .row, footer, .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+    .row { justify-content:space-between }
+    .status { color:#715000; background:#fff3ce; padding:3px 8px; border-radius:6px; font-size:12px }
+    .done { color:#196047; background:#e2f6eb }
+    .warning { background:#fff7df; color:#775000; padding:12px 14px; border-radius:8px }
+    .nickname { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px 14px; align-items:center; padding:16px; background:#faf9fd; border:1px solid #ded4ef; border-radius:8px }
+    .nickname strong { color:#46267c; font-size:16px; max-width:12em }
+    .nickname small { font-size:12px }
+    blockquote { margin:8px 0 0; padding:12px 16px; border-left:3px solid var(--line); background:var(--paper); font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere }
+    details { border-top:1px solid var(--line); padding-top:16px }
+    summary { font-weight:600; font-size:14px }
+    dl { margin:14px 0; display:grid; grid-template-columns:max-content 1fr; gap:5px 16px; font-size:12px }
+    dt { color:var(--muted) }
+    dd { margin:0 }
+    .table { overflow:auto; border:1px solid var(--line); border-radius:8px }
+    table { width:100%; border-collapse:collapse; font-size:12px; line-height:20px }
+    td, th { text-align:left; padding:13px 12px; white-space:nowrap }
+    th { background:var(--paper); color:var(--muted); font-weight:500 }
+    td { border-top:1px solid var(--line); height:60px }
+    .table+p { margin-top:8px; font-size:12px }
+    footer { padding:16px 24px; border-top:1px solid var(--line); justify-content:flex-end }
+    .empty { align-self:center; text-align:center; margin:auto; padding:36px 20px }
+    .empty p { margin:10px 0 20px }
+    dialog { width:min(640px,calc(100vw - 32px)); max-height:90dvh; background:white; color:inherit; padding:0; border:0; border-radius:14px }
+    dialog::backdrop { background:#12182666 }
+    fieldset { border:0; padding:0; margin:0; display:grid; gap:12px; min-width:0 }
+    legend { margin-bottom:10px; font-weight:600 }
+    label { display:flex; align-items:center; gap:7px }
+    textarea { display:block; resize:vertical; margin-top:5px; width:100%; padding:10px; font-size:14px }
+    .feedback { padding:15px; border-radius:8px; background:var(--paper); overflow-wrap:anywhere; white-space:pre-wrap }
+    [hidden] { display:none !important }
+    @media(max-width:900px) {
+      .layout { display:block; max-width:640px }
+      .lab { padding:20px; max-width:none }
+      .eyebrow, .samples, .intro { margin-bottom:16px }
+      .samples { gap:8px }
+      .samples button { padding:10px 12px }
+      .drawer { position:static; height:auto; min-height:440px }
+      .body { overflow:visible; display:flex; flex-direction:column }
+      header, .body, footer { padding:18px }
+      .guide { padding-top:12px; margin-top:16px }
+      h1 { font-size:22px }
+    }
+    @media(max-width:540px) {
+      .nickname { grid-template-columns:1fr auto; padding:12px }
+      .nickname strong { grid-row:2; grid-column:1/-1 }
+      .samples button { gap:3px 6px; padding:10px }
+      .table { overflow:visible }
+      table,tbody { display:block }
+      thead { display:none }
+      tr { display:grid; grid-template-columns:1fr 1fr }
+      td { height:auto; white-space:normal; border-top:0; padding:8px 10px }
+      td::before { content:attr(data-label); color:var(--muted); display:block }
+      header, .body, footer { padding:14px }
+      button { padding-inline:12px }
+    }
+  </style>
+</head>
+<body>
+<main class="layout">
+  <aside class="lab" aria-label="原型演示控制">
+    <div class="eyebrow"><a href="index.html">← 返回小程序原型</a><span>管理端局部原型</span></div>
+    <h1>内容审核</h1>
+    <p class="intro">以下均为合成案件，模拟审核运营岗位。所有操作仅在本页演示，关闭页面后不保留。</p>
+    <h3>切换演示案件</h3>
+    <div class="samples" id="samples"></div>
+    <h3><label for="scenario">送审资料昵称的核对条件</label></h3>
+    <select id="scenario">
+      <option value="ready">同版处理完成 · 有权查看</option>
+      <option value="failed">处理失败</option>
+      <option value="mismatch">候选与案件版本不符</option>
+      <option value="forbidden">无权查看署名</option>
+      <option value="legacy">旧审核端 · 缺少新版能力</option>
+      <option value="missing">候选凭据缺失</option>
+    </select>
+    <div class="testbar">
+      <button id="expire">版本过期</button>
+      <button id="revoke">失去权限</button>
+      <button id="reset">重置演示</button>
+    </div>
+    <div class="guide">
+      <h3>核对署名与命中位置</h3>
+      <p>第 1 例的昵称包含表情，替换后长度已变。第 4 例仅正文命中，资料昵称经检查后原样展示。长名仅在显示时省略。</p>
+      <p>选择第 1 或第 4 例模拟核对条件变化。首次通过、驳回均须有同版依据、查看权限和新版能力。已受理的原决定可单独核实。</p>
+    </div>
+  </aside>
+  <section class="drawer" aria-label="内容审核案件详情" id="drawer" tabindex="-1">
+    <header>
+      <div><h2>内容审核案件详情</h2><p>只读取本案件授权的同版本内容。</p></div>
+      <button class="close" id="x" aria-label="关闭详情">×</button>
+    </header>
+    <div class="body" id="detail" aria-live="polite"></div>
+    <footer>
+      <button id="close">关闭案件</button>
+      <button class="primary" id="process">处理内容审核</button>
+    </footer>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="decisionTitle">
+  <form id="form">
+    <header>
+      <div><h2 id="decisionTitle">处理内容审核</h2><p id="version"></p></div>
+      <button type="button" class="close" id="dismiss" aria-label="关闭处理窗口">×</button>
+    </header>
+    <div class="body">
+      <p>模拟操作，仅对本次核对的完整内容版本作出决定。</p>
+      <fieldset id="edit">
+        <legend>审核决定</legend>
+        <label><input type="radio" name="decision" value="approved" required>通过内容审核</label>
+        <label><input type="radio" name="decision" value="rejected">驳回并建议修改</label>
+        <div id="reasonBlock" hidden>
+          <p>原因和建议各不得超过 2000 字节。</p>
+          <label for="reason">驳回原因（必填）</label>
+          <textarea id="reason" rows="3"></textarea>
+          <label for="suggestion">修改建议（必填）</label>
+          <textarea id="suggestion" rows="3"></textarea>
+        </div>
+      </fieldset>
+      <section id="confirmBox" hidden>
+        <h3>确认操作</h3>
+        <p class="feedback" id="confirmation"></p>
+        <label id="legacyTest"><input type="checkbox" id="legacySubmit">模拟提交时缺少新版能力</label>
+        <p id="refused" class="warning" role="alert" hidden></p>
+      </section>
+    </div>
+    <footer>
+      <button type="button" id="cancel">取消处理</button>
+      <button type="button" id="back" hidden>返回修改</button>
+      <button class="primary" type="submit" id="check">核对操作</button>
+    </footer>
+  </form>
+</dialog>
+<script>
+  const byId = id => document.getElementById(id)
+  const detail = byId('detail')
+  const dialog = byId('dialog')
+  const form = byId('form')
+  const inputs = [byId('reason'), byId('suggestion')]
+  const labels = {human_required:'待人工审核', approved:'已通过', rejected:'已驳回'}
+  function examples() {
+    return [
+      {title:'半匿名心愿评论', note:'仅昵称命中 · 表情与替换', status:'human_required', version:4, content:2,
+        body:'我也想参加，周六下午可以一起过去吗？', field:'nickname', start:2, end:5, needsNickname:true,
+        candidate:{version:4, content_version:2, processing_status:'ready', nickname_result:'masked',
+          profile_nickname:'🐈[已替换]的猫', candidate_token:'sample-1'}},
+      {title:'完全匿名心愿评论', note:'仅正文命中涉校词库', status:'human_required', version:2, content:1, needsNickname:false,
+        body:'图书馆门口有失物招领处，可以去那里问问。', field:'body', start:0, end:3},
+      {title:'心愿作者补充', note:'已完成的普通复核', status:'approved', version:5, content:3, needsNickname:false,
+        body:'补充一下，活动改到周日下午两点。'},
+      {title:'半匿名心愿回复', note:'仅正文命中 · 长昵称未经替换', status:'human_required', version:3, content:1,
+        body:'一起去图书馆门前集合吧。', field:'body', start:3, end:6, needsNickname:true,
+        candidate:{version:3, content_version:1, processing_status:'ready', nickname_result:'unchanged',
+          profile_nickname:'沿着湖畔慢慢散步等到晚风吹过每一棵木棉树', candidate_token:'sample-4'}}
+    ]
+  }
+  let cases, selected, revoked, confirming, currentVersion, reviewedToken
+  const scenario = byId('scenario')
+  const version = item => '案件版本 ' + item.version + ' · 正文版本 ' + item.content
+  // 模拟服务端核验。是否需要署名取自送审记录，不能靠候选是否存在来推断。
+  function reviewBasis(item, capable = scenario.value !== 'legacy') {
+    if (revoked) return {error:'没有案件权限。'}
+    if (item.needsNickname === false) return {}
+    if (item.needsNickname !== true) return {error:'送审记录无法核实。'}
+    if (!capable) return {error:'审核端版本过旧，请升级后重新核对署名。'}
+    if (scenario.value === 'forbidden') return {error:'当前岗位无权查看此版待审署名。'}
+    const candidate = {...item.candidate}
+    if (scenario.value === 'failed') candidate.processing_status = 'unavailable'
+    if (scenario.value === 'mismatch') candidate.content_version--
+    if (scenario.value === 'missing') delete candidate.candidate_token
+    if (candidate.version !== item.version || candidate.content_version !== item.content)
+      return {error:'署名候选与当前案件或正文版本不符。'}
+    if (candidate.processing_status !== 'ready' || !['unchanged','masked'].includes(candidate.nickname_result) || !candidate.profile_nickname)
+      return {error:'署名处理未完成，暂时无法提供可信候选。'}
+    if (!candidate.candidate_token) return {error:'缺少同版候选凭据，请重新读取案件。'}
+    return {candidate}
+  }
+  function samples() {
+    byId('samples').replaceChildren()
+    cases.forEach((item, index) => {
+      const button = document.createElement('button')
+      button.setAttribute('aria-pressed', String(selected === index))
+      button.disabled = revoked
+      button.innerHTML = '<b>0' + (index + 1) + '</b><span>' + item.title + '</span><em>' + labels[item.status] + '</em><small>' + item.note + '</small>'
+      button.onclick = () => show(index, true)
+      byId('samples').append(button)
+    })
+    byId('revoke').disabled = revoked
+    byId('expire').disabled = selected === null || revoked
+    byId('process').hidden = selected === null || revoked || cases[selected].status !== 'human_required'
+    scenario.disabled = byId('process').hidden || !cases[selected].needsNickname
+    byId('close').disabled = byId('x').disabled = selected === null
+  }
+  function reveal() {
+    byId('drawer').focus({preventScroll:true})
+    if (matchMedia('(max-width:900px)').matches) byId('drawer').scrollIntoView()
+  }
+  function reset() {
+    cases = examples()
+    revoked = false
+    show(0)
+  }
+  scenario.onchange = () => show(selected,true)
+  function show(index, focus = false, receipt = '') {
+    if (revoked || !cases[index]) return
+    if (index !== selected || receipt || !focus) scenario.value = 'ready'
+    const item = cases[index]
+    selected = index
+    samples()
+    const editable = item.status === 'human_required'
+    const {candidate,error} = editable ? reviewBasis(item) : {}
+    byId('process').disabled = Boolean(error)
+    const hit = item.field && !error && (item.field !== 'nickname' || candidate)
+    detail.innerHTML = `
+      <div class="row"><span>${version(item)}</span><span class="status ${editable ? '' : 'done'}">${labels[item.status]}</span></div>
+      ${receipt ? '<p class="feedback">' + receipt + '</p>' : ''}
+      ${error ? '<p class="warning" role="alert">' + error + '通过和驳回均已暂停。</p>' : ''}
+      ${hit ? '<p class="warning">本版本命中涉校审核规则。</p>' : ''}
+      ${candidate ? '<div class="nickname"><span>待审署名</span><strong></strong><small>同版检查完成 · ' + (candidate.nickname_result === 'masked' ? '已替换' : '无需替换') + '</small></div>' : ''}
+      <section><h3>正文</h3><blockquote>${item.body}</blockquote></section>
+      ${hit ? `<details open>
+        <summary>词库命中详情（1 条）</summary>
+        <dl>
+          <dt>匹配策略</dt><dd>matcher-v1</dd>
+          <dt>内置词库版本</dt><dd>12</dd>
+          <dt>自定义词库版本</dt><dd>危机 3 · 涉校 8 · 普通违规 5</dd>
+        </dl>
+        <div class="table"><table>
+          <thead><tr><th scope="col">词条</th><th scope="col">来源与分类</th><th scope="col">处置</th><th scope="col">原文位置</th></tr></thead>
+          <tbody><tr><td data-label="词条">图书馆</td><td data-label="来源与分类">自定义 · 涉校</td><td data-label="处置">进入复核</td>
+            <td data-label="原文位置">${item.field === 'nickname' ? '资料昵称' : '正文'} [${item.start}, ${item.end})</td>
+          </tr></tbody>
+        </table></div>
+        <p>位置取原字段的 UTF-16 区间，从 0 起，含起点、不含终点。替换后的文字长度可能改变。</p>
+      </details>` : ''}
+      ${editable ? '' : '<p>当前状态只读，不能直接再次操作。</p>'}
+      ${item.receipt ? '<div><button id="replay">以原请求核实已受理决定</button></div>' : ''}`
+    if (candidate) detail.querySelector('.nickname strong').textContent = candidate.profile_nickname
+    if (item.receipt) byId('replay').onclick = () => {
+      if (revoked || cases[selected] !== item || !item.receipt) return
+      show(index, true, '原请求已受理 · ' + labels[item.receipt.decision] + '。仅核实原回执，没有再次处理。')
+    }
+    detail.scrollTop = 0
+    if (focus) reveal()
+  }
+  function clearDetail(reason) {
+    if (dialog.open) dialog.close()
+    reviewedToken = null
+    const index = selected
+    selected = null
+    samples()
+    const messages = {
+      closed:['案件已关闭','在演示区选择案件，可重新查看详情。'],
+      expired:['案件版本已变化','旧版正文、署名和命中明细已清除，请重新读取案件。'],
+      denied:['当前无权查看案件','该岗位的审核权限已失效，案件内容和处理操作已清除。']
+    }
+    const [title, explanation] = messages[reason]
+    detail.innerHTML = '<div class="empty"><h3>' + title + '</h3><p>' + explanation + '</p></div>'
+    if (reason === 'expired') {
+      const retry = document.createElement('button')
+      retry.textContent = '重试案件'
+      retry.onclick = () => show(index, true)
+      detail.firstElementChild.append(retry)
+    }
+    if (reason === 'closed') byId('reset').focus()
+    else reveal()
+  }
+  byId('expire').onclick = () => {
+    if (selected === null || revoked) return
+    const item = cases[selected]
+    item.version++
+    item.content++
+    item.note = '案件已换版，请重新核对'
+    item.body = '更新后的内容，周末还有同学一起去吗？'
+    // 模拟重读时取得已重新处理的新版候选，旧凭据失效。
+    if (item.needsNickname) item.candidate = {version:item.version, content_version:item.content,
+      processing_status:'ready',nickname_result:'unchanged',profile_nickname:'雨天散步',candidate_token:'sample-new-' + selected + '-' + item.version}
+    delete item.receipt
+    delete item.field
+    clearDetail('expired')
+  }
+  byId('revoke').onclick = () => { revoked = true; cases = []; clearDetail('denied') }
+  byId('reset').onclick = reset
+  byId('x').onclick = byId('close').onclick = () => clearDetail('closed')
+  function mode(confirm) {
+    confirming = confirm
+    byId('edit').hidden = byId('edit').disabled = confirm
+    byId('confirmBox').hidden = byId('back').hidden = !confirm
+    byId('check').textContent = confirm ? '确认提交' : '核对操作'
+    byId('refused').hidden = true
+    byId('legacySubmit').checked = false
+  }
+  function validate() {
+    const reject = form.elements.decision.value === 'rejected'
+    byId('reasonBlock').hidden = !reject
+    for (const field of inputs) {
+      field.disabled = !reject
+      field.required = reject
+      const value = field.value.trim()
+      field.setCustomValidity(!value ? '请填写非空内容' : new TextEncoder().encode(value).length > 2000 ? '内容超过 2000 字节' : '')
+    }
+  }
+  byId('process').onclick = () => {
+    const item = cases[selected]
+    if (!item || revoked || item.status !== 'human_required') return
+    const basis = reviewBasis(item)
+    if (basis.error) return show(selected,true)
+    reviewedToken = basis.candidate?.candidate_token
+    byId('legacyTest').hidden = !item.needsNickname
+    currentVersion = version(item)
+    byId('version').textContent = currentVersion
+    form.reset()
+    mode(false)
+    validate()
+    dialog.showModal()
+  }
+  form.oninput = validate
+  byId('legacySubmit').onchange = () => { byId('refused').hidden = true }
+  byId('back').onclick = () => mode(false)
+  byId('cancel').onclick = byId('dismiss').onclick = () => dialog.close()
+  dialog.onclose = () => { reviewedToken = null; form.reset(); byId('confirmation').textContent = '' }
+  form.onsubmit = event => {
+    event.preventDefault()
+    const item = cases[selected]
+    if (!item || revoked || item.status !== 'human_required') return dialog.close()
+    if (currentVersion !== version(item)) return clearDetail('expired')
+    const basis = reviewBasis(item, scenario.value !== 'legacy' && !byId('legacySubmit').checked)
+    if (basis.error || reviewedToken !== basis.candidate?.candidate_token) {
+      if (item.needsNickname && byId('legacySubmit').checked) {
+        byId('refused').textContent = '缺少新版审核能力，本次决定未受理。取消模拟后可以重新提交。'
+        byId('refused').hidden = false
+        return
+      }
+      dialog.close()
+      if (basis.error) return show(selected,true)
+      return clearDetail('expired')
+    }
+    const decision = form.elements.decision.value
+    if (!confirming) {
+      byId('confirmation').textContent = currentVersion + (decision === 'approved'
+        ? '\n通过内容审核'
+        : '\n驳回内容审核\n原因　' + inputs[0].value.trim() + '\n建议　' + inputs[1].value.trim())
+      mode(true)
+      return
+    }
+    dialog.close()
+    item.receipt = {decision}
+    item.status = decision
+    delete item.candidate
+    item.version++
+    show(selected, true, '模拟审核回执 · ' + labels[decision] + '。实际公开结果以服务端状态为准。')
+  }
+  reset()
+</script>
+</body>
+</html>

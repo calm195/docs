@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="disc"><circle cx="64" cy="64" r="64"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc)" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#ffdb72" d="M0 0h128v128H0z"/>
+    <path fill="#ffed9a" d="M0 83Q49 30 128 53v75H0z"/>
+    <path fill="#fffdf1" d="m14 45 3 7 7 2-7 3-3 8-3-8-7-3 7-2zM83 4l2 5 5 2-5 2-2 6-2-6-5-2 5-2z"/>
+    <g transform="rotate(-7 64 68)">
+      <path fill="#f58b38" stroke="#914720" stroke-width="3" d="M37 137q-2-31 18-45l30-1q21 11 26 46"/>
+      <path fill="#fff9e9" d="M48 133q4-29 23-36 20 5 23 36"/>
+      <path fill="#f99a40" stroke="#914720" stroke-width="3.6" d="M25 51Q22 31 29 15q3-6 10-1l20 14q11-2 22 1l22-11q7-3 8 6l-1 32q8 11 8 25l5 2-7 5 2 4-10 2q-15 14-44 13-27-1-43-17l-7-3 4-4-6-6 6-1q-1-14 7-25Z"/>
+      <path fill="#ffbe67" d="M34 17q-3 4-5 16l6-10 15 7z"/>
+      <path fill="#f47963" d="m33 41 1-16 16 9zm57-6 14-9-1 18z"/>
+      <path fill="#d96422" d="M52 31q4-2 8-2 2 9 0 14-5 0-8-12Zm12-2h9q-1 14-5 17-4-3-4-17Zm13 1 7 2q-3 10-8 11-1-5 1-13ZM21 67l14 5-15 2zm94 1-14 5 15 2z"/>
+      <path fill="#fffaf1" d="M19 78q13 3 30-3 10-4 16-18 3-7 6 1 9 23 42 22 1 8-12 16-15 11-42 9-24-2-40-27Z"/>
+      <ellipse cx="46" cy="62" rx="6.4" ry="8" fill="#432d27"/>
+      <circle cx="48" cy="59" r="2.2" fill="white"/>
+      <path fill="none" stroke="#432d27" stroke-width="4.8" d="M84 64q7-9 15-2"/>
+      <path fill="none" stroke="#fb997a" stroke-width="6" d="m34 75 9 1m49 1 9-1"/>
+      <path fill="#f77672" stroke="#592e24" stroke-width="2.8" d="M59 82q0 15 9 15t9-15l-9-4Z"/>
+      <path fill="#ffaea8" d="M63 90q4-4 10 0-5 10-10 0"/>
+      <path fill="#572c22" d="M62 72q0-3 6-3t6 3l-6 6Z"/>
+      <path fill="none" stroke="#572c22" stroke-width="3.2" d="M68 75q-1 12-13 6m13-6q2 12 13 6"/>
+      <path fill="none" stroke="#914720" stroke-width="2.4" d="m96 83 17-3m-17 7 16 6M38 82l-17-4"/>
+      <path fill="#fffaf1" stroke="#914720" stroke-width="3.4" d="M14 129q4-10 1-16Q1 96 12 90q3-2 7 0 3-14 13-7 4 2 4 8 11-6 13 4 1 10-7 18l-1 20"/>
+      <g fill="#ff9585">
+        <ellipse cx="16" cy="98" rx="3.6" ry="4.5"/>
+        <ellipse cx="27" cy="91" rx="3.8" ry="4.6"/>
+        <ellipse cx="41" cy="98" rx="3.4" ry="4.5"/>
+        <path d="M20 108q7-18 16-2 5 10-4 7l-5-1q-13 5-7-4Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

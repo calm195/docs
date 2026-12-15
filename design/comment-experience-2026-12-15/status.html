@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>谁能看到发布状态 · 鲤愿池交互原型</title>
+  <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png">
+  <link rel="stylesheet" href="prototype.css">
+  <style>
+    .compare,#panel,.mobile-controls button,.mobile-controls select { min-width:0 }
+    .trim,.story h3,.story h2,.appbar strong,.compare>h2 {
+      display:block; min-width:0; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis
+    }
+    .story .row { gap:8px }
+    .trim { max-width:12em }
+    .owner-note .trim { max-width:min(100%,15em) }
+    .name .badge,.head-status,[data-publication] { flex:none }
+    .owner-note>p { overflow-wrap:anywhere }
+    .owner-note .dim { margin-top:6px }
+    .version-row { display:flex; gap:10px; justify-content:space-between; align-items:center; font-size:14px }
+    .version-row+.version-row { margin-top:10px }
+    .version-row span:last-child { font-weight:600 }
+    .story .foot { flex-wrap:wrap }
+    .guide-pages { display:flex; justify-content:space-around; padding:4px; margin-bottom:12px; border-radius:13px; background:var(--soft) }
+    .guide-pages button { flex:1; border-radius:10px; min-height:34px; font-size:13px; color:var(--sub) }
+    .guide-pages button[aria-pressed=true] { color:var(--text); font-weight:600; background:var(--surface) }
+    #long { border:1px solid var(--edge); border-radius:10px; padding:0 10px }
+    #long[aria-pressed=true] { color:var(--teal); background:var(--tint); border-color:var(--teal) }
+    .compare>h2 { font-weight:600; font-size:14px; text-align:center; margin-bottom:12px; color:var(--sub) }
+    .device { height:clamp(614px,calc(100svh - 160px),800px) }
+    .scenes button { justify-content:space-between }
+    .scenes b { font-weight:400; opacity:.6 }
+    .scenes [aria-current] b { opacity:1 }
+    .bar .tools a { display:flex }
+    .tip { color:var(--sub); font-size:13px; line-height:1.75; margin-top:16px }
+    .hero { display:flex; gap:8px; align-items:center; min-height:95px; padding:0 2px }
+    .hero h2 { font-size:18px; line-height:1.35; margin-bottom:6px }
+    .hero img { width:30%; height:83px; object-fit:contain }
+    .strip { font-size:14px; font-weight:650; display:flex; justify-content:space-around; align-items:center; min-height:42px; color:var(--sub); background:var(--soft); border-radius:15px; padding:4px; margin:7px 0 15px }
+    .strip span { flex:1; text-align:center; padding:7px 2px }
+    .strip strong { flex:1; text-align:center; background:var(--surface); padding:7px 2px; border-radius:11px; color:var(--text); box-shadow:0 1px 5px #21324510 }
+    .story h3 { font-size:17px; margin:12px 0 6px }
+    .story p { line-height:1.7; font-size:14px }
+    .story .tag,.story .badge { flex:none }
+    .story .foot { margin-top:14px; border-top:1px solid var(--line); padding-top:8px; font-size:12px; color:var(--sub) }
+    .story .foot .textbtn { min-height:32px }
+    .story .postmeta { margin:9px 0 0 }
+    .story .bodytext { margin-top:8px }
+    .stories { padding:0 14px 16px }
+    .stories>.story:first-child { margin-top:0 }
+    .stats { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+    .stats span { display:flex; gap:4px; align-items:center }
+    .owner-note { border-radius:12px; margin:12px 0 8px; padding:12px 14px; background:var(--soft) }
+    .owner-note p { font-size:14px; margin-top:8px; line-height:1.5 }
+    .owner-note summary { cursor:pointer; font-size:13px; font-weight:600 }
+    .owner-note .row { margin-top:10px; gap:8px }
+    .threads { min-height:0; padding-top:15px }
+    .threads .entry { padding-bottom:12px }
+    .chapter { font-size:19px; margin:3px 0 10px }
+    .head-status { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+    .dim small { font-size:12px; color:var(--teal) }
+    .mobile-controls,.mobile-copy { display:none }
+    .muted { color:var(--sub); font-size:13px; margin-top:8px }
+    .back { color:var(--teal) }
+    .flow { padding:18px 15px }
+    .flow .status-block { border-radius:14px; background:var(--tint); color:var(--teal); padding:14px; margin-top:12px; font-size:14px }
+    .flow .status-block p { font-size:13px; margin-top:6px }
+    .flow .row { gap:10px }
+    .card .mess { font-size:14px; margin-top:14px }
+    .guide-pic { margin:-16px -16px 16px; border-radius:17px 17px 0 0; aspect-ratio:2/1; background:url("../feedback-identity-whispers-2026-12-08/campus-photos.jpg") left bottom / 200% auto }
+    .waiting { margin:42px 16px; text-align:center; display:grid; gap:8px }
+    .waiting img { margin:auto; width:88px }
+    @media(max-height:800px) and (min-width:981px) {
+      .device { height:max(612px,calc(100svh - 121px)) }
+      .guide-pic { margin:-13px -13px 14px }
+    }
+    @media(max-width:980px) {
+      .compare { width:min(410px,100%) }
+      .compare>h2,.compare.off { display:none }
+      .device { max-width:none; height:max(522px,calc(100dvh - 230px)) }
+      .mobile-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:min(410px,100%); margin:auto; padding:10px }
+      .mobile-controls button { font-size:13px; border-radius:10px; height:35px; color:var(--sub) }
+      .mobile-controls [aria-pressed=true] { background:var(--text); color:var(--night) }
+      .mobile-controls select { height:38px; font-size:13px; padding:4px 9px }
+      .mobile-copy { display:block; text-align:center; font-size:12px; color:var(--sub); padding:0 8px 7px }
+      main { padding-top:0 }
+    }
+    @media(max-width:510px) {
+      .compare { width:100% }
+      .device { height:max(415px,calc(100dvh - 174px)) }
+      .tools { gap:12px }
+      .bar .tools a { border:0; padding:0; color:var(--teal) }
+      #long { font-size:12px; padding:0 7px; min-height:32px }
+    }
+    @media(max-width:355px) {
+      .brand span { display:none }
+      .guide-pic { margin:-12px -12px 12px }
+      .hero img { width:24% }
+      .hero h2 { font-size:16px }
+      .stats { gap:8px }
+      .tools { gap:8px }
+      .bar { padding:0 10px }
+      .postmeta { gap:7px; flex-wrap:wrap }
+      .head-status { gap:4px }
+    }
+  </style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="">鲤愿池<span>发布状态对照</span></div>
+  <div class="tools">
+    <button id="long" aria-pressed="false">长名称</button>
+    <button id="theme" aria-label="切换明暗"></button>
+    <a href="index.html">返回评论原型</a>
+  </div>
+</header>
+<nav class="mobile-controls" aria-label="切换场景和视角">
+  <select id="scene" aria-label="对照场景"></select>
+  <select id="condition" aria-label="模拟状态"></select>
+  <button data-role="0"></button><button data-role="1"></button>
+</nav>
+<p class="mobile-copy">合成数据 · 切换视角比较同一条内容</p>
+<main>
+  <aside id="panel">
+    <h1>谁能看到<br>发布状态？</h1>
+    <p class="lead">读者看内容，作者还能查看自己那一条的发布状态。</p>
+    <h2>对照场景</h2>
+    <nav class="scenes" aria-label="对照场景"></nav>
+    <section class="lab">
+      <label>模拟状态<select id="variant"></select></label>
+      <p class="tip" id="tip"></p>
+    </section>
+    <p class="note">合成数据 · 双屏联动，仅供演示</p>
+  </aside>
+  <section class="compare" id="left"><h2></h2><div class="device"></div></section>
+  <section class="compare" id="right"><h2></h2><div class="device"></div></section>
+</main>
+<script>
+'use strict'
+const $ = selector => document.querySelector(selector)
+const $$ = selector => Array.from(document.querySelectorAll(selector))
+const paths = {
+  arrow:'m15 5-7 7 7 7', next:'m9 5 7 7-7 7', dots:'M5 12h.1m6.9 0h.1m6.9 0h.1',
+  lens:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-6 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  moon:'M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z',sun:'M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  bars:'M4 19v-3m5 3v-7m5 7V8m5 11V4',wifi:'M2 9q10-9 20 0M5 13q7-6 14 0M9 17q3-3 6 0M12 20h.1',
+  eye:'M2 12q10-14 20 0-10 14-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  chat:'M4 16A8 8 0 0 1 2 11C2 6 7 3 12 3S22 6 22 11 18 19 12 19L4 21Z',
+  pin:'M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0Zm-5 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+}
+const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${['bars','dots'].includes(name)?3:1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+const images = '../prototypes-v2/assets/illustrations/'
+const states = {
+  live:'正常展示', pending:'审核中', hidden:'运营已隐藏', unknown:'状态待确认',
+  open:'等待确定', reviewing:'留言审核中', draft:'改稿 · 旧版可读', draftHidden:'改稿 · 旧版隐藏',
+  draftUnknown:'改稿 · 旧版待确认', closed:'关闭新评论', muted:'禁言后', deleted:'根评已撤回',
+  nickname:'昵称已撤销', parentHidden:'父帖已隐藏', lost:'失去本人权限', visitor:'游客浏览', rejected:'已驳回'
+}
+const scenes = {
+  list: ['心愿广场与我的心愿','广场读者','愿主 · 我的心愿',['live','pending','hidden','unknown','lost'],'广场只显示可阅读的心愿。“我的心愿”单独核对状态。暂时读不到本人结论时，不能从历史审核结果推断仍在展示。'],
+  detail: ['心愿详情与评论','评论者','愿主 · 也发了回复',['live','closed','muted','deleted','visitor','unknown','pending','hidden','lost'],'展开“我的评论记录”，分别查看评论和回复。关闭新评论或禁言后，原本可读的内容仍可公开。游客看不到私人记录。'],
+  apply: ['应愿进度','应愿人 · 山茶小满','愿主 · 半糖乌龙',['open','reviewing'],'心愿的上架状态只给愿主看。应愿人仍能确认自己的申请进度，审核中的留言不交给愿主。'],
+  whisper: ['悄悄话','普通读者','作者 · 我的悄悄话',['live','pending','hidden','unknown','lost'],'读者看见署名和标签。作者从个人记录查看状态，运营隐藏优先于先前的公开结果。'],
+  warm: ['暖评与我的评论','普通读者','暖评作者 · 我的评论',['live','pending','rejected','closed','muted','parentHidden','nickname','unknown','lost'],'通过审核后还要确认父帖和本版昵称仍可展示。修改、撤回依照最新本人记录允许的操作。切回正常展示可对照恢复结果。'],
+  guide: ['校园攻略','普通读者','作者 · 我的攻略',['live','draft','draftHidden','draftUnknown','pending','hidden','lost'],'切换首页、列表、搜索和详情，读者只能看到当前可读版本。作者单独核对新稿和旧版，历史版本号不能证明今天仍在公开。']
+}
+let scene='list', state='live', role=0, long=false, guidePage='list'
+const active = () => ['live','open','reviewing','draft','draftUnknown','closed','muted','deleted','unknown','lost','visitor'].includes(state)
+const titles = {list:['心愿池','心愿池'],detail:['心愿详情','心愿详情'],apply:['回应这份心愿','心愿收到的应愿'],whisper:['悄悄话','我的悄悄话'],warm:['悄悄话详情','我的评论'],guide:['校园攻略','我的攻略']}
+const badge = (text,warn=false) => `<span class="${warn?'badge':'tag'}">${text}</span>`
+const visibility = {
+  live:true, pending:false, hidden:false, rejected:false, closed:true, muted:true, deleted:true,
+  nickname:false, parentHidden:false, open:true, reviewing:true, draft:true, draftHidden:false, visitor:true
+}
+function ownStatus(owner, normal='已公开', public_visible=visibility[state]) {
+  if (!owner) return ''
+  const failures = {hidden:'运营已隐藏', pending:['warm','detail'].includes(scene)?'未公开':'审核中', rejected:'已驳回'}
+  const text = public_visible === true ? normal : public_visible === false ? failures[state] || '暂不可见' : '状态待确认'
+  return `<span data-publication>${badge(text,public_visible!==true)}</span>`
+}
+const displayName = name => long && name !== '我的心愿' ? name + '在晚风里等一场木棉花开的春日小雨' : name
+const headline = title => long ? title + '，和朋友们留下属于这个学期的校园回忆' : title
+const move = (to,label) => `<button class="textbtn" data-go="${to}">${label} ${icon('next')}</button>`
+function person(pic,name,caption='',mark='') {
+  return `<div class="who"><img class="avatar" src="avatars/${pic}.svg" alt=""><div><div class="name"><span>${displayName(name)}</span>${mark}</div>${caption?'<div class="dim">'+caption+'</div>':''}</div></div>`
+}
+const title='想借一把尤克里里练习两天'
+const body='周五是室友的生日，想偷偷学一首生日歌。五山校区自取，会好好保管。'
+const unavailable = () => `<section class="waiting"><img src="${images}brand-koi.png" alt=""><strong>内容暂时不可见</strong><span class="dim">这条内容暂时无法查看。</span></section>`
+const stats = (count,views) => `<div class="stats"><span>${icon('chat')}评论 ${count}</span><span>${icon('eye')}浏览 ${views}</span></div>`
+function card(owner,second=false) {
+  if (!second && !active() && !owner) return ''
+  const profile = second&&!owner ? person('leaf','青柠汽水','大学城') : person('peach',owner?'我的心愿':'半糖乌龙','五山')
+  return `<article class="card story">
+    <div class="row">${profile}<div class="head-status">${badge(second?'组队':'求助')}${owner?(second?badge('审核中',true):ownStatus(true,'已上架')):''}</div></div>
+    <h3>${headline(second?(owner?'周末一起去西湖慢跑吗？':'征集一位羽毛球搭子'):title)}</h3>
+    <p>${second?(owner?'想找个搭子慢慢跑两圈，边跑边聊。':'周三下午三点，东区球场，欢迎新手。'):body}</p>
+    <div class="postmeta"><span>${icon('pin')}${second&&!owner?'大学城':'五山'}校区</span><span>·</span><span>${second?'一句真诚感谢':'请奶茶'}</span></div>
+    ${second||!active()?'' : `<div class="foot">${stats(2,86)}${move('detail','查看心愿')}</div>`}
+  </article>`
+}
+function list(owner) {
+  return `<div class="stories"><div class="hero"><div><h2>${owner?'我的心愿与进展':'让每一份期待有回响'}</h2><div class="dim">投一枚心愿，也做一次别人的锦鲤。</div></div><img src="${images}pavilion.png" alt=""></div>
+  <div class="strip">${owner?'<span>心愿广场</span><span>还愿墙</span><strong>我的心愿</strong>':'<strong>心愿广场</strong><span>还愿墙</span><span>我的心愿</span>'}</div>
+  ${card(owner)}${card(owner,true)}</div>`
+}
+const rootText='我住东区，周四可以借给你。'
+const replyText='谢谢你！周四我正好有空。'
+// 模拟本次本人响应。展示操作依赖返回项，和审核是否通过分开判断。
+function authorContext() {
+  const snapshots = {
+    live:['修改','撤回'], pending:['修改','撤回'], rejected:['修改','撤回'],
+    closed:['撤回'], muted:['撤回'], deleted:['撤回'], parentHidden:['撤回'], nickname:['撤回']
+  }
+  const allowed_actions = snapshots[state] || []
+  return allowed_actions.length ? `<div class="dim">可用操作　${allowed_actions.join('、')}</div>` : ''
+}
+function detail(owner) {
+  if (!active() && !owner) return unavailable()
+  const deleted = state === 'deleted'
+  const visitor = state === 'lost' || state === 'visitor' && !owner
+  const count = deleted ? 1 : 2
+  const target = deleted ? '第 1 楼 · 原评论已删除' : '回复 ' + displayName('山茶小满')
+  const record = visitor || (deleted && !owner) ? '' : `
+    <details class="owner-note" open><summary>我的评论记录（1）</summary>
+      <div class="row"><strong class="trim">${owner?target:'第 1 楼 · 我的评论'}</strong>${ownStatus(true)}</div>
+      <div class="dim trim">署名　${displayName(owner?'木棉':'山茶小满')}</div>
+      <p>${owner?replyText:rootText}</p>
+      ${authorContext()}
+    </details>`
+  const heading = `<section class="post story">
+  <div class="row">${person('peach','半糖乌龙','五山 · 大二')}${ownStatus(owner,'已上架')}</div>
+  <h2>${headline(title)}</h2><p>${body}</p>
+  <div class="postmeta"><span class="topic"># 借物互助</span><span>五山校区</span><span>请奶茶</span></div>
+  ${active()?'<div class="foot">'+stats(count,86)+(visitor?'':move('apply',owner?'查看应愿申请':'查看应愿进度'))+'</div>':''}</section>`
+  if (!active()) return heading
+  return heading+`<section class="threads">
+    <h3>聊聊这个心愿<small>${count}</small></h3>
+    ${state==='closed'?'<p class="muted">已关闭新评论，原评论仍可阅读。</p>':''}
+    ${state==='muted'?'<p class="muted">禁言期间暂时不能发言。</p>':''}
+    <article class="entry">${deleted?'<p class="dim">该评论已删除</p>':person('me','山茶小满','11:20 · 5 分钟前')+'<p class="bodytext">'+rootText+'</p>'}
+      <div class="branch"><article class="entry">${person('peach','木棉','11:23 · 2 分钟前',badge('帖主',true))}
+        <p class="bodytext">${deleted?'':'<span class="mention clip">'+target+'</span>'}${replyText}</p></article></div>
+    </article>
+    ${record}
+  </section>`
+}
+function apply(owner) {
+  const waiting=state==='reviewing'
+  return `<div class="flow"><h2 class="chapter">${owner?'心愿收到的应愿':'回应这份心愿'}</h2>
+    <section class="card story"><div class="row">${move('detail','查看心愿详情')}${ownStatus(owner,'已上架')}</div>
+    ${owner?'<p class="muted">仅显示审核通过且当前可处理的申请。</p>':'<div class="status-block"><strong>'+(waiting?'留言审核中':'申请中')+'</strong><p>可在「我的应愿」查看进度。</p></div>'}</section>
+    ${owner?(waiting?'<p class="empty">暂无可展示的申请</p>':`<section class="card">${person('me','山茶小满','等待许愿人确定')}<p class="mess">我有一把闲着，明天下午图书馆见？</p></section>`):''}
+  </div>`
+}
+function whisper(owner) {
+  if (!active()&&!owner) return unavailable()
+  return `<div class="settings"><section class="banner"><h3>${owner?'我的悄悄话':'悄悄话'}</h3><span>有些话，轻轻说就好。</span></section>
+    <section class="card story"><div class="row"><strong class="trim">${owner?'我的帖子':displayName('半糖乌龙')}</strong>${ownStatus(owner)}</div>
+    <h3>${headline('把今天的晚霞分你一半')}</h3>
+    <p>特意绕远走了趟西湖，风很轻，刚好赶上一场橘子色的日落。</p>
+    <div class="photos"><div class="photo" style="--pos:0 0"></div><div class="photo" style="--pos:100% 0"></div><div class="photo" style="--pos:100% 100%"></div></div>
+    ${active()?'<div class="foot"><span># 校园碎片</span>'+stats(3,93)+'</div>':''}</section></div>`
+}
+function warm(owner) {
+  const text='刚好也拍到了这片晚霞，明天也要一起去看。'
+  if (owner) {
+    const reason = {
+      closed:'已关闭新评论。', muted:'禁言期间不能修改。', parentHidden:'原帖暂不可见。',
+      nickname:'该版昵称已停用。', rejected:'请核对内容后再提交。', unknown:'正在重新核对当前状态。'
+    }[state]
+    const passed = ['parentHidden','nickname'].includes(state)
+    return `<section class="settings">
+      <div class="strip"><span>身份与昵称</span><strong>我的评论</strong></div>
+      <article class="card story">
+        <div class="row"><strong class="trim">${state==='nickname'?'我的暖评':displayName('山茶小满')}</strong>${ownStatus(true)}</div>
+        ${state==='parentHidden'?'':'<h3>'+headline('把今天的晚霞分你一半')+'</h3>'}
+        <p class="bodytext">${text}</p>
+        ${reason?'<div class="owner-note">'+(passed?'审核已通过。':'')+reason+'</div>':''}
+        ${authorContext()}
+      </article>
+    </section>`
+  }
+  if (state==='parentHidden') return unavailable()
+  const count=active()?1:0
+  return `<section class="post story">
+    ${person('peach','半糖乌龙','校园碎片')}
+    <h2>${headline('把今天的晚霞分你一半')}</h2>
+    <p>特意绕远走了趟西湖，风很轻，刚好赶上一场橘子色的日落。</p>
+    <div class="foot">${stats(count,93)}</div>
+  </section><section class="threads">
+    <h3>暖评<small>${count}</small></h3>
+    ${state==='closed'?'<p class="muted">已关闭新评论，原评论仍可阅读。</p>':''}
+    ${count?`<article class="entry">${person('me','山茶小满','11:20 · 5 分钟前')}<p class="bodytext">${text}</p></article>`:'<p class="empty">暂无暖评</p>'}
+  </section>`
+}
+const guidePages = {home:'首页',list:'列表',search:'搜索',detail:'详情'}
+function guide(owner) {
+  const tabs = owner ? '' : `<nav class="guide-pages" aria-label="攻略阅读入口">${Object.entries(guidePages).map(([id,name])=>
+    `<button data-page="${id}" aria-pressed="${guidePage===id}">${name}</button>`).join('')}</nav>`
+  if (!owner && !active()) return `<div class="settings">${tabs}${guidePage==='detail'?unavailable():'<p class="empty">暂无攻略</p>'}</div>`
+  const editing=owner && ['draft','draftHidden','draftUnknown'].includes(state)
+  const previous = {draft:'原版本仍可阅读',draftHidden:'运营已隐藏',draftUnknown:'状态待确认'}
+  const versionRows = editing ? `<section class="owner-note">
+    <div class="version-row" data-publication><span>第 3 版 · 新稿</span>${badge('审核中',true)}</div>
+    <div class="version-row" data-publication><span>第 2 版 · 旧稿</span>${badge(previous[state],state!=='draft')}</div>
+  </section>` : ''
+  const story = headline(editing?'环湖段补充 · 五山校区的秋日散步路线':'五山校区的秋日散步路线')
+  const detail = !owner && guidePage==='detail'
+  return `<div class="settings">${tabs}<section class="card story">
+    ${detail?'':'<div class="guide-pic"></div>'}
+    <div class="row">${badge('校园生活')}${owner&&!editing?ownStatus(true):''}</div>
+    <h3>${story}</h3>
+    <p>从图书馆北门出发，穿过树荫，沿西湖走到荷花池。慢慢走，大约二十分钟。</p>
+    ${editing?'<p>沿湖再走十分钟，就能看见落羽杉。</p>':detail?'<p>傍晚沿原路返回，刚好能看到湖边的日落。</p>':''}
+    ${owner?versionRows:'<div class="foot"><span class="trim">'+displayName('有风的日子')+'</span>'+stats(8,312)+'</div>'}
+  </section></div>`
+}
+function render() {
+  const model=scenes[scene]
+  $('#scene').value=scene
+  $('#tip').textContent=model[4]
+  for (const select of [$('#condition'),$('#variant')]) {
+    select.innerHTML=model[3].map(id=>`<option value="${id}">${states[id]}</option>`).join('')
+    select.value=state
+  }
+  $$('.scenes button').forEach(button=>button.toggleAttribute('aria-current',button.dataset.go===scene))
+  $$('.compare').forEach((panel,k)=>{
+    const owner=Boolean(k) && state!=='lost'
+    const label=state==='lost'&&k?'失权后 · 普通读者':scene==='detail'&&!owner&&['visitor','lost','deleted'].includes(state)?'普通读者':model[k+1]
+    const tab=$$('[data-role]')[k]
+    tab.textContent=label
+    tab.setAttribute('aria-pressed',String(role===k))
+    panel.classList.toggle('off',role!==k)
+    panel.querySelector('h2').textContent=label
+    const parent=scene==='apply'?'detail':'list'
+    const back=scene==='list'?'':`<button class="back" aria-label="返回" data-go="${parent}">${icon('arrow')}</button>`
+    const content={list,detail,apply,whisper,warm,guide}[scene](owner)
+    const pageTitle=scene==='guide'&&!owner ? {home:'首页',list:'校园攻略',search:'搜索攻略',detail:'攻略详情'}[guidePage] : titles[scene][Number(owner)]
+    panel.querySelector('.device').innerHTML=`
+      <div class="status"><span>11:25</span><div class="statusright">${icon('bars')}${icon('wifi')}<svg viewBox="0 0 24 12"><rect width="21" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" height="7" width="16" rx="1" fill="currentColor"/></svg></div></div>
+      <header class="appbar"><div>${back}</div><strong>${pageTitle}</strong><span class="capsule" aria-hidden="true">${icon('dots')}${icon('lens')}</span></header>
+      <div class="screen">${content}</div><div class="home"></div>`
+  })
+}
+function choose(next) {
+  if (next!==scene) {
+    const keep=['list','detail'].includes(scene)&&['list','detail'].includes(next)&&scenes[next][3].includes(state)
+    state=keep?state:scenes[next][3][0]
+    scene=next
+  }
+  render()
+}
+$('#scene').innerHTML=Object.entries(scenes).map(([id,item])=>`<option value="${id}">${item[0]}</option>`).join('')
+$('.scenes').innerHTML=Object.entries(scenes).map(([id,item])=>`<button data-go="${id}">${item[0]}<b>${icon('next')}</b></button>`).join('')
+$('#scene').onchange=e=>choose(e.target.value)
+$('#condition').onchange=$('#variant').onchange=e=>{state=e.target.value;render()}
+$('#long').onclick=()=>{long=!long;$('#long').setAttribute('aria-pressed',String(long));render()}
+$('#theme').innerHTML=icon('moon')
+$('#theme').onclick=()=>{$('#theme').innerHTML=icon(document.documentElement.classList.toggle('dark')?'sun':'moon')}
+document.addEventListener('click',event=>{
+  const target=event.target.closest('button')
+  if (!target) return
+  if (target.dataset.role!==undefined) {role=Number(target.dataset.role);render()}
+  if (target.dataset.page) {guidePage=target.dataset.page;render()}
+  if (target.dataset.go) choose(target.dataset.go)
+})
+render()
+</script>
+</body>
+</html>

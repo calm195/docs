@@ -2,6 +2,31 @@
 
 配套 API 就绪后，用正式运营岗下载模板，核对分类下拉和现有目录，并用实际工作簿验证草稿、上架和原提交核实。[资料批量上架](README.md#excel-资料批量上架)
 
+## 评论身份与审核后定位
+
+2026-12-15 · [当前能力](README.md) · [三端顺序](../../design/comment-experience-2026-12-15/delivery.md) · [审核原型](../../design/comment-experience-2026-12-15/admin.html) · [处理依据与决定校验](../../design/comment-experience-2026-12-15/service.md#审核候选和人工决定) · [首轮评审 D6](../../reviews/comment-design-review-2026-12-15.md)
+
+管理端基线为 `develop` 的 `06b56a670531b71a292797f3e70a6f331bcddf1e`。本轮负责心愿评论与暖评的人工复核，含楼内回复。保留现有队列、岗位、危机升级与决定类型。公开状态只给作者看的规则适用于小程序，审核人员仍需区分内容判定和实际业务结果。管理端不增加用户头像、身份偏好或评论定位入口。
+
+| 任务与依赖 | 现有实现与改动位置 | 交付条件 |
+| --- | --- | --- |
+| A39 · P1 · 接 B41 | 心愿[详情解析](../../../liyuanci-admin-vue/src/services/moderation.ts)尚未保留案件类型和署名，[决定组包](../../../liyuanci-admin-vue/src/services/content-transport.ts)只带案件版本。暖评[解析器](../../../liyuanci-admin-vue/src/services/whispers/parsers.ts)已有可选署名，决定已有案件和正文版本，严格校验字段。同步更新[心愿类型](../../../liyuanci-admin-vue/src/types/moderation.ts)、[暖评类型](../../../liyuanci-admin-vue/src/types/whispers/index.ts)和[暖评请求](../../../liyuanci-admin-vue/src/services/whispers/index.ts)。 | 用 B41 增量样例分别校验两条详情和决定接口。新版心愿以 `kind=wish_comment`、暖评以 `source.kind=whisper_comment` 区分，详情明确是否需要核对资料昵称。新字段限授权详情，列表、日志、导出不带候选、证据或凭据。其余案件维持原协议。 |
+| A40 · P1 · 接 A39 | [心愿详情](../../../liyuanci-admin-vue/src/components/ModerationCaseDetail.vue)增加待审署名，[暖评详情](../../../liyuanci-admin-vue/src/components/WhisperReviewDetail.vue)替换评论仅凭 `profile_nickname` 有值就展示的逻辑。两处共用只读展示。给[证据区](../../../liyuanci-admin-vue/src/components/WordlistEvidence.vue)和[命中表](../../../liyuanci-admin-vue/src/components/WordlistMatches.vue)增加评论原文位置展示方式。 | 署名、处理结论与正文分区。超长昵称和名称单行尾部显示“…”，给状态及操作留位，不改完整值。评论命中按正文或资料昵称标明原串 UTF-16 半开区间 `[start,end)`，两字段都不截取候选片段。词库预览、其他案件保留原行为。 |
+| A41 · P1 · 接 A39，与 A40 并行 | 在[内容审核](../../../liyuanci-admin-vue/src/views/ModerationView.vue)和[悄悄话审核](../../../liyuanci-admin-vue/src/views/WhisperReviewsView.vue)的入口、确认和最终提交处复用同一判定。分别调整[心愿操作](../../../liyuanci-admin-vue/src/composables/useModerationReview.ts)及[暖评操作](../../../liyuanci-admin-vue/src/composables/useWhisperReviews.ts)，保留心愿 `human_required`、暖评 `pending` 加 `allowed_actions` 及原岗位限制。 | 两种首次决定均核对当前会话、权限、案件 ID、案件版本、正文版本和适用凭据。依据失效时暂停通过和驳回，不能自动改选驳回。保留原驳回原因与建议校验、图片条件及独立危机权限。 |
+| A42 · 联调 · 接 A40、A41、B45，与 B48、M45 联验 | 先用半匿名心愿楼内回复串联小程序发言、后台复核和小程序查看结果，再覆盖暖评。完成下列管理端回归与真实接口联调，分别记录结果。 | 两名审核人并发、旧端遗漏字段、换版及回执丢失都不能造成错版或重复决定。核对通过后公开的署名与同版获批值一致，未公开时普通读者得不到候选及处理状态。 |
+
+### 接口与失败处理
+
+1. **读取同版依据。** 在 `/api/v1/admin` 下沿用 `moderation-tasks/{id}` 和 `whispers/reviews/{id}`，详情 GET 声明 `X-Comment-Experience-Version: 1`。按案件 ID、案件版本和正文版本核对依据。`processing_status=ready` 时，`nickname_result=masked` 仅显示替换后的值并标「已替换」，`unchanged` 标「无需替换」。仅服务端明确无需核对且结果为 `absent` 时省略署名并沿用原决定流程。新版评论缺少必要结论、字段矛盾或 `unavailable` 时不沿用旧证据，提示重读。不得由空昵称推断匿名。
+2. **提交与核实分开。** 需核对署名时，原路径追加 `/decision` 的首次 POST 通过和驳回均携带新版声明、`expected_version`、`expected_content_version`、`candidate_token` 和幂等键，不回传候选文字。沿用[心愿命令存储](../../../liyuanci-admin-vue/src/stores/moderation-commands.ts)与暖评 `attempt`，会话内冻结原请求。超时、回执异常或判定与请求不符时锁定改判，允许有权人员核实原决定。沿用原键、原载荷及原能力声明，不借新凭据重做，不补写旧请求字段，不套用学生评论核实协议。
+3. **失效与权限。** 复用[工作区取消与会话检查](../../../liyuanci-admin-vue/src/composables/useAdminWorkspace.ts)。切案、换版、凭据改变、取消或隔离时清空旧正文、候选、命中、确认框和可提交凭据，迟到响应不能回填。未决原命令仅供原会话按权核实。撤权、换号或退出时同步清除。明确拒绝旧版本后要求重读并重新确认。复用现有操作反馈，关闭通知不解锁未决命令。
+
+### 回归与启用
+
+- **端内。** 扩充[心愿服务测试](../../../liyuanci-admin-vue/src/services/moderation.spec.ts)、[暖评边界测试](../../../liyuanci-admin-vue/src/services/whispers/boundary.spec.ts)、[命中表](../../../liyuanci-admin-vue/src/components/WordlistMatches.spec.ts)及两处审核页相邻测试。覆盖仅正文命中、仅昵称命中、表情、替换前后长度不同、完全匿名、无需资料昵称的补充、处理失败、缺凭据和失权。执行 `pnpm format`、`pnpm check`、`pnpm build`。
+- **完整页面。** 按[浏览器运行说明](../../../liyuanci-admin-vue/README.md#L97)在本机运行扩充后的 `pnpm test:browser`，并补心愿审核页用例。桌面与窄屏、明暗主题核对长名称省略、按钮可达和证据位置。模拟换案后旧详情迟到、确认时换版、连点以及响应丢失后原键核实，分别断言无越权展示、无失效首次提交和无重复决定。
+- **启用与回退。** B45 先具备同版处理和决定校验能力，再用真实岗位联调。旧端缺声明或凭据的首次通过、驳回均须被服务端拒绝，已受理的旧决定仍能按权核实。若回退管理端，暂停受影响的新决定，保留待办、原回执核实与后台校验，禁止降级放行。合成浏览器结果与真实接口结果分开验收。
+
 ## 攻略正文排版
 
 本地实现完成 · [联调与补验](../../design/community-optimization-2026-12-10/guide-markdown-delivery.md) · [总方案及 13 项验收](../../design/community-optimization-2026-12-10/guide-markdown.md#联调验收) · [v8 契约](../../contracts/community-optimization.v8.md) · [共享样例](../../contracts/community-optimization.v8.examples.json) · [跨端顺序](../../plans/README.md#攻略正文排版)

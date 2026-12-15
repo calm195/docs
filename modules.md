@@ -1,6 +1,8 @@
 # 模块文档总览
 
-更新于 2026-12-13。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+更新于 2026-12-15。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+
+评论身份、头像、审核后定位和作者公开状态见[需求评审](reviews/comment-requirements-2026-12-15.md)、[缺陷分析](reviews/comment-defects-2026-12-15.md)、[独立评审](reviews/comment-design-review-2026-12-15.md)、[修订对照](design/comment-experience-2026-12-15/README.md#评审修订对照)、[跨端设计稿](design/comment-experience-2026-12-15/README.md)、[三端开发方案](design/comment-experience-2026-12-15/delivery.md)、[评论接口 v9](contracts/community-optimization.v9.md)、[小程序原型](design/comment-experience-2026-12-15/index.html)、[读者与作者对照](design/comment-experience-2026-12-15/status.html)及[管理端复核原型](design/comment-experience-2026-12-15/admin.html)。
 
 社区优化设计稿覆盖匿名昵称、运营可见性、广场与评论、校园攻略及活动投稿。可查阅[已确认需求](reviews/community-optimization-2026-12-10.md)、[三端详细方案](design/community-optimization-2026-12-10/README.md)和[可交互原型](design/community-optimization-2026-12-10/index.html)。
 

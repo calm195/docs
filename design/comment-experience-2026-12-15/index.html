@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>评论与身份 · 鲤愿池交互原型</title>
+    <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script defer src="prototype.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="" />鲤愿池<span
+          >小程序交互原型</span
+        >
+      </div>
+      <div class="tools">
+        <button data-do="theme" aria-label="切换明暗" title="切换明暗" id="theme"></button>
+        <button data-do="reset"><i data-i="reset"></i>重置样例</button>
+        <a class="admin" href="status.html">公开状态对照<i data-i="external"></i></a>
+        <a class="admin" href="admin.html">管理端复核<i data-i="external"></i></a>
+      </div>
+    </header>
+    <nav id="mobile" aria-label="手机预览切换">
+      <button data-go="whisper">暖评</button><button data-go="wish">心愿</button
+      ><button data-go="guide">攻略</button> <button data-go="settings">设置</button
+      ><button data-go="reader">读者</button>
+      <button data-do="options" aria-label="切换演示条件"><i data-i="tune"></i></button>
+    </nav>
+    <main>
+      <aside id="panel">
+        <button class="hide-panel" data-do="options" aria-label="关闭演示条件"><i data-i="x"></i></button>
+        <h1>评论与身份</h1>
+        <p class="lead">在评论区换个署名，去另一个板块看看。两边共用同一份偏好。</p>
+        <h2>评论场景</h2>
+        <nav class="scenes" aria-label="评论场景">
+          <button data-go="whisper"><i data-i="chat"></i>悄悄话暖评<i data-i="right"></i></button>
+          <button data-go="wish"><i data-i="heart"></i>心愿评论<i data-i="right"></i></button>
+          <button data-go="guide"><i data-i="book"></i>攻略评论<i data-i="right"></i></button>
+        </nav>
+        <section class="lab">
+          <h2>演示条件</h2>
+          <label
+            >发言人状态
+            <select id="variant">
+              <option value="normal">正常使用</option>
+              <option value="first">首次使用告知</option>
+              <option value="hidden">全局隐藏标签</option>
+              <option value="empty">资料未填写</option>
+              <option value="guestTags">未认证 · 可评论</option>
+              <option value="noNick">尚未设置昵称</option>
+              <option value="restricted">昵称暂不可用</option>
+              <option value="long">20 字长昵称</option>
+              <option value="broken">匿名署名读取失败</option>
+              <option value="storage">本机保存失败</option>
+              <option value="noPic">头像加载失败</option>
+              <option value="owner">我是帖主</option>
+              <option value="old">后页楼内回复</option>
+              <option value="upgrade">旧版 · 发送前提示更新</option>
+              <option value="banned">暂时禁言</option>
+              <option value="closed">评论已关闭</option>
+            </select>
+          </label>
+          <label
+            >本次发送
+            <select id="result">
+              <option value="auto">3 秒后通过</option>
+              <option value="instant">立即通过</option>
+              <option value="delay">15 秒后通过</option>
+              <option value="pending">等待人工审核</option>
+              <option value="reject">审核未通过</option>
+              <option value="unknown">结果未知 · 核实已受理</option>
+              <option value="unaccepted">结果未知 · 核实未受理</option>
+              <option value="closedResult">结果未知 · 核实暂不可见</option>
+              <option value="offline">查询中断后恢复</option>
+            </select>
+          </label>
+          <div id="pendingTools"></div>
+        </section>
+        <button class="lab-button" data-do="viewer" id="viewer"></button>
+        <p class="note"><i data-i="info"></i>合成数据，仅在本页模拟。<br />刷新页面即可清空。</p>
+        <a class="admin-mini" href="status.html">公开状态对照<i data-i="external"></i></a>
+        <a class="admin-mini" href="admin.html">管理端复核<i data-i="external"></i></a>
+      </aside>
+      <div id="veil" data-do="options"></div>
+      <section id="primary" class="device" aria-label="评论详情模拟器">
+        <div class="status"></div>
+        <header class="appbar"></header>
+        <div class="screen" id="feed"></div>
+        <div class="dock" id="dock"></div>
+        <div class="popup" id="notice" role="status" hidden></div>
+        <div class="home"></div>
+      </section>
+      <section id="secondary" class="device" aria-label="设置与读者模拟器">
+        <div class="status"></div>
+        <header class="appbar"></header>
+        <div class="screen" id="secondaryBody"></div>
+        <div class="popup" id="notice2" role="status" hidden></div>
+        <div class="home"></div>
+      </section>
+    </main>
+    <dialog id="prompt"></dialog>
+    <noscript>请启用 JavaScript 体验本地原型。</noscript>
+  </body>
+</html>

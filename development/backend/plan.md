@@ -2,6 +2,45 @@
 
 发布资料批量上架时先核对候选后端保留线上话题热修构建标签，再配套管理端。通过目标代理核对模板、预检、提交、同键回执，以及已认证学生读取路径。[资料批量上架](README.md#excel-资料批量上架)
 
+## 评论身份与审核后定位
+
+2026-12-15 · [三端顺序](../../design/comment-experience-2026-12-15/delivery.md) · [服务端设计](../../design/comment-experience-2026-12-15/service.md) · [定位与计数](../../design/comment-experience-2026-12-15/visibility.md) · [评审修订](../../design/comment-experience-2026-12-15/README.md#评审修订对照)
+
+以下是基于 Go `develop` 的 `3cd38b1619d20097afa3f8e1d08ff4f4680d96fd` 制订的开发计划，实施情况见[当前能力](README.md)。心愿普通评论与暖评含回复共用三档和个人头像。偏好由小程序共用，服务端不建偏好表。只有该条作者读取公开结论。长昵称、名称仅在显示时省略，存储、传输、送审和命令摘要保留有权处理的完整值。
+
+### B41–B43　协议、存储与身份
+
+| 任务与依赖 | 工程改动 | 验收与交接 |
+| --- | --- | --- |
+| B41 · P1 先行 · M38、A39 | 依据[现有契约](../../contracts/community-optimization.v8.md)新增独立增量和共享样例，拟用 `community-optimization.v9`，被占用则顺延。确定独立于悄悄话开关的分域能力读取路径、最低写入能力、启用范围及升级错误。约定 `X-Comment-Experience-Version: 1`、原匿名名声明、学生评论核实头与外层、按能力区分的响应和禁止缓存。 | 三端解析同一批新旧样例。包括回执缺版、已受理与未受理、能力头丢失、撤回占位类型、空页父版本、暖评 UTC 整秒和 1–6 位小数、公开结论未知、需核对署名与无需核对的案件。明确缺能力、候选失效、提交结果未确认的不同处理。 |
+| B42 · P1 · 接 B41 | 按[连续迁移](../../../liyuanci-backend-go/internal/migration/versions.go)追加成对 SQL，当前末版 0062，实施时复核。扩展[心愿评论版本](../../../liyuanci-backend-go/internal/entity/wish_comment_version.go)的档位、独立身份密文、字典或昵称版本和公开身份。加互斥约束及正文与身份同版公开约束。心愿和暖评逐版、攻略逐条记录适用展示规则。增加核实未受理的封闭键表，按原命令作用域唯一，同步实体、[模型清单](../../../liyuanci-backend-go/internal/migration/models.go)、列注释和清理。 | 从空库和带旧数据的 0062 库升级。旧评、作者补充保持空档位，既有公开和待审稿可读且不批量改名。非法组合、缺失公开身份和重复封闭键均被拒绝。完成下列权限与清理测试后才允许写入新格式。 |
+| B43 · P1 · 接 B41，与 B42 并行 | 从[暖评校验](../../../liyuanci-backend-go/internal/modules/whisper/commands.go)和[公开署名](../../../liyuanci-backend-go/internal/modules/whisper/policy.go)提取共用规则。在 [app](../../../liyuanci-backend-go/internal/app/services_whisper.go) 组装账号、字典、固定码、昵称读取，保留登录预分配、清册和恢复检查。按[依赖测试](../../../liyuanci-backend-go/internal/app/architecture_test.go)约束注入两域。实现 B41 的分域能力读取，关闭未开放范围的新写入。新增本人只读 `GET /api/v1/me/comment-identities`。按内部作者和受控资源版本批量核对[头像](../../../liyuanci-backend-go/internal/modules/studentauth/avatars.go)，短期签名，不存地址。 | 交 M38、M39、M40、M42。关闭悄悄话入口仍可按心愿权限读取已核准身份。缺码、字典异常或昵称停用只限制对应档。验证同人多署名、同名异人、隐藏标签、换图、外部旧图和签名失败。无合格图片时省略该行 `avatar_url`，不返回账号标识。 |
+
+**B42 的权限与清理。** 运行环境沿用[单应用账号](../../../liyuanci-backend-go/internal/migration/sql/application_permissions.sql)和会话、岗位校验。另在[受限测试角色](../../../liyuanci-backend-go/internal/testconfig/sql/restricted_roles.sql)中补齐学生接口对回执两列 `result_version_ref`、`result_version` 的更新权，限定封闭键读写和清理权限，补齐隐私维护对暖评档位和字典版本的更新权。核对心愿新增列的最小访问范围。实际授权单独验证。
+
+在新增迁移中替换暖评屏障撤回函数，心愿增加同等受限函数。联动[暖评清理](../../../liyuanci-backend-go/internal/modules/privacy/whispers.go)及[心愿回复清理](../../../liyuanci-backend-go/internal/modules/privacy/wish_comment_redaction.go)，按[逐版清理规则](../../design/comment-experience-2026-12-15/service.md#注销及屏障下撤回)在同一事务清除两类版本引用、候选与公开投影，重写三档密文并保持不可公开。测试甲注销、乙多版回复、屏障内撤回、缺版拒绝与中断重试，确保旧审核任务无法恢复内容。
+
+### B44–B47　写入、审核与读取
+
+B42、B43 合并后先共用[整楼判定](../../design/comment-experience-2026-12-15/service.md#根楼和回复)的测试数据，再并行开发写入、审核与读取。每个领域保留自己的事务、授权与锁序。服务端对同一组数据分别验证可读、可回复、可改撤和可发布。
+
+| 任务与依赖 | 工程改动 | 验收与交接 |
+| --- | --- | --- |
+| B44 · P1 · 接 B42、B43 | 扩展[心愿](../../../liyuanci-backend-go/internal/modules/wish/comment_commands.go)与[暖评](../../../liyuanci-backend-go/internal/modules/whisper/comment_commands.go)的严格请求解析、锁内资料版本及楼层校验。改稿锁定原档位、选项和对象。旧心愿、补充与攻略保留原署名规则，不接收三档参数。心愿身份密文按独立用途、评论 ID 和内容版本绑定。逐版落库、登记审核、持久任务和[版本回执](../../../liyuanci-backend-go/internal/execution/command/types.go)同事务。 | 交 M40、M41。核对 500 与 501 码点、身份伪造、认证资料变化、昵称或字典失效。可改稿评论返回 `accepted_content_version`。沿用旧载荷摘要。同键重放返回第一次受理版本和当前获准的本人结果，异载荷冲突。攻略沿用评论 ID。 |
+| B45 · P1 · 接 B42、B43，与 B44 合验 | [心愿](../../../liyuanci-backend-go/internal/modules/moderation/worker.go)和[暖评](../../../liyuanci-backend-go/internal/modules/moderation/whisper_worker.go)按同版正文、资料昵称分别检查，复用同轮词库并加密保存候选、策略和证据。旧任务缺依据时按原快照补做。自动和人工通过共用落地校验，重查任务、父帖、楼层、署名和隐私，正文、公开身份、公开时间及去重通知同事务发布。 | 交 A39–A41。覆盖无需替换、已替换、原本无昵称、处理不可用、危机隔离和迟到审核。原字段 UTF-16 命中区间不套用到替换后名称。驳回、失效及撤回不保留可读投影。 |
+| B46 · P1 · 接 B42、B43，与 B44、B45 合验 | 统一[心愿](../../../liyuanci-backend-go/internal/modules/wish/comment_repository.go)、[暖评](../../../liyuanci-backend-go/internal/modules/whisper/comment_repository.go)、[攻略](../../../liyuanci-backend-go/internal/modules/guide/comment_read.go)的列表、引用、通知回流、公开计数及定位过滤。回复对象按目标评论取允许展示的署名。新版暖评公开时间保留数据库微秒，旧包保持整秒。根不可见时整楼退出读取和计数，只有曾公开且安全、仍有可读子项的撤回根返回无身份只读占位。同步攻略写入、审核及热度统计。 | 交 M42、M43。本人列表、详情与回执分别返回逐版 `public_visible`、审核状态和当前动作、操作版本。验证关评、隐藏、撤销昵称、恢复、换号及愿主无权读取他人状态。[攻略已发布版本](../../../liyuanci-backend-go/internal/modules/guide/drafts.go)与新稿分别核对。公共 `revision_pending` 新包省略、旧包置假。 |
+| B47 · P1 · 接 B44、B46 | 改造[定位入口](../../../liyuanci-backend-go/internal/httpapi/comment_location.go)和[窗口](../../../liyuanci-backend-go/internal/contentquery/comment_location.go)，新版心愿、暖评严格接收 `expected_content_version`，在同一快照鉴权、比版并组装结果。根页、楼内、补充、单根复核与可见窗口带父正文版本，空页也返回。游标签名绑定版本与范围。攻略按整篇归属。新增三域单根查询和[独立定位读取额度](../../../liyuanci-backend-go/internal/app/content_rate.go)。 | 交 M44。旧包和攻略保持无参数读取。错版定位仅返回 `closed`，跨版旧游标拒绝使用。后页同文乱序、微秒排序、根撤回和同时改稿后，楼内数、总数、补充数与有效窗口一致。单根核对不新增浏览。同一账号三域定位共享限额，单根用公开读取额度，429 返回 `Retry-After`，不扣写入额度。 |
+
+**B44 的未知请求核实。** 在[命令引擎](../../../liyuanci-backend-go/internal/execution/command/engine.go)为三域学生评论增加独立核实分支。原方法、路径、键和冻结载荷不变，`X-Comment-Reconcile: 1` 必须与 `original_request` 外层配对。在会话与本人核实权校验后，与首次写入共用账号锁，先查回执，避免依赖已撤回的回复目标。仅在能够证明未受理且已提交封闭记录时返回 `not_accepted`。首次写入也须查封闭键。用双连接分别让核实或写入先提交，断言最多一条评论、一轮送审，核实本身不发言。历史信息缺失或失权不能据此判为未受理。
+
+**B45 的管理端决定。** 新版[心愿详情](../../../liyuanci-backend-go/internal/modules/moderation/review.go)明确 `kind=wish_comment`，[暖评详情](../../../liyuanci-backend-go/internal/modules/moderation/whisper_review.go)沿用 `source.kind=whisper_comment`。两域显式说明是否需要核对资料昵称以及案件、内容版本。署名相关初次通过和驳回都要求新版声明、`expected_version`、`expected_content_version` 和同版 `candidate_token`。缺失结论不能当成无昵称。锁内校验岗位、审核轮次和候选凭据，旧端遗漏或凭据失效均拒绝。同键已受理决定按当前权限先核实原回执，保留旧载荷摘要。非评论案件和既有岗位范围不变。
+
+### B48　联调、启用与回退
+
+1. **后端回归。** 每项先按改动范围运行包测试，如 `make check-fast PACKAGES=./internal/modules/wish/...`，汇合后执行 `make fmt`、`make check`、`make build`。按[集成脚本](../../../liyuanci-backend-go/scripts/integration.py)逐套运行（如 `make integration INTEGRATION_SUITE=moderation`），覆盖 `migration`、`command`、`studentauth`、`wish_http`、`moderation`、`whisper_text`、`whisper_review`、`community_guides`、`community_guide_drafts`、`community_guide_privacy`。将新增 PostgreSQL 并发和 Redis 定位限流测试登记到脚本并确认实际执行，另验真实头像签名与审核处理。
+2. **三端联调。** 接 B41–B47，与 A42、M45 同步使用开发库专用样本、API 和 worker。核对读者、作者和审核岗位的真实响应，记录回执、版本、任务、计数及审核决定次数。按[前台查询条件](../../design/comment-experience-2026-12-15/visibility.md#3-前台查询节奏与-5-秒目标)分别测 1、3、6、20 条及限流恢复。仅正常前台同时待审 1–3 条时，对最新受理目标建议从允许本人读取起 5 秒内入屏。结束后清理专用样本。
+3. **分域启用。** 先迁移并验证兼容读写、审核、清理和网关透传，再联验过渡包和管理端。历史头像追溯、作者补充和攻略头像范围、旧包强制升级仍属建议。无法验证输入前升级、存量草稿及原请求安全恢复的范围保留原路径，不扩大头像公开。出现错版、误公开、重复受理或丢稿时，关闭受影响范围的新提交，停止异常公开，保留兼容读取、核实、审核、撤回和隐私清理。已有新数据时不降回无法识别该数据的程序，不执行破坏性回退。
+
 ## 攻略正文排版
 
 本地实现完成 · [联调与补验](../../design/community-optimization-2026-12-10/guide-markdown-delivery.md) · [总方案及 13 项验收](../../design/community-optimization-2026-12-10/guide-markdown.md#联调验收) · [v8 契约](../../contracts/community-optimization.v8.md) · [共享样例](../../contracts/community-optimization.v8.examples.json) · [跨端顺序](../../plans/README.md#攻略正文排版)

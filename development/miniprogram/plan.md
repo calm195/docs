@@ -1,5 +1,59 @@
 # 小程序后续计划
 
+## 评论身份与审核后定位
+
+2026-12-15 · 第三步开发方案 · [跨端顺序](../../design/comment-experience-2026-12-15/delivery.md) · [需求与验收 A1–A12](../../reviews/comment-requirements-2026-12-15.md#验收场景) · [评审修订对照](../../design/comment-experience-2026-12-15/README.md#评审修订对照) · [编辑原型](../../design/comment-experience-2026-12-15/index.html) · [角色对照](../../design/comment-experience-2026-12-15/status.html)
+
+小程序基线为 `develop` 的 `6420cbf8e726b7e5dfe93e3a784ba6dc2a153da9`。以下按任务编号保留联验顺序，实施情况见[当前能力](README.md)。先用 B41 的新旧样例完成 M38，随后可并行推进 M39–M41 的发言流程、M42–M43 的阅读与本人管理、M44 的调度测试。接入三处详情后再做 M45。新接口、历史头像追溯范围、首次告知和升级策略按[跨端方案](../../design/comment-experience-2026-12-15/service.md#旧包和混合版本)核定。
+
+### M38　P1 · 分板块识别能力与传输版本 · 接 B41
+
+- 在 `src/api` 新增共享评论接口，按心愿、暖评、攻略读取能力，路径按 B41 约定。心愿资格和身份候选独立于悄悄话开关。启动、恢复前台、深链打开编辑器前及提交前核对能力。需升级时在输入前引导，已打开的编辑器保留草稿和待核实命令，不强制重启。未验证旧包无丢稿路径的范围保留原流程。
+- 扩展[心愿互动](../../../liyuanci-miniprogram-uniapp/src/api/interactions.ts)、[悄悄话](../../../liyuanci-miniprogram-uniapp/src/api/whispers.ts)、[攻略](../../../liyuanci-miniprogram-uniapp/src/api/guides.ts)及对应类型。新版请求显式带 `X-Comment-Experience-Version: 1`，保留既有暖评声明。在[增量校验](../../../liyuanci-miniprogram-uniapp/src/utils/whispers-contract-extensions.ts)区分新旧读写、核实、本人结果和无身份占位，只对新版暖评公开时间兼容 UTC 整秒或 1–6 位小数。保留生成的基础契约及旧包严格校验。
+- [请求层](../../../liyuanci-miniprogram-uniapp/src/utils/request.ts)向调用方透传 429 的 `Retry-After` 秒数，头名不区分大小写。本人请求禁用游客重试。用新旧样例验证缺字段、错版、无效时间、代理错误和升级响应。不能确认能力时不把带身份的提交降级成旧请求。
+
+### M39–M41　发言与结果核实
+
+**M39　P1 · 候选与共享偏好 · 接 M38、B43。** 新增 Pinia 评论身份状态，集中读取 [`/me/comment-identities`](../../design/comment-experience-2026-12-15/service.md#本人预览与跨板块复用)，沿用[本机暖评键](../../../liyuanci-miniprogram-uniapp/src/utils/whisper-comment-preference.ts)及有效旧值。按环境、账号隔离，切号清除内存并拒绝旧响应。没有记录时默认完全匿名。把当前“失效回退匿名”改成待核对，损坏或版本变化不准静默提交。只有验证及本地写入均成功才同步选中框、摘要与偏好。候选、偏好、已打开草稿、已发命令各自保存，其他页面点选只影响以后新开的草稿。
+
+**M40　P1 · 编辑器和设置 · 接 M39。** 复用 [CommentComposer](../../../liyuanci-miniprogram-uniapp/src/components/CommentComposer.vue) 上下文和身份插槽，新建评论专用选择器，接入 [WishComments](../../../liyuanci-miniprogram-uniapp/src/components/WishComments.vue)、[WhisperCommentEditor](../../../liyuanci-miniprogram-uniapp/src/components/WhisperCommentEditor.vue)和[悄悄话设置](../../../liyuanci-miniprogram-uniapp/src/pages/whispers/settings.vue)。保留旧评论链接跳转原帖的入口，发帖身份组件继续独立。
+
+- 心愿普通评论、暖评及两处回复共用完全匿名、半匿名、悄悄话昵称三档。三档等宽等高，文字水平垂直居中，勾选不占文字行。完全匿名等待固定名自动恢复。半匿名只开用户点过的有效项，首项才提交偏好，最后一项不可关。只开关本人有效资料，不提供选值弹窗。全局隐藏时只预览个人头像和“小鲤鱼”。第三档选中后显示生效昵称，昵称配置独立送审。去掉手动保存身份、重复说明及匿名重读按钮。
+- **过长昵称和名称单行末尾省略。** 摘要、选项、设置、引用、本人记录、修改及撤回确认共用收缩样式。父级允许收缩，文本设 `min-width: 0`、`white-space: nowrap`、`overflow: hidden` 和 `text-overflow: ellipsis`。头像、标记和按钮留足空间。输入、审核、提交和匹配保留原值。首次告知与收起编辑都不重置正文、目标和署名。
+
+**M41　P1 · 写入与核实 · 接 M38–M40、B44。** 在[心愿命令](../../../liyuanci-miniprogram-uniapp/src/stores/wish-comment-commands.ts)、[暖评与攻略恢复](../../../liyuanci-miniprogram-uniapp/src/stores/comment-recovery.ts)中保留本会话的冻结请求。调整[暖评编辑逻辑](../../../liyuanci-miniprogram-uniapp/src/composables/use-whisper-comment-editor.ts)及[通用错误处理](../../../liyuanci-miniprogram-uniapp/src/composables/use-whisper-page.ts)，在通用 4xx 清稿前处理升级、版本冲突和结果未知。其他业务命令保持原行为。
+
+| 场景 | 写入规则及完成标准 |
+| --- | --- |
+| 心愿普通评论、暖评和回复 | 传本条 `identity`、`expected_profile_version`、父帖操作版本与评论代次。回复另传根和直接目标。改稿锁定原 `identity_input`、目标和操作版本，半匿名比较资料版本及昵称变化，变化时保留正文并重新确认 |
+| 历史心愿评论改稿、作者补充、攻略 | 不附三档身份和资料版本，不改偏好。补充独立展示和计数。攻略仅发正文和可选回复 ID，无评论改稿 |
+| 结果未知 | 先[核实](../../design/comment-experience-2026-12-15/visibility.md#1-核实本次发送)，即使原目标已撤回。原方法、路径、能力、幂等键不变，带 `X-Comment-Reconcile: 1`，用 `original_request` 包裹冻结载荷。只有服务端封闭原键并明确 `not_accepted` 才解锁重编，允许新回复换目标。核实超时或普通 4xx 不能据此重发 |
+| 已受理 | 只清该次输入，AppNotice 短提示与逐条回执分离。交给 M44 只读跟进。心愿与暖评按 `accepted_content_version` 核对本次版本，缺失或已换版不定位。攻略按 ID 跟进。回执不得写入公开列表或预加数量 |
+
+### M42–M43　阅读与本人管理
+
+**M42　P1 · 统一楼层展示 · 接 M38、B43、B46。** 由各域适配公开行，根评和子回复共用 [CommentThread](../../../liyuanci-miniprogram-uniapp/src/components/CommentThread.vue)。将文字头像换成 [ProfileAvatar](../../../liyuanci-miniprogram-uniapp/src/components/ProfileAvatar.vue)，三档均取该条顶层 `avatar_url`，缺图、失效用无文字默认图。换图、撤回或失权时使旧图片请求失效。与 M40 共用省略样式，引用取目标评论当前可读称呼，禁止按账号补名。复用[北京时间工具](../../../liyuanci-miniprogram-uniapp/src/utils/time.ts)，心愿与暖评取 `published_at`，攻略取 `created_at`。公开行和本人记录共用前台计时器，显示时分及不足一小时的相对时间，分钟、午夜和恢复前台时重算，不改变排序。
+
+**M43　P1 · 逐条状态和动作 · 接 M38、B46。** 抽出本人状态判断，先判归属，再分版处理 `public_visible`、审核进度和可用动作。仅明确为真才显示“已公开”，明确为假时按获准说明的原因展示。缺少应有结论时显示“状态待确认”。权限未知或失效时移除本人区。联调覆盖下列入口。
+
+| 改动入口 | 关闭条件 |
+| --- | --- |
+| [心愿卡片](../../../liyuanci-miniprogram-uniapp/src/components/WishPreview.vue)、心愿详情、应愿和我的悄悄话 | 公共列表、搜索和详情去掉重复发布提示。本人管理保留每版一个结论。保留有效期、业务进度、申请和匹配状态。愿主不能看到他人私有审核结果 |
+| 心愿本人评论、暖评设置和攻略评论 | 审核结束、改撤或冲突后停用旧动作，心愿和暖评重读本人单条并按 ID 替换，待审也按授权改撤。本人记录、修改和撤回确认共用序号和当前有效对象，以 ID 和版本执行。攻略在原页逐条保留未读结果 |
+| [攻略卡片](../../../liyuanci-miniprogram-uniapp/src/components/GuidePreview.vue)、详情、[我的攻略](../../../liyuanci-miniprogram-uniapp/src/pages/guides/mine.vue)和编辑页 | 首页、列表、搜索、详情忽略旧响应的 `revision_pending`。作者分开核对新稿和旧版实际可见性，不凭 `public_revision` 判断已公开 |
+
+### M44　P1 · 自动更新、分段合并与定位 · 接 M41–M43、B47
+
+1. **逐条调度。** 把 [useCommentLocation](../../../liyuanci-miniprogram-uniapp/src/composables/use-comment-location.ts) 的每帖单个目标改成会话内队列。按账号、板块、父帖、评论 ID 和受理版本去重，保留受理序号及结果。受理即查，心愿与暖评带 `expected_content_version`，攻略无参数。按[1、2、3 秒排期及错误退避](../../design/comment-experience-2026-12-15/visibility.md#3-前台查询节奏与-5-秒目标)处理。同一条同时只查一次，单页最多并行 3 条，其中一个位置优先给最近待审项。本人列表只跟进屏内待审项。限流按范围暂停，前后台切换不能绕过等待时间。
+2. **按楼合并。** 心愿、[暖评详情](../../../liyuanci-miniprogram-uniapp/src/pages/whispers/detail.vue)与[攻略评论](../../../liyuanci-miniprogram-uniapp/src/components/GuideComments.vue)共用合并规则。先校验目标、楼层和区域，心愿与暖评连空页都核 `parent_content_version`。各楼和补充独立保存双向游标。按[原始时间精度及 ID](../../../liyuanci-miniprogram-uniapp/src/utils/comment-order.ts)排序，拒绝旧版本及失效前的响应。只按连续读完的区间移除缺项。同楼并发结束后重查单根及父详情计数，不触发浏览事件。
+3. **撤回和定位。** 按服务端占位类型替换 [WhisperReplies](../../../liyuanci-miniprogram-uniapp/src/components/WhisperReplies.vue) 的文案判断。仅安全撤回占位保留合法子项，整楼不能新增回复或修改，保留授权撤回。其他不可读根及子项退出展示、计数和定位。只允许最近受理的一条自动展开，核对目标行进入无遮挡视口后消费一次。已有新操作时保留位置和草稿，改给“查看刚发表”。隐藏、离线暂停，恢复先复核权限和父版本，卸载释放监听，退出或换号清理队列、命令和回调。
+
+### M45　联调与关闭条件 · 接 M38–M44，同 B48、A42 联验
+
+- **自动检查。** 更新[旧偏好回退断言](../../../liyuanci-miniprogram-uniapp/tests/whisper-comment-preference.test.ts)、[心愿命令恢复](../../../liyuanci-miniprogram-uniapp/tests/wish-comment-recovery.test.ts)和[暖评交互](../../../liyuanci-miniprogram-uniapp/tests/whisper-interactions.test.ts)，区分新旧协议。用模拟时钟和可控响应补齐 59、60、3599、3600 秒、跨年、同文乱序、空页换版、撤回后迟到窗口、429 和恢复前台。运行 `npm run check` 与 `npm run build:mp-weixin`。
+- **微信主工程。** 在开发者工具覆盖 320、375、414 逻辑像素、深浅色及大字号。iOS、Android 真机核对 20 字昵称、同前缀名称、输入法和键盘遮挡、500/501 码点、收起重开、点选即存、撤回目标后核实。回归原帖、分享、作者补充和授课体验评价。
+- **真实联调。** 先跑通半匿名心愿楼内回复从发送、管理端复核到原页定位，再用不同账号核对三档、头像、审核前后本人和读者视图、关评与失权，连发同文回复并交错通过和驳回。按[定位验收场景](../../design/comment-experience-2026-12-15/visibility.md#7-场景核对)测 1、3、6、20 条。5 秒仅是正常前台同时待审 1–3 条时，最近一条从允许读取到入屏的建议目标。旧包、过渡包与新版分板块验证，不以模拟结果代替真机、升级或时效验收。
+
 ## 统一发行包首次发布
 
 正式版和体验版均已接入[固定匿名署名](README.md#正式版完全匿名署名)。在同一环境使用两台设备核对同一账号的预览、历史帖、暖评与楼内回复署名，核对换号后的署名隔离，并在旧包验证匿名送审时能看到升级提示。

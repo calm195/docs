@@ -1,0 +1,42 @@
+{
+  "capabilities": {
+    "wish": {"read": 1, "write": 1, "reconcile": 1, "min_write": 0},
+    "whisper": {"read": 1, "write": 1, "reconcile": 1, "min_write": 0},
+    "guide": {"read": 1, "write": 1, "reconcile": 1, "min_write": 0}
+  },
+  "candidates": {
+    "profile_version": 8, "profile_nickname": "山茶小满", "hide_identity_tags": false,
+    "profile_tags": {"campus": "wushan", "gender": "female"},
+    "grade_dictionary": {"version": 1, "items": []},
+    "anonymous": {"state": "ready", "label": "小鲤鱼A1b2C3"},
+    "semi": {"state": "ready"},
+    "named": {"state": "ready", "active": {"nickname_version": 2, "label": "木棉"}}
+  },
+  "identity_inputs": [
+    {"mode": "anonymous"},
+    {"mode": "semi", "dictionary_version": 1, "tags": {"campus": "wushan"}},
+    {"mode": "named", "nickname_version": 2}
+  ],
+  "reconcile": {
+    "original_request": {
+      "body": "周末一起自习吧。", "expected_profile_version": 8,
+      "expected_post_version": 3, "expected_comments_epoch": 1,
+      "identity": {"mode": "semi", "dictionary_version": 1, "tags": {"campus": "wushan"}},
+      "root_comment_id": "00000000-0000-4000-8000-000000000011",
+      "reply_to_comment_id": "00000000-0000-4000-8000-000000000012"
+    }
+  },
+  "accepted": {"id": "00000000-0000-4000-8000-000000000013", "accepted_content_version": 1},
+  "sealed": {"command_outcome": "not_accepted"},
+  "pending": {"state": "pending"},
+  "stale": {"state": "closed"},
+  "review": {
+    "version": 4, "content_version": 1, "requires_nickname_review": true,
+    "processing_status": "ready", "nickname_result": "unchanged",
+    "profile_nickname": "山茶小满", "candidate_token": "example-only"
+  },
+  "decision": {
+    "decision": "approved", "expected_version": 4, "expected_content_version": 1,
+    "candidate_token": "example-only"
+  }
+}
