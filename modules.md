@@ -1,6 +1,8 @@
 # 模块文档总览
 
-更新于 2026-12-15。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+更新于 2026-12-16。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+
+管理端首页统计、业务导航、静默刷新、长窗口与关怀援助配置见[需求评审](reviews/admin-optimization-requirements-2026-12-16.md)、[缺陷分析](reviews/admin-optimization-defects-2026-12-16.md)、[交互与界面设计](design/admin-optimization-2026-12-16/README.md)、[接口与业务数据提案](design/admin-optimization-2026-12-16/service.md)、[增量契约 v1](contracts/admin-optimization.v1.md)、[管理端原型](design/admin-optimization-2026-12-16/index.html)及[开发计划与联合验收](design/admin-optimization-2026-12-16/delivery.md)。
 
 评论身份、头像、审核后定位和作者公开状态见[需求评审](reviews/comment-requirements-2026-12-15.md)、[缺陷分析](reviews/comment-defects-2026-12-15.md)、[独立评审](reviews/comment-design-review-2026-12-15.md)、[修订对照](design/comment-experience-2026-12-15/README.md#评审修订对照)、[跨端设计稿](design/comment-experience-2026-12-15/README.md)、[三端开发方案](design/comment-experience-2026-12-15/delivery.md)、[评论接口 v9](contracts/community-optimization.v9.md)、[小程序原型](design/comment-experience-2026-12-15/index.html)、[读者与作者对照](design/comment-experience-2026-12-15/status.html)及[管理端复核原型](design/comment-experience-2026-12-15/admin.html)。
 
