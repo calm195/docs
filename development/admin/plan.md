@@ -2,6 +2,51 @@
 
 配套 API 就绪后，用正式运营岗下载模板，核对分类下拉和现有目录，并用实际工作簿验证草稿、上架和原提交核实。[资料批量上架](README.md#excel-资料批量上架)
 
+## 管理端优化
+
+A43–A54 已实现。A55 已通过本地检查及浏览器合成回归，余下联合验收见[缺口](defects.md#管理端优化)。以下保留分工和验收依据。
+
+2026-12-16 · [开发顺序和验收矩阵](../../design/admin-optimization-2026-12-16/delivery.md) · [交互稿](../../design/admin-optimization-2026-12-16/index.html) · [路由和界面规范](../../design/admin-optimization-2026-12-16/README.md) · [缺陷复现](../../reviews/admin-optimization-defects-2026-12-16.md)
+
+规划基线为 `develop` 的 `f2658cf37d9caed06513a6df6f1aeaa9b154cbeb`。下文路径相对 `liyuanci-admin-vue/src`，脚本相对工程根目录。A43–A55 是本端任务，A01–A16 是需求验收编号。先在现有应用复现问题，原型的合成数据、岗位选择器、场景开关和虚构凭据不进入业务代码。
+
+### 优先修复现有页面
+
+| 任务 | 依赖与改动位置 | 完成条件 |
+| --- | --- | --- |
+| A43 · P0　固定复现条件 | 直接开始。在 `scripts/browser-session.js` 保留旧统计和会话样本，新增可控制延迟、失败和返回顺序的专项浏览器用例。记录权限、40 项目标菜单与旧地址，补现有测试的页面定位 | 改前能复现 D1 保存按钮裁切、D2 刷新位移与清空、D3 年标签配日数据。改后沿用同一数据和操作，断言真实元素位置、行数、焦点、当前周期及命中按钮 |
+| A44 · P0　刷新与周期一致性 | 接 A43。核对 `useAutomaticRefresh` 的全部调用及 `useAdminWorkspace`，先改 `DashboardView`、`DashboardHotList` 和 `AccountsView`。将首次读取、手动操作与已有数据后台更新分开。单独保存所请求的范围和最后成功的范围 | 保留 30 秒、聚焦、页面可见性、会话检查和在途去重。相同结果不重建列表和图表。切换失败留原周期可重试，原周期可继续更新。新筛选、失权、卸载后旧响应无效。登录失效清会话，局部拒绝按原操作边界处理 |
+| A45 · P0　长窗口与焦点 | 接 A43，与 A44 并行。隔离 `assets/styles/experience.css` 的页面网格与 `learning-workspace.css` 的弹窗布局，在 `WorkspaceDrawer.vue` 统一可用高度、正文收缩、滚动、背景锁定及焦点返回 | 先过 `ResourcesView` 新建资料及 `LearningCatalog` 新增课程。复核 48 处共用引用，另测 `MatchmakingAutoPairing` 双层窗口、`UserRestrictionActions`、`WordlistsView` 四处直接声明及 `confirmDiscardChanges` 的确认层。矮屏整层可滚，校验错误、图片加载、缩放和继续编辑均可达 |
+
+A44 以“读取的对象”逐项核对当前 44 处自动刷新调用。首页统计与两榜独立更新，列表按稳定记录标识合并，详情按来源和版本校验。原记录消失时提示失效，不跳到邻行。可核对版本的编辑页只更新冲突提示，其余沿用保护条件。后台读写不得替换输入、清空结果未知的命令或触发再次提交。手动操作继续用 `useOperationFeedback` 与 `FloatingNotice`，静默更新成功不发通知。
+
+### 公共界面和业务分组
+
+**A46 · P1　统一布局、导航与权限。** 接 A43，先建路由和角色用例，合入样式前对齐 A44、A45。用 `router/index.ts`、`AdminLayout.vue`、`AppBreadcrumb.vue`、`App.vue` 和 `stores/theme.ts` 共同维护导航、面包屑、标题和三种外观。路由按稳定标识找访问条件，避免按菜单文案或可见菜单反查资格。未显示的旧地址、详情和顶栏改密也校验。先有可工作目标再切换菜单，分组无授权子项时隐藏。改密、退出和会话恢复沿用 `stores/admin.ts`，不在浏览器存放令牌。
+
+复用现有 Vue、Element Plus 和样式入口，统一标题、工具栏、表格、状态、分页和危险操作。登录页保留独立布局，品牌、表单、错误反馈与管理端一致。760 px 及以下侧栏覆盖，761 px 起常驻。在 `useUnsavedChanges.ts` 和各标签切换处比较真正的业务上下文。仅改变来源、编辑对象或标签也要保护草稿、在途请求和待核实命令，普通翻页不误触放弃提示。导航与权限用例覆盖 [A11、A12](../../reviews/admin-optimization-requirements-2026-12-16.md#四验收场景)。
+
+以下工作可在 A46 的页面标识、共享布局和交互约定确定后并行。A47、A51、A54 可以先接 B49 的样例，正式联调依赖表中对应接口。每组同时补齐窄屏、主题、刷新、失权和离开保护。
+
+| 任务 | 代码范围与协作 | 可核验的交付 |
+| --- | --- | --- |
+| A47 · P1　首页 | 接 A44、B51。在 `services/dashboard.ts` 增加独立校验器，保留旧响应测试。`DashboardView.vue` 复用两张图的坐标、响应式尺寸和读数交互。更新公共浏览器样本 | 八项卡片、用户两线、内容四线与两榜。30 日和 12 月切换、全零、重合、首尾、键盘与触屏均可读。缺期报错，日图末点与当日卡相符。清除旧指标折叠区、达成统计与快捷入口 |
+| A48 · P1　用户和系统 | `UsersView`、`IdentityView`、`FeedbackView`、`system/RandomProfilesView`、`AccountsView`、`ModuleGuideView` 及认证、字典页。用户名片和处罚回查对接 A53 | 拆出头像和昵称两个入口，试抽和各类至少一项启用有效。反馈只回复一次，身份并发不覆写。字典修改不改权限，后台账号和认证规则仍限超管 |
+| A49 · P1　包分配、学习与资料 | `Matchmaking*`、`LearningView`、`LearningCatalog`、`LearningApplications`、`LearningEntries`、`ResourcesView` 和分类页。与 A45 共测批量导入及自动分配 | 活动、任务和标签各自可达。目录申请可核对学分、教师和教学安排。学习专题与四个资料快捷分区独立保存。预检、正式导入、反馈、上下架、投稿二维码保留现有流程 |
+| A50 · P1　内容与审核 | `ContentManagementView`、`ModerationView`、`WhisperReviewsView`、`community/Guide*`、`CommentGovernanceView` 和 `LearningCommentQueue`。和 A49 对齐授课体验复核入口 | 三个审核菜单独立定位。案件类型、正文版本、原决定回执、实际公开状态分开。私密胶囊不因通过而解锁。已公开攻略治理、推荐和送审资格分别校验 |
+| A51 · P1　还愿故事 | 接 B52。新增只读列表、详情与服务校验，复用 A50 的原心愿展示和审核定位 | 搜索公开故事或原心愿标题，按公开时间翻页，回看已审原文和返回原行。失权、失效或版本变化清除过期片段及详情，审核只在心愿审核管理 |
+| A52 · P1　活动和轮播 | `community/Event*`、`BannerAssetsView`、`HomeHeroView`、`HomeBannersView`、`stores/bannerUploads.ts` | 征集和包分配互不串页。保留投稿的独立可见条件。固定首图和普通轮播分标签，旧 `banner` 目标仍定位，预览、恢复默认、普通轮播排序与跳转、素材引用分别有效 |
+| A53 · P1　举报、危机和清理 | `SafetyWorkspace`、`ReportsView`、`WhisperReportsView`、`AppealsView`、两类危机与证据页、`usePrivacyHandoff`、`useDeletionReceipts`、`stores/userNavigation.ts` 和词库页 | 三个举报来源、两类危机分别保留筛选及动作。超管清理放入危机处置，匿名注销回执查询移入用户管理，举报类型独立授权。词库保留内置、发布历史和版本链接，正文只滚外层 |
+| A54 · P1　关怀援助 | 接 B53、B54。新增超管配置、服务校验与双预览，使用版本比较、原请求核实和历史配置样例 | 修改共用预约方式同步两份预览，专属文案只入卡片。首次归并逐项核对，不丢其他公共渠道。模拟旧卡不请求真实收件人。冲突和失败保留草稿，发布不触发补发 |
+
+**A53 跳转专项。** 现有 `usePrivacyHandoff` 绑定导航目标完整路径、会话并只消费一次。发送方、目标页和授权检查一起调整，避免旧路径重定向后丢任务。无交接时退回授权入口自行选择，不从地址拼证据标识。用户处罚历史回查举报、危机及申诉时，核对 `router.beforeEach` 和原 `report`、`case`、`appeal` 的目标范围，授权内保留原页返回点。注销回执变化即取消旧查，离页销毁。危机岗不能使用超管清理或回执接口。
+
+### 管理端交付检查
+
+**A55 · P1　合并后回归。** 接 A43–A54，真实接口按 B55 核验。各组以相邻 `*.spec.ts` 补行为测试。使用 pnpm 10 依次执行 `pnpm format`、`pnpm check`、`pnpm build`。新增首页、菜单权限和公共弹窗的浏览器专项，对比刷新前、请求中和完成后的元素位置与焦点。按[联合验收矩阵](../../design/admin-optimization-2026-12-16/delivery.md#联合验收矩阵)逐项记录结果。
+
+`scripts/browser-session.js` 被现有十份浏览器脚本复用。新旧首页样例按路径和范围分开，不能以放宽未知请求断言替代适配。用本机 Chrome 和 Playwright，按需设置 `PLAYWRIGHT_MODULE`，运行 `pnpm dev --host 127.0.0.1 --port 5173 --strictPort`。执行 `pnpm test:browser` 及其 `:users`、`:learning-applications`、`:resources`、`:dictionaries`、`:matchmaking` 五个分项，并在工程根目录用 Node 分别执行 `scripts/moderation-browser.spec.js`、`scripts/matchmaking-auto-browser.spec.js`、`scripts/matchmaking-traits-browser.spec.js`、`scripts/guide-markdown-browser.spec.js`。这些脚本的合成传输结果与真实后端联调分开记录。
+
 ## 评论身份与审核后定位
 
 2026-12-15 · [当前能力](README.md) · [三端顺序](../../design/comment-experience-2026-12-15/delivery.md) · [审核原型](../../design/comment-experience-2026-12-15/admin.html) · [处理依据与决定校验](../../design/comment-experience-2026-12-15/service.md#审核候选和人工决定) · [首轮评审 D6](../../reviews/comment-design-review-2026-12-15.md)

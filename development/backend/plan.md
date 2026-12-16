@@ -2,6 +2,40 @@
 
 发布资料批量上架时先核对候选后端保留线上话题热修构建标签，再配套管理端。通过目标代理核对模板、预检、提交、同键回执，以及已认证学生读取路径。[资料批量上架](README.md#excel-资料批量上架)
 
+## 管理端优化
+
+B49–B54 已实现，B55 本地集成通过。部署前按实际角色映射核对 `internal/testconfig/sql/restricted_roles.sql` 最后两段授权，复核目标环境迁移及 API、投递进程的兼容顺序。以下保留任务依据。
+
+2026-12-16 · [开发顺序与联合验收](../../design/admin-optimization-2026-12-16/delivery.md) · [接口与数据提案](../../design/admin-optimization-2026-12-16/service.md) · [需求](../../reviews/admin-optimization-requirements-2026-12-16.md)
+
+规划基线为 Go `develop` 的 `b65dd24327fca55a44d7b6572174e6eb1a0ee3fe`。以下路径相对 `liyuanci-backend-go`，接口省略 `/api/v1`。本端负责三组增量及兼容验证。原有举报、处罚、危机、证据清理、注销回执、轮播与账号授权继续沿用现行协议。界面归组不增加读取或处置权。
+
+### 接口与统计
+
+**B49 · P1　增量契约和联合样例。** 可与 A43 同时开始。以 [service.md](../../design/admin-optimization-2026-12-16/service.md) 为提案，实施时另发版本化增量和可机读样例。与 A47、A51、A54、M46 核对必填字段、枚举、单位、时区、空值、错误码、授权、版本及原请求重放。旧 `GET /admin/dashboard` 和已有小程序两种响应保持原义。样例覆盖有效会话无业务岗、审核岗、超管及无权读取，解析失败不能降级成有效空值。新地址和字段以届时核对的契约为准。
+
+| 任务 | 依赖和实现位置 | 完成条件 |
+| --- | --- | --- |
+| B50 · P1　首次公开及上架 | 接 B49。复核 `internal/modules/wish/publication.go`、`guide/review.go` 现有首次时间。为悄悄话主帖、资料条目追加可空首次时间，更新实体和迁移。核对 `moderation/whisper_worker.go` 的主帖实际公开分支与 `resourceplaza/write.go` 的 `changeMaterial`，覆盖 `import_write.go` 批量上架 | 与业务公开或上架同一事务，仅空值首次写入。驳回、通过但未公开、暖评、导入草稿不写入。重试、撤回、重提、换文件、下架再上架不覆盖。失败回滚不留时间，单条与批量各按条目计 |
+| B51 · P1　首页快照 | 接 B50。在 `internal/modules/adminauth/dashboard.go` 邻近新增查询，`internal/httpapi` 增加 `GET /admin/dashboard/overview`。新旧入口分别校验。复用有效后台会话，不返回账号、内容或案件标识 | 一次一致性读取返回八项总览及两图六列。按服务端 T 和北京时间生成完整 30 日或 12 月，左闭右开。先按对象去重和留存资格过滤，再按首次时间归期。日图末点等于两张当日卡。热点沿用原接口，独立失败 |
+| B52 · P1　公开还愿故事 | 接 B49，可与 B50 并行。复用 `internal/modules/wish/story_query.go`、`admin_publication.go` 的公开资格及原心愿投影，新增 `POST /admin/content/stories/search` 和 `GET /admin/content/stories/{wish_id}` | 仅审核岗、超管可读。作者存续、当前公开版、已审原心愿、隐藏和隐私条件先于检索、计数、分页。按当前公开时间与心愿 ID 倒序。详情同一快照核对期望版本和原文。验证无权 403、不可见 404、仍可见但换版 409。关键词与正文不记日志 |
+
+**B51 对账。** 学生注册取生命周期正常的账号，首次认证只在其中当前已认证的账号内对全部通过记录取最早时间，再筛窗口。四类内容不以最近编辑时间或累计差值替代首发。对照午夜注册、首次通过、重复通过、撤销认证、首发后隐藏、再公开与删除。窗口外首次记录只进总量。用真实查询计划核对四类聚合的扫描和关联开销，按实际计划决定索引。开发库合成数据无需清洗，使用已知时点的样本验证。若目标环境缺首次事实，仅采用可核实的事件，不能用创建时间猜测或把缺失当作确定的零。
+
+### 关怀资料和交付检查
+
+**B53 · P1　统一版本和超管发布。** 接 B49，与统计、故事工作并行。增加不可变版本、当前生效指向、操作记录与幂等回执，沿用现有管理会话及命令机制。新增 `GET /admin/care-resources`、`PUT /admin/care-resources`。未归并时分别读现有两份有效配置，向超管显示需核对的差异，保留额外公共渠道。校验两种用途、全天服务确认、来源、核验日期及本人文案。首次归并和后续发布均在事务内校验权限、期望版本、保存新版本及切换生效指向。先识别同键同请求已成功的结果，再比较新操作的版本。同键不同内容拒绝执行。并发提交仅一个生效，另一个可比较后重新提交。失败不覆盖旧版本，不产生投递或通知。
+
+**B54 · P1　公共目录和两类投递。** 接 B53，先交付兼容读取，再开放首次统一发布。
+
+- `internal/app/catalog.go` 的 `LoadWithDB` 沿用调用方数据库快照，`internal/modules/whisper/policy.go` 只投影公开字段。援助目录不可用时仍能读取年级及举报类型，不能泄露关怀文案。启动校验及依赖装配同步核对 `business.go`、`services_whisper.go`、`business_workers.go`、`whisper_workers.go`、`development_content_worker.go`。
+- 核对 `internal/modules/moderation/whisper_worker.go` 与 `crisis_delivery.go` 的两类投递。在完成投递的事务内读同一生效版本，把渠道、来源、日期和文案写入卡片快照，通知与卡片同成同败。沿用案件和投递锁顺序、任务租约、取消及重试。资料无效不误报已送达，误报或注销取消后不再投递。
+- 新卡按实际投递时的生效版本，已发卡只读原快照。发布前后分别用旧包验证游客、本人、其他账号。旧数据源只用于尚未统一发布的阶段。发布后如读取失败，不能静默回退到不一致的静态资料。
+
+**迁移协作。** B50 和 B53 分别追加成对的 `internal/migration/sql/*.up.sql`、`*.down.sql`。当前最后一版是 0063，合并时按实际最新版本连续分配，两组避免占用同一编号。同步 `internal/entity`、新表注册 `internal/migration/models.go`、`versions_test.go`、中文表列注释、权限与就绪校验。普通启动不迁移。在临时空库与既有版本升级路径验证，已应用迁移及校验和保持不变。已产生新写入时优先回退应用并保留新列、版本和回执。
+
+**B55 · P1　后端交付验证。** 接 B51、B52、B54，各组用例随实现提交。扩展 `adminauth/dashboard_test.go`、`httpapi/admin_dashboard_test.go`、`resourceplaza/import_integration_test.go` 及故事、投递、隐私相关测试。临时 PostgreSQL 和 Redis 专项须将新增测试登记进 `scripts/integration.py` 的 `SUITES`，核对实际命中的用例。开发中用 `make check-fast PACKAGES=./internal/modules/adminauth/...` 等包级检查，交付前运行 `make fmt`、`make check`、`make build` 和 `make integration`。另以真实 API 和两类投递进程验收切换先后、失败重试、旧客户端、越权和重复命令。向 A55、M46 提供已验证的样例与版本，保留未覆盖项。
+
 ## 评论身份与审核后定位
 
 2026-12-15 · [三端顺序](../../design/comment-experience-2026-12-15/delivery.md) · [服务端设计](../../design/comment-experience-2026-12-15/service.md) · [定位与计数](../../design/comment-experience-2026-12-15/visibility.md) · [评审修订](../../design/comment-experience-2026-12-15/README.md#评审修订对照)

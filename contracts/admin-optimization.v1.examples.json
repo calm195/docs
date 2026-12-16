@@ -1,0 +1,1407 @@
+{
+  "cases": [
+    {
+      "name": "overview_month",
+      "actor": "admin_without_business_role",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/dashboard/overview?range=month"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "range": "month",
+            "generated_at": "2026-12-16T04:00:00Z",
+            "summary": {
+              "registered_users": 5,
+              "verified_users": 2,
+              "today_registered_users": 2,
+              "today_verified_users": 1,
+              "wishes": 2,
+              "whispers": 1,
+              "guides": 1,
+              "resources": 3
+            },
+            "series": [
+              {
+                "date": "2026-11-17",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-18",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-19",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-20",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-21",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-22",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-23",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-24",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-25",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-26",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-27",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-28",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-29",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-30",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-02",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-03",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-04",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-05",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-06",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-07",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-08",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-09",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-10",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-11",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-12",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-13",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-14",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-15",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-16",
+                "new_registered_users": 2,
+                "first_verified_users": 1,
+                "new_wishes": 1,
+                "new_whispers": 1,
+                "new_guides": 1,
+                "new_resources": 2
+              }
+            ]
+          },
+          "request_id": "fixture-001"
+        }
+      }
+    },
+    {
+      "name": "overview_year",
+      "actor": "admin_without_business_role",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/dashboard/overview?range=year"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "range": "year",
+            "generated_at": "2026-12-16T04:00:00Z",
+            "summary": {
+              "registered_users": 5,
+              "verified_users": 2,
+              "today_registered_users": 2,
+              "today_verified_users": 1,
+              "wishes": 2,
+              "whispers": 1,
+              "guides": 1,
+              "resources": 3
+            },
+            "series": [
+              {
+                "date": "2026-01-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-02-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-03-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-04-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-05-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-06-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-07-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-08-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-09-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-10-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-11-01",
+                "new_registered_users": 0,
+                "first_verified_users": 0,
+                "new_wishes": 0,
+                "new_whispers": 0,
+                "new_guides": 0,
+                "new_resources": 0
+              },
+              {
+                "date": "2026-12-01",
+                "new_registered_users": 2,
+                "first_verified_users": 1,
+                "new_wishes": 1,
+                "new_whispers": 1,
+                "new_guides": 1,
+                "new_resources": 2
+              }
+            ]
+          },
+          "request_id": "fixture-002"
+        }
+      }
+    },
+    {
+      "name": "overview_unauthorized",
+      "actor": "anonymous",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/dashboard/overview"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "code": 401,
+          "message": "请求未完成",
+          "error_code": "UNAUTHENTICATED",
+          "request_id": "fixture-003"
+        }
+      }
+    },
+    {
+      "name": "overview_invalid_range",
+      "actor": "admin_without_business_role",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/dashboard/overview?range=week"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 400,
+          "message": "请求未完成",
+          "error_code": "VALIDATION_FAILED",
+          "request_id": "fixture-004"
+        }
+      }
+    },
+    {
+      "name": "stories_search",
+      "actor": "review_operator",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/admin/content/stories/search",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "keyword": "读完",
+          "page": 1,
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "page": 1,
+            "page_size": 20,
+            "total": 1,
+            "items": [
+              {
+                "wish_id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+                "story_version": 2,
+                "published_at": "2026-12-16T03:00:00Z",
+                "wish_title": "读完这本书",
+                "excerpt": "今天读完了最后一页。"
+              }
+            ]
+          },
+          "request_id": "fixture-005"
+        }
+      }
+    },
+    {
+      "name": "stories_empty",
+      "actor": "review_operator",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/admin/content/stories/search",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "keyword": "读完",
+          "page": 2,
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "page": 2,
+            "page_size": 20,
+            "total": 1,
+            "items": []
+          },
+          "request_id": "fixture-006"
+        }
+      }
+    },
+    {
+      "name": "stories_denied",
+      "actor": "admin_without_business_role",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/admin/content/stories/search",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "keyword": "读完",
+          "page": 1,
+          "limit": 20
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 403,
+          "message": "请求未完成",
+          "error_code": "FORBIDDEN",
+          "request_id": "fixture-007"
+        }
+      }
+    },
+    {
+      "name": "story_detail",
+      "actor": "review_operator",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/content/stories/aaaaaaaa-bbbb-4ccc-8ddd-000000000001?expected_story_version=2"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "wish_id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000001",
+            "story_version": 2,
+            "published_at": "2026-12-16T03:00:00Z",
+            "wish_title": "读完这本书",
+            "excerpt": "今天读完了最后一页。",
+            "original": {
+              "body": "希望能在本周读完这本书。",
+              "author": "书友",
+              "notice": ""
+            },
+            "story": {
+              "body": "今天读完了最后一页。",
+              "author": "书友",
+              "notice": ""
+            }
+          },
+          "request_id": "fixture-008"
+        }
+      }
+    },
+    {
+      "name": "story_changed",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/content/stories/aaaaaaaa-bbbb-4ccc-8ddd-000000000001?expected_story_version=1"
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 409,
+          "message": "请求未完成",
+          "error_code": "VERSION_CONFLICT",
+          "request_id": "fixture-009"
+        }
+      }
+    },
+    {
+      "name": "story_hidden",
+      "actor": "review_operator",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/content/stories/aaaaaaaa-bbbb-4ccc-8ddd-000000000002?expected_story_version=1"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 404,
+          "message": "请求未完成",
+          "error_code": "NOT_FOUND",
+          "request_id": "fixture-010"
+        }
+      }
+    },
+    {
+      "name": "story_missing_version",
+      "actor": "review_operator",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/content/stories/aaaaaaaa-bbbb-4ccc-8ddd-000000000001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 400,
+          "message": "请求未完成",
+          "error_code": "VALIDATION_FAILED",
+          "request_id": "fixture-011"
+        }
+      }
+    },
+    {
+      "name": "jobs_all",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/evidence-deletion-jobs?page=1&limit=20"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "items": [
+              {
+                "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000003",
+                "source_module": "whispers",
+                "created_at": "2026-12-16T02:00:00Z",
+                "status": "processing",
+                "retryable_error": "external_cleanup_unavailable"
+              },
+              {
+                "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000004",
+                "source_module": "legacy",
+                "created_at": "2026-12-16T01:00:00Z",
+                "status": "completed"
+              }
+            ],
+            "next_cursor": null,
+            "page": 1,
+            "page_size": 20,
+            "total": 2
+          },
+          "request_id": "fixture-012"
+        }
+      }
+    },
+    {
+      "name": "jobs_legacy",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/evidence-deletion-jobs?page=1&limit=20&source_module=legacy"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "items": [
+              {
+                "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000004",
+                "source_module": "legacy",
+                "created_at": "2026-12-16T01:00:00Z",
+                "status": "completed"
+              }
+            ],
+            "next_cursor": null,
+            "page": 1,
+            "page_size": 20,
+            "total": 1
+          },
+          "request_id": "fixture-013"
+        }
+      }
+    },
+    {
+      "name": "jobs_whispers",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/evidence-deletion-jobs?page=1&limit=20&source_module=whispers"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "items": [
+              {
+                "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000003",
+                "source_module": "whispers",
+                "created_at": "2026-12-16T02:00:00Z",
+                "status": "processing",
+                "retryable_error": "external_cleanup_unavailable"
+              }
+            ],
+            "next_cursor": null,
+            "page": 1,
+            "page_size": 20,
+            "total": 1
+          },
+          "request_id": "fixture-014"
+        }
+      }
+    },
+    {
+      "name": "jobs_invalid_source",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/evidence-deletion-jobs?source_module="
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 400,
+          "message": "请求未完成",
+          "error_code": "VALIDATION_FAILED",
+          "request_id": "fixture-015"
+        }
+      }
+    },
+    {
+      "name": "jobs_denied",
+      "actor": "review_operator",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/evidence-deletion-jobs"
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 403,
+          "message": "请求未完成",
+          "error_code": "FORBIDDEN",
+          "request_id": "fixture-016"
+        }
+      }
+    },
+    {
+      "name": "care_before_merge",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/care-resources"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "version": 0,
+            "verified_on": "2026-12-15",
+            "channels": [
+              {
+                "kind": "hotline",
+                "label": "示例热线",
+                "contact": "虚构渠道1，不可使用",
+                "source_url": "https://example.invalid/1",
+                "use": "public"
+              },
+              {
+                "kind": "school_appointment",
+                "label": "示例预约",
+                "contact": "虚构渠道2，不可使用",
+                "source_url": "https://example.invalid/2",
+                "use": "public"
+              },
+              {
+                "kind": "hotline",
+                "label": "另一个公共渠道",
+                "contact": "虚构渠道3，不可使用",
+                "source_url": "https://example.invalid/3",
+                "use": "public"
+              }
+            ],
+            "notice": "旧版示例文案",
+            "legacy": {
+              "version": "v1",
+              "source": "旧版示例",
+              "verified_at": "2026-12-14",
+              "hotline_24_hours": "旧版示例渠道一",
+              "appointment": "旧版示例渠道二",
+              "notice": "旧版示例文案"
+            },
+            "legacy_version": 6,
+            "revision": "bb7a3366c6d9505d026c55ecde500554cb6f08a4d8b1aa240fb3ed103e8c05eb"
+          },
+          "request_id": "fixture-017"
+        }
+      }
+    },
+    {
+      "name": "care_forbidden",
+      "actor": "review_operator",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/care-resources"
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "code": 403,
+          "message": "请求未完成",
+          "error_code": "FORBIDDEN",
+          "request_id": "fixture-018"
+        }
+      }
+    },
+    {
+      "name": "care_confirmation_required",
+      "actor": "super_admin",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/admin/care-resources",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "sample-0"
+        },
+        "body": {
+          "expected_version": 0,
+          "revision": "bb7a3366c6d9505d026c55ecde500554cb6f08a4d8b1aa240fb3ed103e8c05eb",
+          "confirmed_24_hours": false,
+          "verified_on": "2026-12-15",
+          "channels": [
+            {
+              "kind": "hotline",
+              "label": "示例热线",
+              "contact": "虚构渠道1，不可使用",
+              "source_url": "https://example.invalid/1",
+              "use": "hotline_24_hours"
+            },
+            {
+              "kind": "school_appointment",
+              "label": "示例预约",
+              "contact": "虚构渠道2，不可使用",
+              "source_url": "https://example.invalid/2",
+              "use": "appointment"
+            },
+            {
+              "kind": "hotline",
+              "label": "另一个公共渠道",
+              "contact": "虚构渠道3，不可使用",
+              "source_url": "https://example.invalid/3",
+              "use": "public"
+            }
+          ],
+          "notice": "第一版示例文案"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "code": 400,
+          "message": "请求未完成",
+          "error_code": "VALIDATION_FAILED",
+          "request_id": "fixture-019"
+        }
+      }
+    },
+    {
+      "name": "care_publish",
+      "actor": "super_admin",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/admin/care-resources",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "sample-1"
+        },
+        "body": {
+          "expected_version": 0,
+          "revision": "bb7a3366c6d9505d026c55ecde500554cb6f08a4d8b1aa240fb3ed103e8c05eb",
+          "confirmed_24_hours": true,
+          "verified_on": "2026-12-15",
+          "channels": [
+            {
+              "kind": "hotline",
+              "label": "示例热线",
+              "contact": "虚构渠道1，不可使用",
+              "source_url": "https://example.invalid/1",
+              "use": "hotline_24_hours"
+            },
+            {
+              "kind": "school_appointment",
+              "label": "示例预约",
+              "contact": "虚构渠道2，不可使用",
+              "source_url": "https://example.invalid/2",
+              "use": "appointment"
+            },
+            {
+              "kind": "hotline",
+              "label": "另一个公共渠道",
+              "contact": "虚构渠道3，不可使用",
+              "source_url": "https://example.invalid/3",
+              "use": "public"
+            }
+          ],
+          "notice": "第一版示例文案"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "version": 7,
+            "verified_on": "2026-12-15",
+            "channels": [
+              {
+                "kind": "hotline",
+                "label": "示例热线",
+                "contact": "虚构渠道1，不可使用",
+                "source_url": "https://example.invalid/1",
+                "use": "hotline_24_hours"
+              },
+              {
+                "kind": "school_appointment",
+                "label": "示例预约",
+                "contact": "虚构渠道2，不可使用",
+                "source_url": "https://example.invalid/2",
+                "use": "appointment"
+              },
+              {
+                "kind": "hotline",
+                "label": "另一个公共渠道",
+                "contact": "虚构渠道3，不可使用",
+                "source_url": "https://example.invalid/3",
+                "use": "public"
+              }
+            ],
+            "notice": "第一版示例文案",
+            "revision": "235031b46c293337abb02d988ce238b8fff441f2e039d02b8217db4b50e83cf5"
+          },
+          "request_id": "fixture-020"
+        }
+      }
+    },
+    {
+      "name": "care_update",
+      "actor": "super_admin",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/admin/care-resources",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "sample-2"
+        },
+        "body": {
+          "expected_version": 7,
+          "revision": "235031b46c293337abb02d988ce238b8fff441f2e039d02b8217db4b50e83cf5",
+          "confirmed_24_hours": true,
+          "verified_on": "2026-12-15",
+          "channels": [
+            {
+              "kind": "hotline",
+              "label": "示例热线",
+              "contact": "虚构渠道1，不可使用",
+              "source_url": "https://example.invalid/1",
+              "use": "hotline_24_hours"
+            },
+            {
+              "kind": "school_appointment",
+              "label": "示例预约",
+              "contact": "虚构渠道2，不可使用",
+              "source_url": "https://example.invalid/2",
+              "use": "appointment"
+            },
+            {
+              "kind": "hotline",
+              "label": "另一个公共渠道",
+              "contact": "虚构渠道3，不可使用",
+              "source_url": "https://example.invalid/3",
+              "use": "public"
+            }
+          ],
+          "notice": "第二版示例文案"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "version": 8,
+            "verified_on": "2026-12-15",
+            "channels": [
+              {
+                "kind": "hotline",
+                "label": "示例热线",
+                "contact": "虚构渠道1，不可使用",
+                "source_url": "https://example.invalid/1",
+                "use": "hotline_24_hours"
+              },
+              {
+                "kind": "school_appointment",
+                "label": "示例预约",
+                "contact": "虚构渠道2，不可使用",
+                "source_url": "https://example.invalid/2",
+                "use": "appointment"
+              },
+              {
+                "kind": "hotline",
+                "label": "另一个公共渠道",
+                "contact": "虚构渠道3，不可使用",
+                "source_url": "https://example.invalid/3",
+                "use": "public"
+              }
+            ],
+            "notice": "第二版示例文案",
+            "revision": "0820d0a2a1b062ff2eb727b8481e8d68192752299cefa14b5949aee4c4d510d3"
+          },
+          "request_id": "fixture-021"
+        }
+      }
+    },
+    {
+      "name": "care_replay",
+      "actor": "super_admin",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/admin/care-resources",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "sample-1"
+        },
+        "body": {
+          "expected_version": 0,
+          "revision": "bb7a3366c6d9505d026c55ecde500554cb6f08a4d8b1aa240fb3ed103e8c05eb",
+          "confirmed_24_hours": true,
+          "verified_on": "2026-12-15",
+          "channels": [
+            {
+              "kind": "hotline",
+              "label": "示例热线",
+              "contact": "虚构渠道1，不可使用",
+              "source_url": "https://example.invalid/1",
+              "use": "hotline_24_hours"
+            },
+            {
+              "kind": "school_appointment",
+              "label": "示例预约",
+              "contact": "虚构渠道2，不可使用",
+              "source_url": "https://example.invalid/2",
+              "use": "appointment"
+            },
+            {
+              "kind": "hotline",
+              "label": "另一个公共渠道",
+              "contact": "虚构渠道3，不可使用",
+              "source_url": "https://example.invalid/3",
+              "use": "public"
+            }
+          ],
+          "notice": "第一版示例文案"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "version": 7,
+            "verified_on": "2026-12-15",
+            "channels": [
+              {
+                "kind": "hotline",
+                "label": "示例热线",
+                "contact": "虚构渠道1，不可使用",
+                "source_url": "https://example.invalid/1",
+                "use": "hotline_24_hours"
+              },
+              {
+                "kind": "school_appointment",
+                "label": "示例预约",
+                "contact": "虚构渠道2，不可使用",
+                "source_url": "https://example.invalid/2",
+                "use": "appointment"
+              },
+              {
+                "kind": "hotline",
+                "label": "另一个公共渠道",
+                "contact": "虚构渠道3，不可使用",
+                "source_url": "https://example.invalid/3",
+                "use": "public"
+              }
+            ],
+            "notice": "第一版示例文案",
+            "revision": "235031b46c293337abb02d988ce238b8fff441f2e039d02b8217db4b50e83cf5"
+          },
+          "request_id": "fixture-022"
+        }
+      }
+    },
+    {
+      "name": "care_changed_request",
+      "actor": "super_admin",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/admin/care-resources",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "sample-1"
+        },
+        "body": {
+          "expected_version": 0,
+          "revision": "bb7a3366c6d9505d026c55ecde500554cb6f08a4d8b1aa240fb3ed103e8c05eb",
+          "confirmed_24_hours": true,
+          "verified_on": "2026-12-15",
+          "channels": [
+            {
+              "kind": "hotline",
+              "label": "示例热线",
+              "contact": "虚构渠道1，不可使用",
+              "source_url": "https://example.invalid/1",
+              "use": "hotline_24_hours"
+            },
+            {
+              "kind": "school_appointment",
+              "label": "示例预约",
+              "contact": "虚构渠道2，不可使用",
+              "source_url": "https://example.invalid/2",
+              "use": "appointment"
+            },
+            {
+              "kind": "hotline",
+              "label": "另一个公共渠道",
+              "contact": "虚构渠道3，不可使用",
+              "source_url": "https://example.invalid/3",
+              "use": "public"
+            }
+          ],
+          "notice": "其他示例文案"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 409,
+          "message": "请求未完成",
+          "error_code": "IDEMPOTENCY_CONFLICT",
+          "request_id": "fixture-023"
+        }
+      }
+    },
+    {
+      "name": "care_stale",
+      "actor": "super_admin",
+      "request": {
+        "method": "PUT",
+        "path": "/api/v1/admin/care-resources",
+        "headers": {
+          "Content-Type": "application/json",
+          "Idempotency-Key": "sample-3"
+        },
+        "body": {
+          "expected_version": 0,
+          "revision": "bb7a3366c6d9505d026c55ecde500554cb6f08a4d8b1aa240fb3ed103e8c05eb",
+          "confirmed_24_hours": true,
+          "verified_on": "2026-12-15",
+          "channels": [
+            {
+              "kind": "hotline",
+              "label": "示例热线",
+              "contact": "虚构渠道1，不可使用",
+              "source_url": "https://example.invalid/1",
+              "use": "hotline_24_hours"
+            },
+            {
+              "kind": "school_appointment",
+              "label": "示例预约",
+              "contact": "虚构渠道2，不可使用",
+              "source_url": "https://example.invalid/2",
+              "use": "appointment"
+            },
+            {
+              "kind": "hotline",
+              "label": "另一个公共渠道",
+              "contact": "虚构渠道3，不可使用",
+              "source_url": "https://example.invalid/3",
+              "use": "public"
+            }
+          ],
+          "notice": "第一版示例文案"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": 409,
+          "message": "请求未完成",
+          "error_code": "VERSION_CONFLICT",
+          "request_id": "fixture-024"
+        }
+      }
+    },
+    {
+      "name": "care_current",
+      "actor": "super_admin",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/care-resources"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "version": 8,
+            "verified_on": "2026-12-15",
+            "channels": [
+              {
+                "kind": "hotline",
+                "label": "示例热线",
+                "contact": "虚构渠道1，不可使用",
+                "source_url": "https://example.invalid/1",
+                "use": "hotline_24_hours"
+              },
+              {
+                "kind": "school_appointment",
+                "label": "示例预约",
+                "contact": "虚构渠道2，不可使用",
+                "source_url": "https://example.invalid/2",
+                "use": "appointment"
+              },
+              {
+                "kind": "hotline",
+                "label": "另一个公共渠道",
+                "contact": "虚构渠道3，不可使用",
+                "source_url": "https://example.invalid/3",
+                "use": "public"
+              }
+            ],
+            "notice": "第二版示例文案",
+            "revision": "0820d0a2a1b062ff2eb727b8481e8d68192752299cefa14b5949aee4c4d510d3"
+          },
+          "request_id": "fixture-025"
+        }
+      }
+    },
+    {
+      "name": "public_directory",
+      "actor": "anonymous",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/whispers/help"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "status": "ready",
+            "version": 8,
+            "verified_at": "2026-12-15T00:00:00Z",
+            "items": [
+              {
+                "kind": "hotline",
+                "label": "示例热线",
+                "contact": "虚构渠道1，不可使用",
+                "source_url": "https://example.invalid/1"
+              },
+              {
+                "kind": "school_appointment",
+                "label": "示例预约",
+                "contact": "虚构渠道2，不可使用",
+                "source_url": "https://example.invalid/2"
+              },
+              {
+                "kind": "hotline",
+                "label": "另一个公共渠道",
+                "contact": "虚构渠道3，不可使用",
+                "source_url": "https://example.invalid/3"
+              }
+            ]
+          },
+          "request_id": "fixture-026"
+        }
+      }
+    },
+    {
+      "name": "card_v7",
+      "actor": "recipient",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/me/care-cards/aaaaaaaa-bbbb-4ccc-8ddd-000000000007"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000007",
+            "resources": {
+              "version": "7",
+              "source": "https://example.invalid/1 · https://example.invalid/2",
+              "verified_at": "2026-12-15",
+              "hotline_24_hours": "虚构渠道1，不可使用",
+              "appointment": "虚构渠道2，不可使用",
+              "notice": "第一版示例文案"
+            }
+          },
+          "request_id": "fixture-027"
+        }
+      }
+    },
+    {
+      "name": "card_v8",
+      "actor": "recipient",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/me/care-cards/aaaaaaaa-bbbb-4ccc-8ddd-000000000008"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": 0,
+          "message": "成功",
+          "data": {
+            "id": "aaaaaaaa-bbbb-4ccc-8ddd-000000000008",
+            "resources": {
+              "version": "8",
+              "source": "https://example.invalid/1 · https://example.invalid/2",
+              "verified_at": "2026-12-15",
+              "hotline_24_hours": "虚构渠道1，不可使用",
+              "appointment": "虚构渠道2，不可使用",
+              "notice": "第二版示例文案"
+            }
+          },
+          "request_id": "fixture-028"
+        }
+      }
+    },
+    {
+      "name": "card_not_owned",
+      "actor": "other_student",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/me/care-cards/aaaaaaaa-bbbb-4ccc-8ddd-000000000008"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "code": 404,
+          "message": "请求未完成",
+          "error_code": "NOT_FOUND",
+          "request_id": "fixture-029"
+        }
+      }
+    }
+  ]
+}

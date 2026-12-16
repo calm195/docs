@@ -1,5 +1,34 @@
 # 小程序后续计划
 
+## 管理端优化
+
+M46、M47 已通过现有客户端检查。接入配套 API 和投递进程后，用主小程序及旧包按下列场景核对真机结果。
+
+2026-12-16 · [开发顺序与联合验收](../../design/admin-optimization-2026-12-16/delivery.md) · [关怀资料的两种投影](../../design/admin-optimization-2026-12-16/service.md#关怀援助一次发布两处分别读取)
+
+小程序 `develop` 基线为 `71516ed99444778e0a6a7e588580fba83b987d99`。本轮默认保持现有页面与读取协议，以兼容验证为主。管理端导航和统计不要求学生端改版。旧包无法读取时先核对后端投影，确需修改客户端时单列受影响页面、版本与复测范围。
+
+### M46　P1 · 公共援助目录与本人卡
+
+B49 明确样例后先跑原有解析，B54 就绪后与 A54 共同核对真实响应。使用同一份已核验的演示渠道和两次不同版本的配置。
+
+1. 以游客和已登录学生分别打开 `src/pages/whispers/help.vue`。对照 `src/utils/whispers-contract.ts`、`src/types/whispers.ts` 验证 `ready` 或 `unavailable`、整数版本、UTC 秒级核验时间及允许的渠道结构。停留后重新进入能看到生效版本。公共响应没有卡片专属文案和收件人信息。
+2. 从通知和“我的”进入 `src/pages/care/index.vue`。按 `src/api/care.ts`、`src/utils/care.ts` 核对六个必填字符串、卡片 ID 和 `YYYY-MM-DD` 日期。常规与悄悄话来源分别试投递。变更预约方式后新卡与目录渠道一致，旧卡不变。只改文案不污染目录，发布不补发。
+3. 用另一账号打开原链接，核对拒绝读取、退出换号、页面隐藏、迟到响应与失效目标。本人卡不借公共目录补缺，公共目录也不借旧卡补缺。覆盖 `tests/whisper-pages.test.ts`、`tests/care.test.ts`，再用微信主工程验证真实链路并记录包版本。
+
+### M47　P1 · 原运营结果回归
+
+各项在对应管理端页面接通后可独立验证。使用现有学生端入口，不新增后台操作入口。
+
+| 对应任务 | 从小程序观察的结果 | 现有测试参考 |
+| --- | --- | --- |
+| A48、A49 | 反馈回复只通知提交者一次，目录申请结果与生效课程一致，学习专题与四个资料分区互不覆盖，已上架条目才可读。展示字典变更不改变权限 | `feedback.test.ts`、`learning-applications.test.ts`、`learning.test.ts` |
+| A50、A51、B52 | 公开故事与已审原心愿一致。故事隐藏、失效或改稿待审时不能借旧链接读到受限版本。审核通过与实际展示结果分别核对 | `stories.test.ts`、`wish-detail.test.ts` |
+| A52 | 固定首图位于第一张且点击不跳转。换图、恢复默认不覆盖后续轮播和活动投稿。核对普通轮播既有跳转 | `home-hero.test.ts`、`home-navigation.test.ts`、`event-submission-feedback.test.ts` |
+| A53 | 原 `src/pages/deletion/index.vue` 免登录自查继续可用。用同一匿名演示回执对照查询状态，错误、过期和任务号不被误认成已完成 | `deletion.test.ts` |
+
+运行 `npm run check`。若发生页面、样式、依赖或构建配置改动，追加 `npm run build:mp-weixin`。自动化结果、微信开发者工具与真机读数分别记录。投递和通知需以真实服务写入及接收结果核对，模拟响应不能证明送达。
+
 ## 评论身份与审核后定位
 
 2026-12-15 · 第三步开发方案 · [跨端顺序](../../design/comment-experience-2026-12-15/delivery.md) · [需求与验收 A1–A12](../../reviews/comment-requirements-2026-12-15.md#验收场景) · [评审修订对照](../../design/comment-experience-2026-12-15/README.md#评审修订对照) · [编辑原型](../../design/comment-experience-2026-12-15/index.html) · [角色对照](../../design/comment-experience-2026-12-15/status.html)

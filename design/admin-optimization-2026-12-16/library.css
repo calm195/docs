@@ -1,0 +1,79 @@
+.lib-page {scroll-margin-top:calc(var(--bar) + 20px)}
+.lib-tools,.lib-pages,.lib-search {display:flex;align-items:center;gap:12px}
+.lib-tools {flex-wrap:wrap;margin-bottom:18px}
+.lib-search {position:relative;flex:1 1 230px;min-width:0;max-width:340px}
+.lib-search input {width:100%;padding-left:36px}
+.lib-search .ico {position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.lib-tools select {min-width:123px}
+.lib-tools .link {padding-inline:6px}
+.lib-pages {justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted);padding-top:17px}
+.lib-pages .btn {padding:5px 10px;min-height:32px}
+.lib-page th,.lib-page td {padding:13px 12px}
+.lib-page td:first-child {width:31%}
+.lib-page td:nth-child(2) {width:17%}
+.lib-page .lib-stories td:nth-child(2) {width:42%}
+.lib-page td:nth-last-child(-n+2) {white-space:nowrap}
+.lib-page td:nth-last-child(2) {font-size:13px;color:var(--muted)}
+.lib-page td .actions {gap:6px 12px;flex-wrap:nowrap}
+.lib-page td b,.lib-batch b {font-weight:550}
+.lib-page td small,.lib-excerpt {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  color:var(--muted);font-size:13px;line-height:1.6
+}
+.lib-page td small {margin-top:4px;font-size:12px}
+.lib-negative {color:var(--bad)}
+.lib-copy {white-space:pre-wrap}
+.lib-meta,.lib-story {display:grid;gap:16px}
+.lib-meta>div {display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px}
+.lib-meta dt {color:var(--muted)}
+.lib-meta dd {white-space:pre-wrap}
+.lib-story p {font-size:15px;line-height:1.95}
+.lib-story details,.lib-binding {padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.lib-story details h3 {margin:14px 0 8px}
+.lib-story details p {font-size:14px}
+.lib-story summary,.lib-demo summary {cursor:pointer;color:var(--accent);font-weight:550}
+.lib-editor section+section {padding-top:17px;border-top:1px solid var(--line)}
+.lib-editor .field,[data-lib=file] {scroll-margin:16px}
+.lib-count {justify-self:end;margin-top:-11px}
+.lib-editor [aria-invalid=true] {border-color:var(--bad)}
+.lib-tip {font-weight:400}
+.lib-demo {font-size:13px}
+.lib-demo summary {color:var(--muted)}
+.lib-demo .field {margin-top:12px}
+.lib-alert:not(:empty) {margin-top:16px;background:color-mix(in srgb,var(--bad) 6%,transparent);padding:12px;border-radius:8px}
+.lib-batch {padding:0;list-style:none}
+.lib-batch li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.lib-batch small {display:block;margin-top:4px}
+.lib-batch .field {grid-column:1/-1}
+.lib-sample {display:grid;text-align:center;gap:9px;justify-items:center}
+.lib-qr {display:block;background:#fff;border:1px solid var(--edge);border-radius:8px;max-width:100%;width:174px;height:auto}
+@media (max-width:1110px){
+  .lib-page table {min-width:810px}
+  .lib-page .lib-stories {min-width:640px}
+}
+@media (max-width:690px){
+  .lib-page table,.lib-page .lib-stories,.lib-page tbody,.lib-page tr {display:block;min-width:0}
+  .lib-page thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lib-page tr {border-bottom:1px solid var(--line);padding:12px 0}
+  .lib-page tr:first-child {padding-top:0}
+  .lib-page tr:hover td {background:none}
+  .lib-page tr td,.lib-page tr td:first-child,.lib-page tr td:nth-child(2),.lib-page .lib-stories tr td:nth-child(2) {
+    border:none;display:block;width:auto;white-space:normal;padding:4px 0;font-size:13px
+  }
+  .lib-page td:not(:first-child,:last-child)::before {content:attr(data-label);color:var(--muted);margin-right:10px;font-size:12px}
+  .lib-page .lib-stories td:nth-child(2)::before {display:none}
+  .lib-page td b {font-size:15px}
+  .lib-page td .actions {gap:20px;flex-wrap:wrap}
+  .lib-search {flex-basis:100%;max-width:none}
+  .lib-tools select {min-width:0;flex:1;padding-inline:6px}
+  .lib-tools {gap:9px}
+  .lib-tools .link {padding:0}
+  .lib-meta>div {grid-template-columns:61px minmax(0,1fr)}
+}
+@media (max-width:400px){
+  .lib-tools select {flex-basis:40%}
+  .lib-pages {gap:8px}
+  .lib-pages .actions {width:100%;justify-content:space-between}
+  .lib-page .pagehead .actions {gap:7px}
+  .lib-page .pagehead .btn {padding-inline:9px}
+}
