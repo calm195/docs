@@ -1,6 +1,8 @@
 # 模块文档总览
 
-更新于 2026-12-16。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+更新于 2026-12-17。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+
+账号注销、课程信息与短评、个人中心、评论回复和管理端控件的体验优化见[需求评审](reviews/experience-optimization-requirements-2026-12-17.md)、[缺陷分析](reviews/experience-optimization-defects-2026-12-17.md)、[三端设计评审稿](design/experience-optimization-2026-12-17/README.md)、[接口与数据设计提案](design/experience-optimization-2026-12-17/service.md)、[小程序原型](design/experience-optimization-2026-12-17/index.html)、[管理端原型](design/experience-optimization-2026-12-17/admin.html)、[增量契约与样例](contracts/experience-optimization.v1.md)及[开发计划与联合验收](design/experience-optimization-2026-12-17/delivery.md)。
 
 管理端首页统计、业务导航、静默刷新、长窗口与关怀援助配置见[需求评审](reviews/admin-optimization-requirements-2026-12-16.md)、[缺陷分析](reviews/admin-optimization-defects-2026-12-16.md)、[交互与界面设计](design/admin-optimization-2026-12-16/README.md)、[接口与业务数据提案](design/admin-optimization-2026-12-16/service.md)、[增量契约 v1](contracts/admin-optimization.v1.md)、[管理端原型](design/admin-optimization-2026-12-16/index.html)及[开发计划与联合验收](design/admin-optimization-2026-12-16/delivery.md)。
 
