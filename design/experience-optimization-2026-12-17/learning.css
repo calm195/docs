@@ -1,0 +1,371 @@
+/* 学习平台与课程评价 */
+.edu-stack,
+.edu-form,
+.edu-gate {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.edu-stack > .card + .card {
+  margin-top: 0;
+}
+.edu-row,
+.edu-tools,
+.edu-item,
+.edu-link,
+.edu-more,
+.edu-path,
+.edu-switch,
+.edu-write {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.edu-stack small,
+.edu-form small,
+.edu-comment time,
+.edu-meter,
+.edu-caption,
+.edu-path {
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.edu-stack h3,
+.edu-form h3 {
+  font-size: 17px;
+}
+.edu-stack small,
+.edu-form small {
+  display: block;
+}
+.edu-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--tint);
+  background: linear-gradient(112deg, var(--tint), color-mix(in srgb, var(--tint), var(--surface) 45%));
+}
+.edu-cover img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: -1;
+  object-fit: cover;
+  object-position: 50% 55%;
+  width: 53%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, #000 33%);
+}
+.dark .edu-cover img {
+  mix-blend-mode: normal;
+  filter: brightness(0.68) saturate(0.85);
+}
+.edu-summary {
+  padding: 10px 18px 15px;
+  width: 68%;
+}
+.edu-summary p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 550;
+}
+.edu-path {
+  height: 28px;
+  font-weight: 500;
+  color: var(--teal);
+  gap: 2px;
+}
+.edu-switch {
+  font-size: 25px;
+  font-weight: 750;
+  min-height: 37px;
+  letter-spacing: 0.02em;
+}
+.edu-switch .ico {
+  color: var(--teal);
+}
+.edu-heading,
+.edu-meter {
+  justify-content: space-between;
+}
+.edu-heading {
+  min-height: 35px;
+}
+.edu-heading h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.edu-heading h3 span {
+  font-size: 15px;
+  color: var(--teal);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.edu-write {
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 650;
+  border-radius: 11px;
+  background: var(--tint);
+  padding: 7px 11px;
+  min-height: 35px;
+}
+.edu-comment {
+  padding: 10px 0 12px;
+}
+.edu-comment + .edu-comment,
+.edu-more,
+.edu-item + .edu-item {
+  border-top: 1px solid var(--line);
+}
+.edu-comment:last-child {
+  padding-bottom: 1px;
+}
+.edu-comment strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.edu-comment time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.edu-comment p,
+.edu-quote {
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.edu-comment p {
+  margin-top: 1px;
+}
+.edu-comment .edu-row {
+  flex-wrap: wrap;
+  min-height: 29px;
+}
+.edu-tools {
+  margin-left: auto;
+}
+.edu-subtle {
+  font-size: 12px;
+  color: var(--sub);
+  min-height: 32px;
+  padding: 2px 0 2px 8px;
+}
+.edu-more,
+.edu-link {
+  justify-content: center;
+  color: var(--teal);
+  font-size: 13px;
+  min-height: 34px;
+  font-weight: 600;
+}
+.edu-more {
+  width: 100%;
+  padding: 10px 0 0;
+  gap: 3px;
+}
+.edu-stack > .edu-more {
+  border: 0;
+  padding-top: 0;
+}
+.edu-status {
+  font-size: 11px;
+  padding: 3px 6px;
+  background: var(--soft);
+  color: var(--sub);
+  font-weight: 530;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.edu-status:is([data-result='已公开'], [data-result='已通过']) {
+  color: var(--teal);
+  background: var(--tint);
+}
+.edu-status:is([data-result='已驳回'], [data-result='已下架']) {
+  color: var(--danger);
+  background: var(--peach);
+}
+.edu-choices,
+.edu-votes,
+.edu-tabs {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.edu-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.edu-votes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 7px;
+}
+.edu-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  gap: 5px;
+}
+.edu-platform {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 12px;
+}
+.edu-chip {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 7px 3px;
+  text-align: center;
+  font-size: 13px;
+  min-height: 36px;
+}
+.edu-chip b {
+  font-size: 12px;
+  margin-left: 3px;
+  color: var(--sub);
+}
+.edu-choices .edu-chip {
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 15px;
+}
+.edu-tabs .edu-chip {
+  background: var(--surface);
+}
+.edu-chip[aria-pressed='true'] {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: var(--tint);
+  font-weight: 620;
+}
+.edu-chip[aria-pressed='true'] :is(b, small) {
+  color: inherit;
+}
+.edu-caption {
+  margin-top: 13px;
+  font-weight: 560;
+}
+.edu-empty,
+.edu-gate p {
+  padding: 15px 0 4px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 14px;
+}
+.edu-item {
+  width: 100%;
+  text-align: left;
+  gap: 9px;
+  padding: 14px 0;
+}
+.edu-item strong {
+  font-size: 15px;
+}
+.edu-item small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.edu-item > .ico {
+  color: var(--sub);
+}
+.edu-item > span:first-child:not(.edu-mark),
+.edu-item > .edu-mark + span {
+  flex: 1;
+  min-width: 0;
+}
+.edu-item:last-child {
+  padding-bottom: 6px;
+}
+.edu-mark {
+  color: var(--teal);
+  background: var(--tint);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 46px;
+}
+.edu-gate {
+  place-items: center;
+  padding: 32px 22px;
+}
+.edu-gate .ico {
+  color: var(--teal);
+}
+.edu-gate p {
+  padding: 0 0 10px;
+}
+.edu-form {
+  gap: 16px;
+}
+.edu-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.edu-form select,
+.edu-form input {
+  font-weight: 400;
+}
+.edu-quote,
+.edu-info,
+.edu-box .edu-receipt {
+  padding: 10px 12px;
+  background: var(--soft);
+  border-radius: 11px;
+}
+.edu-receipt {
+  margin: 9px 0;
+}
+.edu-receipt > small {
+  margin-top: 5px;
+}
+.edu-info {
+  font-size: 13px;
+  color: var(--teal);
+  background: var(--tint);
+}
+.edu-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 18px;
+  font-size: 14px;
+}
+.edu-facts dt {
+  color: var(--sub);
+}
+.edu-meter {
+  margin-top: 6px;
+}
+.edu-form .edu-warning,
+.edu-box .edu-warning {
+  font-size: 13px;
+  color: var(--danger);
+  font-weight: 520;
+}
+.edu-warning:empty {
+  display: none;
+}
+.edu-meter + .edu-warning {
+  padding-top: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .edu-highlight {
+    animation: edu-focus 1.75s ease-out;
+  }
+  @keyframes edu-focus {
+    0%,
+    30% {
+      background: var(--tint);
+    }
+  }
+}

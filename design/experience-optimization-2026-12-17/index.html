@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>鲤愿池 · 小程序交互原型</title>
+    <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="learning.css" />
+    <script defer src="shell.js"></script>
+    <script defer src="personal.js"></script>
+    <script defer src="community.js"></script>
+    <script defer src="learning.js"></script>
+  </head>
+  <body>
+    <header class="studio-bar">
+      <div class="brand row">
+        <img alt="" src="../prototypes-v2/assets/illustrations/brand-koi.png" />鲤愿池<span>交互原型</span>
+      </div>
+      <nav class="switch"><strong>小程序</strong><a href="admin.html">管理端</a></nav>
+      <div class="row actions">
+        <button data-act="nav" class="compact" aria-label="切换页面">页面</button>
+        <button data-act="settings" class="compact" aria-label="演示设置">设置</button>
+        <button data-act="reset" title="重置演示" aria-label="重置演示">
+          <span class="desktop">重置演示</span>
+        </button>
+      </div>
+    </header>
+    <main class="studio">
+      <aside id="navigator" aria-label="原型页面"></aside>
+      <section class="device" aria-label="小程序交互预览">
+        <div class="screen">
+          <div class="statusline">
+            <b>9:41</b>
+            <div class="row">
+              <svg aria-hidden="true" width="41" height="13" viewBox="0 0 41 13" fill="currentColor">
+                <path
+                  d="M1 8h3v4H1zM6 6h3v6H6zM11 4h3v8h-3zM16 1h3v11h-3zM24 4Q32-2 40 4l-1.5 1.7Q32 1 25.5 5.7zM27 7Q32 3 37 7L35 9Q32 6 29 9zM30 10Q32 8 34 10l-2 2z"
+                /></svg
+              ><i></i>
+            </div>
+          </div>
+          <div class="mini-nav">
+            <button data-act="back" aria-label="返回"></button><strong></strong>
+            <div class="capsule" aria-hidden="true"><b>•••</b><i></i></div>
+          </div>
+          <div class="content" id="content" tabindex="-1"></div>
+          <nav class="tabbar" aria-label="小程序导航"></nav>
+          <div class="homebar"></div>
+          <div class="shade" hidden>
+            <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section>
+          </div>
+          <div id="toast" role="status"></div>
+        </div>
+      </section>
+      <aside id="inspector" aria-label="演示设置"></aside>
+    </main>
+    <div class="backdrop" hidden></div>
+  </body>
+</html>
