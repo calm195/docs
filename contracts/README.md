@@ -1,5 +1,7 @@
 # 当前契约入口
 
+[体验优化 v1](experience-optimization.v1.md)及[请求响应样例](experience-optimization.v1.examples.json)涵盖账号清理范围、课程短评、复核和举报、五类评论历史、分组投稿及公共目录状态。
+
 [发布认证限制 v1](content-publishing-policy.v1.md)定义管理端三项开关、小程序配置读写边界、送审资格和切换行为。
 
 资料负责人二维码的公开读取、管理端上传与更换采用[资料投稿二维码 v1](resource-submission-qr.v1.md)。

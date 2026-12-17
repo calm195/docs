@@ -2,6 +2,35 @@
 
 发布资料批量上架时先核对候选后端保留线上话题热修构建标签，再配套管理端。通过目标代理核对模板、预检、提交、同键回执，以及已认证学生读取路径。[资料批量上架](README.md#excel-资料批量上架)
 
+## 体验优化
+
+升级至 0069 前，若旧环境已运行使用占位摘要的清理器，先在原完整库排空相关任务，核对清单文件和备份。启用直传的旧环境先停止签发，等最后一份 5 分钟授权过期，核实旧 `media-staging/` 原图按生命周期清除。切换时停旧进程，执行迁移再启动新版。保护意图、清单与同目录的 `.account-recovery` 轮次文件，失败重试沿用原轮次。禁止手工删除轮次文件绕开核验。
+
+[本地实现与实测](README.md#体验优化) · [契约和样例](../../contracts/experience-optimization.v1.md)
+
+P1 上线前核实真实存储域、独立恢复演练、旧进程停用和专用原因配置。用实际旧包检查回执与岗位权限。P2 以预期数据量验证历史翻页、队列解密和分组查询。以下保留开发任务和关闭标准。
+
+2026-12-17 · [三端顺序与联合验收](../../design/experience-optimization-2026-12-17/delivery.md) · [交互设计](../../design/experience-optimization-2026-12-17/README.md) · [服务端设计](../../design/experience-optimization-2026-12-17/service.md) · [需求与验收样例](../../reviews/experience-optimization-requirements-2026-12-17.md) · [缺陷分析](../../reviews/experience-optimization-defects-2026-12-17.md)
+
+计划基于后端 `develop` 的 `6506a0215c9a0695c687e208f712c7524589090d`。B56–B65 已完成本地开发与联调。表内源码路径相对 `liyuanci-backend-go/internal`，接口省略 `/api/v1`。短评资格和限额、清理范围响应头、游标字段以[增量契约](../../contracts/experience-optimization.v1.md)为准。
+
+| 任务 | 依赖和实现位置 | 关闭条件 |
+| --- | --- | --- |
+| B56 · P1　新旧接口与样例 | 先行。在 `docs/contracts` 另发增量和机器可读样例，约定注销受理、未知结果核实和完成范围，课程短评、举报及“全部对象”混合队列、五类本人历史、活动分组和公共援助状态。与两端对齐权限、错误、版本、游标及同键重放 | 旧包能解析原 202、授课体验和举报类型。新样例区分明确拒绝、超时、失效无凭据，区分单源不可用、无权和空页。无依据不推断完成或未受理。三端解析正反例，文档与契约检查通过 |
+| B57 · P1　注销任务和访问屏障 | 接 B56。独立迁移增加任务口径、封存及完成约束和 `deletion_object_items`。在 `modules/privacy/service.go`、`activation.go` 和 `file_journal.go` 核对本人、版本和原键，持久化意图后同事务撤销全部会话、阻断普通访问和投递、处理关系并登记任务 | T1 覆盖未认证、受罚、两台设备、重复请求与丢包。提交后即使清理暂停，旧令牌、分享和图片均失效。按[六种关系](../../requirements/baseline.md#L357)检查对端权限和额度。账本已写但提交中断可续办，缺核验标志不能转完成 |
+| B58 · P1　文件核验、回执与恢复 | 接 B57。在 `modules/privacy/cleanup.go`、`matchmaking.go`、`modules/studentcard/cleanup.go` 和 `app/privacy_recovery.go` 串联任务。解除归属前封存非涉案学生卡、头像、心愿和悄悄话图片的加密清单，含上传预约和对象版本。租约认领，事务外删除，复扫迟到写入。[现行 COS 适配器](../../../liyuanci-backend-go/internal/adapters/gateway/tencent_objects.go#L23)只允许从未启用版本控制的专用桶，应用版本为内容的 SHA-256 摘要 | 零项须有封存依据。漏项、存储失败、过期租约、仅有删除标记均不得报完成。桶已启用或暂停版本控制时，普通删除不能作为完成依据。重启可重试、持续异常可告警。普通残留、全部版本、在途写入和账本均核验才完成。旧回执缺范围按数据库口径。隔离恢复重放账号和证据两域，未通过禁止读取和外发 |
+| B59 · P1　课程短评存储与授权 | 接 B56，与 B57 并行。独立迁移新增 `learning_course_comments`，以课程及作者限制一条待审或公开记录，补公开、审核和本人索引。扩展内容登记、举报目标和原因范围，接入 `modules/resourceplaza/authorization.go`、`modules/privacy/cleanup.go` 的授权与清理 | 同名课程隔离、无任课仍可归属，非法状态与重复有效项入库失败。历史授课体验、案件和风格票不变。注销立即停止展示及治理，清除短评、举报、普通审计和回执关联，保留共享课程 |
+| B60 · P1　学生短评读写 | 接 B59。参照 `httpapi/learning_comments.go`、`modules/resourceplaza/comment_query.go` 和 `comment_write.go` 新增整课列表、发表与本人撤回。事务外检测，写入前复核会话、课程、词库和名额。同一读快照取可见数与列表 | T3、T8 覆盖空白、1、500、501 码点，禁言可撤回，未认证和封禁拒绝。两设备竞争仅一条生效，同键异文冲突。检测故障不公开，驳回重提另建记录。切教师不改变短评数，公开项无作者标识 |
+| B61 · P1　复核、举报与原因 | 接 B59，可与 B60 并行。在 `modules/resourceplaza/comment_governance.go`、`modules/safety/learning_comment_report.go`、`modules/dictionary/report_types.go` 旁增加独立队列、案件和专用原因。“全部对象”由服务端按权限合并短评与体验，统一筛选后计数分页。复核岗位、案件和短评版本，同事务处置、结案及留痕 | 审核岗与超管可复核，危机岗仅按权限处理举报，原因由超管维护。混合队列翻页无遗漏，错范围、停用、自报和重复举报不能另建案件。受理不减数，下架只移除一次。课程停用、撤回或注销后旧决定不能发布。旧客户端不混入新范围 |
+| B62 · P1　五类本人历史 | 接 B59。由 `app` 组合心愿、暖评、攻略及两类学习评论的本人查询，在 `httpapi` 增加 `GET /me/comment-history`。同一快照分源授权，按首次提交时间、来源序号、ID 倒序归并。签名游标绑定主体、会话代次、筛选、参与来源及实际输出末项 | T4 的八条记录含同秒发言，按 3、3、2 翻页。改稿不重复，回复、作者补充、攻略待审和历次重提可区分。单源失败其余可翻页，恢复从首屏重读。失权不返正文和失效引用，切号拒绝原游标，动作回原业务再鉴权 |
+| B63 · P2　活动投稿分组 | 接 B56。在 `modules/collectionevent/submissions.go`、`httpapi/collection_events.go` 增加本人活动组及组内稿件查询。先按活动 ID 聚合再分页，各组返回本人稿件数、最近一稿受理时的活动名、受理时间和最新处理状态。无历史期次时用受理时间等区分。两层游标分别限定本人、首屏截止时间和适用活动 | T9 同名活动各有两稿、一稿，组内每页一稿不串组。活动改名、结束、下线和更正处理结果后，原稿、回执与当前进度一致。保留旧列表和详情，跨账号拒绝，二维码访问不生成投稿 |
+| B64 · P2　课程名称、警告关怀和回复 | 接 B56。更新 `modules/resourceplaza/import_plan.go` 的运营提示。复核 `httpapi/safety.go`、`httpapi/care.go`、`app/care.go`、`app/catalog.go` 和 `modules/whisper/policy.go`。依据当前发布版本、归并前配置及读取结果区分未配置、已配置无有效项和加载失败，保留旧目录响应。回归 `httpapi/comment_location.go` 的定位和单楼读取 | T2、T6 和 B1 覆盖四类补充申请与旧记录，警告第 29 秒拒绝、满 30 秒可确认，封禁本人可申诉，私有卡片与公共目录互不阻断。心愿、暖评、攻略零回复返回合法空页，待审不计，跨页按整楼可见数计 |
+| B65 · P1　后端综合验收 | 汇合 B58、B60–B64。以真实 API、审核和清理进程串联投稿、五类发言、复核、举报和注销。核对新旧包、撤权、重启、断网、重复命令及并发注销。向两端提供实际版本、响应样例和未验边界 | 下列检查及联合数据核对通过。前述新增记录在注销后不可访问且无普通残留。真实供应商、对象版本、独立恢复及设备验收分别记录证据，未覆盖项保持待验 |
+
+**迁移和兼容。** 规划基线末版 0065。`internal/migration/sql` 新增 0066 账号对象清单、0067 短评与分组索引、0068 清单约束、0069 直传预约及恢复轮次。同步实体、中文表列注释、`models.go`、`versions_test.go`、应用权限和受限角色测试。验证空库与存量升级，不改旧校验和。B58、B59 分别覆盖已有清理和新增短评清理，B65 合验。新任务启用前须停用不兼容的旧清理进程，回退保留任务、清单与屏障。
+
+**回归命令。** 在后端根目录按包运行 `make check-fast PACKAGES=./internal/modules/privacy/...` 等检查。新增集成用例登记至 `scripts/integration.py` 的 `SUITES`，以 `make integration INTEGRATION_SUITE=learning_privacy` 等专项核对命中用例。交付前运行 `make fmt`、`make check`、`make build`、`make integration`。集成使用临时 PostgreSQL 和 Redis。联调仅用专用样例，恢复演练用隔离副本，不对现有账号执行注销。
+
 ## 管理端优化
 
 B49–B54 已实现，B55 本地集成通过。部署前按实际角色映射核对 `internal/testconfig/sql/restricted_roles.sql` 最后两段授权，复核目标环境迁移及 API、投递进程的兼容顺序。以下保留任务依据。

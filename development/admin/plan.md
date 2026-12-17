@@ -2,6 +2,34 @@
 
 配套 API 就绪后，用正式运营岗下载模板，核对分类下拉和现有目录，并用实际工作簿验证草稿、上架和原提交核实。[资料批量上架](README.md#excel-资料批量上架)
 
+## 体验优化
+
+课程编辑器常规回归保留慢响应切换、输入法组字、明确弃稿和失败后重试，核对保存时使用的记录标识及版本。复测评论治理时同时覆盖锚点后退、岗位撤销和冲突后同案重读。
+
+[本地实现与实测](README.md#体验优化) · [契约和样例](../../contracts/experience-optimization.v1.md)
+
+P1 在目标环境复核审核、危机与超级管理员的菜单、直达链接及撤岗行为，先配置专用举报原因。P2 用实体触屏、原生 200% 缩放和旧浏览器复核选择菜单、焦点和长窗口。以下保留开发任务和关闭标准。
+
+2026-12-17 · [三端开发与验收顺序](../../design/experience-optimization-2026-12-17/delivery.md) · [交互规范](../../design/experience-optimization-2026-12-17/README.md#管理端操作) · [管理端原型](../../design/experience-optimization-2026-12-17/admin.html) · [服务端设计](../../design/experience-optimization-2026-12-17/service.md) · [需求与验收样例](../../reviews/experience-optimization-requirements-2026-12-17.md) · [缺陷分析](../../reviews/experience-optimization-defects-2026-12-17.md)
+
+规划基线为 `develop@2cc16383ea69a1294fafa127bfe304a7a272b992`。源码位置相对 `liyuanci-admin-vue/src`，命令从管理端工程根目录执行。A56 先固定现状，再并行推进交互和业务。涉及接口的页面先接 B56 合成样例，按表中依赖核对真实响应。原型的模拟开关、岗位和示例回执不进入应用。
+
+| 任务 | 依赖与改动位置 | 可验证的关闭条件 |
+| --- | --- | --- |
+| A56 · P2　复现与界面基线 | 按 D6 在真实组件复现关闭图标偏移和鼠标外圈。用 `scripts/browser-session.js` 固定场景，在 `assets/styles` 定义独立的浅灰白、深墨、青绿配色及深色对应值。范围含本轮工作页、导航与共用确认层、焦点和选择控件 | 在 1280 × 720 记录改前尺寸、焦点和选值。改后对照原型检查两种外观及系统跟随，浮层也使用新配色，排除旧紫色主题覆盖。未涉及的页面仅回归共用控件，不重排业务区 |
+| A57 · P2　未保存的修改 | 接 A56。在 `confirmDiscardChanges`、`DiscardChangesContent` 和 `WordlistsView` 共用确认层，衔接 `useUnsavedChanges`、`WorkspaceDrawer`。对切页、换记录、关抽屉和词库内部切换分别比较原值，只暂存一个目标动作 | 无差异不弹窗。长对象名可读，透明关闭按钮内图标居中。默认回车继续编辑，Tab 不出层。关闭、Esc 或遮罩不丢稿，取消后保留焦点、选区和位置。放弃只执行一次原动作。保存中和结果未知不能绕过核实，浏览器关闭保护保留 |
+| A58 · P2　鼠标与键盘焦点 | 接 A56。在 `App.vue` 与 `assets/styles/` 下的 `main.css`、`experience.css` 统一页面与浮层的输入方式判断，卸载时解除监听。分别测按钮、链接、文本框、选择框、关闭按钮和滚动区 | 悬停、点击、输入和移出无额外外圈。保留光标、边界、错误、选中及禁用反馈。切回 Tab、Shift+Tab 或方向键可见 2 像素焦点线和 2 像素间距，布局不跳动，窗口聚焦仍复核权限 |
+| A59 · P2　下拉框与全量核对 | 接 A56、A58。按当前 32 个 Vue 文件、76 处原生选择声明逐项登记筛选、表单、分页及弹窗场景。先验证 `PageSizeSelect`、`LearningCreditSelect`，再展开到其余调用。核对标签、展开状态、当前项和禁用语义 | 长项可读，底部向上展开，滚动和缩放不裁切。键盘首尾、跳过禁用、鼠标和触摸均可选，Esc 只关选项。全部、空值、清空、加载失败各自可辨。已选项停用不替换，分页和筛选只刷新一次，其他学分校验正整数 |
+| A60 · P2　课程信息更名 | 接 A56，与 B64 对齐导入提示。核对 `router/navigation.ts`、`router/index.ts`、`LearningApplications` 的菜单、面包屑、标题、辅助名称和未确认反馈 | 学习平台分组保留，统一显示“课程信息补充审核”。四类申请可筛选和对照。用旧地址查历史记录，驳回后学生可查原因并重提，核准才更新正式值 |
+| A61 · P1　课程短评复核 | 接 A56、B56、B61。在“学习平台”提供课程评论复核入口，在举报列表接入对应分类。扩展 `WorkspaceTabs`、`CommentGovernanceView`、`LearningCommentQueue` 和 `services/learning-comments.ts`。复核及举报的“全部对象”使用服务端授权后合并的分页结果，禁止客户端拼页。详情、决定和待核实请求按来源、对象及版本隔离 | 审核运营和超管能核对课程、正文、状态、版本及历史。短评无需老师，旧 `source=learning-comments` 仍定位授课体验，核对 `router/navigation.ts` 原课程列表返回路径。跨页同秒记录不重不漏。驳回必填原因。切换来源和撤回后旧响应不回填，冲突重读，结果未知只核实原决定 |
+| A62 · P1　举报与原因字典 | 接 A61、B61。举报队列分开核对案件与评论版本。超管在 `system/ReportTypesView` 经 `services/report-types.ts` 携带 `include_course=true` 读取新范围，新增原因指定对象，已存原因不跨范围修改 | 审核运营、危机岗、超管按权处理。通用、短评和授课体验原因不混用，停用后历史案件仍可查。受理或维持公开不减数，下架必填原因，结案后学生端短评数更新，体验数和风格票不变 |
+| A63 · P1　注销回执兼容 | 接 A56、B56、B58。在 `services/privacy.ts`、`useDeletionReceipts` 和 `DeletionReceiptsView` 联合读取状态与 `Deletion-Completion-Scope`。用户管理保留超管查询入口，危机证据任务独立 | 仅凭本人主动提供的完整回执匿名查询，换值、失权和离页清旧结果。处理中不报完成，历史或缺失范围只说明数据库与日志。仅线上核验完成才说明应删文件已清，明确证据和备份例外 |
+| A64 · P1　管理端联验 | 汇合 A57–A63。按 T1、T2、T3、T7、T8 复查注销、申请、同课两位教师、交互和撤回冲突。对照授权与拒绝岗位，叠加自动刷新、乱序和会话切换 | 实测浅深色、窄窗、200% 缩放与键鼠触摸。分别记录用例、环境、观察结果和遗留项，合成响应、真实接口和跨端结果分开。未实际核验的外部清理不列为完成 |
+
+**交叉检查。** 两个来源各准备多页数据，并在分页交界放入课程名、正文及提交时间均相同的评论。分别核对“全部对象”和单来源查询的总数及第二页首行。在授课体验复核时模拟响应丢失，再尝试切至同名课程短评，核实请求须仍指向原授课体验评论。另以危机岗进入举报列表，确认能处置授权案件，无法借旧地址进入评论复核、原因维护或注销回执查询。
+
+先运行 `pnpm exec vitest run confirmDiscardChanges WorkspaceDrawer WordlistsView LearningCommentQueue learning-applications ReportTypesView privacy`，为新增分支补相邻用例。按组执行 `pnpm format`、`pnpm check`、`pnpm build`。本机 Chrome 与 Playwright 就绪后运行 `pnpm dev --host 127.0.0.1 --port 5173 --strictPort`，另启终端执行 `pnpm test:browser:learning-applications`、`pnpm test:browser:dictionaries`、`pnpm test:browser:users` 和 `node scripts/moderation-browser.spec.js`。补齐 A57–A59 的实际交互断言，按下方 A55 回归其余共用控件调用页。
+
 ## 管理端优化
 
 A43–A54 已实现。A55 已通过本地检查及浏览器合成回归，余下联合验收见[缺口](defects.md#管理端优化)。以下保留分工和验收依据。

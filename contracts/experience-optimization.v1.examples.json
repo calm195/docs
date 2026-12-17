@@ -1,0 +1,240 @@
+{
+  "note": "合成数据。回执和游标仅表示字段形状，不可用于真实服务。",
+  "deletion": {
+    "request": {
+      "confirmation": "delete_account",
+      "expected_version": 1
+    },
+    "accepted": {
+      "http": 202,
+      "headers": {
+        "Deletion-Completion-Scope": "online"
+      },
+      "data": {
+        "status": "processing",
+        "deletion_receipt": "example.receipt"
+      }
+    },
+    "unknown": {
+      "http": 401,
+      "action": "clear_session_no_cross_account_replay"
+    },
+    "processing": {
+      "status": "processing"
+    },
+    "completed": {
+      "http": 200,
+      "headers": {
+        "Deletion-Completion-Scope": "online"
+      },
+      "data": {
+        "status": "completed"
+      }
+    },
+    "old": {
+      "http": 200,
+      "headers": {
+        "Deletion-Completion-Scope": "database"
+      },
+      "data": {
+        "status": "completed"
+      }
+    }
+  },
+  "comments": {
+    "course_id": "00000000-0000-4000-8000-000000000001",
+    "submit": {
+      "body": "实验课安排很有帮助"
+    },
+    "receipt": {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "version": 1,
+      "status": "pending",
+      "body": "实验课安排很有帮助",
+      "reason": ""
+    },
+    "first": {
+      "items": [],
+      "total": 0,
+      "next_cursor": null,
+      "my_comment": {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "version": 1,
+        "status": "pending",
+        "body": "实验课安排很有帮助",
+        "reason": ""
+      },
+      "can_publish": false,
+      "can_withdraw": true
+    },
+    "approve": {
+      "expected_version": 1,
+      "decision": "approved"
+    },
+    "published": {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "body": "实验课安排很有帮助",
+      "published_at": "2026-12-17T01:00:00Z",
+      "is_mine": false,
+      "can_report": true
+    },
+    "report": {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "target_kind": "learning_course_comment",
+      "reason_scope": "learning_course_comment",
+      "type_code": "course_abuse",
+      "description": "请复核"
+    },
+    "offline": {
+      "expected_version": 1,
+      "content_version": 2,
+      "decision": "offline",
+      "reason": "不符合社区规则"
+    },
+    "resubmit": {
+      "previous_comment_id": "00000000-0000-4000-8000-000000000012",
+      "body": "本学期有四次实验"
+    },
+    "withdraw": {
+      "expected_version": 1
+    }
+  },
+  "operations": {
+    "new_type": {
+      "scope": "learning_course_comment",
+      "label": "人身攻击",
+      "sort_order": 7,
+      "published": true,
+      "expected_version": 3
+    },
+    "mixed": {
+      "page": 1,
+      "page_size": 20,
+      "total": 2,
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "version": 1,
+          "status": "pending",
+          "body": "实验课安排很有帮助",
+          "reason": "",
+          "offering_id": "00000000-0000-4000-8000-000000000002",
+          "course_name": "工程导论",
+          "teacher_name": "陈老师",
+          "college_name": "工程学院",
+          "created_at": "2026-12-17T01:00:00Z",
+          "published_at": null,
+          "audit": []
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "version": 1,
+          "status": "pending",
+          "body": "实验课安排很有帮助",
+          "reason": "",
+          "course_id": "00000000-0000-4000-8000-000000000001",
+          "course_name": "工程导论",
+          "created_at": "2026-12-17T01:00:00Z",
+          "published_at": null,
+          "audit": []
+        }
+      ]
+    }
+  },
+  "history": {
+    "first": {
+      "sources": {
+        "wish": "ok",
+        "whisper": "ok",
+        "guide": "ok",
+        "course": "ok",
+        "offering": "ok"
+      },
+      "items": [
+        {
+          "source": "course",
+          "kind": "comment",
+          "submitted_at": "2026-12-17T01:00:00Z",
+          "id": "00000000-0000-4000-8000-000000000010",
+          "version": 1,
+          "status": "pending",
+          "body": "实验课安排很有帮助",
+          "reason": "",
+          "target": {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "title": "工程导论"
+          },
+          "allowed_actions": [
+            "withdraw"
+          ]
+        }
+      ],
+      "next_cursor": "example.cursor"
+    },
+    "hidden": {
+      "source": "course",
+      "kind": "comment",
+      "submitted_at": "2026-12-17T01:00:00Z",
+      "id": "00000000-0000-4000-8000-000000000010",
+      "version": 3,
+      "status": "removed",
+      "body": "",
+      "reason": "不符合社区规则",
+      "target": null,
+      "allowed_actions": []
+    },
+    "partial": {
+      "sources": {
+        "wish": "ok",
+        "whisper": "unavailable",
+        "guide": "ok",
+        "course": "forbidden",
+        "offering": "forbidden"
+      },
+      "items": [],
+      "next_cursor": null
+    },
+    "empty": {
+      "sources": {
+        "course": "ok"
+      },
+      "items": [],
+      "next_cursor": null
+    },
+    "failure": {
+      "http": 503,
+      "error_code": "DEPENDENCY_UNAVAILABLE"
+    }
+  },
+  "submissions": {
+    "items": [
+      {
+        "event_id": "00000000-0000-4000-8000-000000000021",
+        "event_title_at_accept": "读书笔记",
+        "accepted_at": "2026-12-17T01:00:00Z",
+        "status": "pending",
+        "count": 2,
+        "group_token": "example.group.1"
+      },
+      {
+        "event_id": "00000000-0000-4000-8000-000000000022",
+        "event_title_at_accept": "读书笔记",
+        "accepted_at": "2026-12-16T01:00:00Z",
+        "status": "pending",
+        "count": 1,
+        "group_token": "example.group.2"
+      }
+    ]
+  },
+  "help": {
+    "unconfigured": {
+      "Help-Directory-State": "unconfigured"
+    },
+    "empty": {
+      "Help-Directory-State": "empty"
+    },
+    "failed": {
+      "Help-Directory-State": "unavailable"
+    }
+  }
+}
