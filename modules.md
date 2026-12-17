@@ -20,6 +20,8 @@
 
 增量协议：[图片展示](contracts/image-display.v1.md)、[内容治理查询](contracts/moderation-query.v1.md)、[特质驳回移除 v5](contracts/matchmaking.v5.md)。
 
+两端 COS 上传、服务器中转及原键核实见[媒体直传增量契约](contracts/media-upload.v1.md)。
+
 本轮设计：[心愿与内容互动改进v1](design/content-interactions-v1.md)，覆盖心愿发布与图片、解除活跃数量限制、匿名展示、评论楼中楼、收藏/浏览统计、未读角标及词库体验；增量协议见[内容互动v1](contracts/content-interactions.v1.md)，本地实现与验证边界见三端现状。
 
 当前两端视觉与交互依据：[原型 v2 与开发参考](design/prototypes-v2/README.md)、[小程序路由映射](design/prototypes-v2/routes-mini.json)、[管理端路由映射](design/prototypes-v2/routes-admin.json)，实施顺序见[跨端计划](plans/README.md)。已有实现与字段追溯继续使用[页面与组件设计](design/client-experience-v1.md)、[全路由结构设计](design/client-page-families-v1.md)、[小程序全路由清单](design/client-pages-miniprogram-v1.md)、[管理端全路由清单](design/client-pages-admin-v1.md)、[样板接口边界](design/client-sample-api-v1.md)和[管理内容统计](contracts/admin-content-stats.v1.md)。原型合成数据不变更下列业务协议。
