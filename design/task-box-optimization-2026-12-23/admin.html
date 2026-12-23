@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>任务盒 · 鲤源池管理端</title>
+    <link rel="icon" href="assets/brand-koi.png" />
+    <link rel="stylesheet" href="admin.css" />
+    <script defer src="admin.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="index.html"
+        ><img alt="" width="42" height="42" src="assets/brand-koi.png" /><span
+          >鲤源池<small>管理端</small></span
+        ></a
+      >
+      <nav id="nav" aria-label="任务盒菜单"></nav>
+      <div class="aside-end">
+        <a href="index.html">查看小程序 <b>↗</b></a
+        ><small>离线原型 · 仅使用演示数据</small>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header>
+        <div class="crumb"><span>任务盒</span><span> / </span><strong id="current"></strong></div>
+        <div class="row">
+          <button id="scene" data-act="scene">演示场景</button>
+          <label class="role"
+            ><span class="avatar">鲤</span
+            ><select id="role" aria-label="演示岗位">
+              <option value="both">历史与审核岗</option>
+              <option value="history">仅历史岗</option>
+              <option value="review">仅审核岗</option>
+              <option value="config">仅配置岗</option>
+              <option value="super">超级管理员</option>
+              <option value="none">已撤岗</option>
+            </select></label
+          >
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <template id="kind-template">
+      <div class="kind-page">
+        <div class="panel kind-event">
+          <div class="spread">
+            <div class="row">
+              <h2 id="kind-name"></h2>
+              <span id="kind-phase"></span>
+            </div>
+            <a href="#events">返回活动列表 ›</a>
+          </div>
+          <dl id="kind-meta"></dl>
+        </div>
+        <div class="kind-columns">
+          <section class="panel kind-editor">
+            <div class="spread">
+              <h2>投递任务类别 <span id="kind-count"></span></h2>
+              <button data-act="useTemplate" id="kind-use">套用新年模板</button>
+            </div>
+            <small id="kind-help">设置 1–50 个类别，每项 1–40 字。可直接改名、调整顺序。</small>
+            <div id="kind-list"></div>
+            <button data-act="addKind" id="kind-add">＋ 添加类别</button>
+            <p role="status" id="kind-status"></p>
+            <div class="foot" id="kind-actions">
+              <button data-act="undoKinds">撤销修改</button>
+              <button data-act="saveKinds" class="primary">保存类别</button>
+            </div>
+          </section>
+          <section class="panel kind-demo">
+            <div class="spread">
+              <h2>小程序预览</h2>
+              <small>投递时单选</small>
+            </div>
+            <div class="kind-card">
+              <img src="assets/box.svg" width="64" height="64" alt="" />
+              <h3>想给 TA 什么任务？</h3>
+              <small>选择一个任务类别</small>
+              <div id="kind-preview"></div>
+            </div>
+            <small>按完整类别名配色，其他名称统一用灰青色。</small>
+            <div class="note">
+              <b>所有活动统一规则</b>
+              <p>每人每期同时只能有一个任务盒。每人向同一盒投递的有效任务与待审任务合计最多 2 条。</p>
+              <small>活动配置不可修改此规则。</small>
+            </div>
+          </section>
+        </div>
+      </div>
+    </template>
+    <dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <dialog id="zoom" aria-label="图片预览"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

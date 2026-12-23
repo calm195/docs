@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>任务盒 · 小程序交互原型</title>
+    <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script defer src="model.js"></script>
+    <script defer src="mini.js"></script>
+  </head>
+  <body class="studio">
+    <header class="studio-header">
+      <div class="brand">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="" />鲤愿池
+        <span>交互原型</span>
+      </div>
+      <nav aria-label="切换端">
+        <a href="index.html" aria-current="page">小程序</a><a href="admin.html">管理端</a>
+      </nav>
+    </header>
+    <main class="studio-grid">
+      <aside class="scenario">
+        <h1>小程序</h1>
+        <nav class="page-links" aria-label="原型页面">
+          <a href="#home">首页任务盒</a>
+          <a href="#list">本期心愿</a>
+          <a href="#detail/walk">任务盒心愿详情</a>
+          <a href="#detail/book">普通心愿详情</a>
+        </nav>
+        <fieldset>
+          <legend>预览设置</legend>
+          <label
+            >活动状态<select id="scene">
+              <option value="collecting">收集中 · 距开启 3 天</option>
+              <option value="short">收集中 · 短说明</option>
+              <option value="last">收集中 · 剩余 2 小时</option>
+              <option value="open">已开盒 · 入口开启</option>
+              <option value="paused">提前停收</option>
+              <option value="empty">收集中 · 本期暂无心愿</option>
+            </select></label
+          >
+          <label
+            >查看身份<select id="identity">
+              <option value="reader">其他同学</option>
+              <option value="owner">愿主</option>
+              <option value="guest">游客</option>
+              <option value="applying">普通心愿 · 已申请</option>
+              <option value="ineligible">普通心愿 · 发布者待认证</option>
+            </select></label
+          >
+        </fieldset>
+      </aside>
+      <section class="phone" aria-label="小程序预览">
+        <div class="statusbar" aria-hidden="true"><b>9:41</b><span>●●●　▰</span></div>
+        <header class="phone-nav">
+          <button id="back" type="button" aria-label="返回">‹</button><strong id="page-title"></strong
+          ><span class="capsule" aria-hidden="true">•••　◉</span>
+        </header>
+        <div id="screen" class="screen" tabindex="-1"></div>
+        <div class="phone-base" aria-hidden="true"></div>
+        <div id="mini-notice" role="status" hidden></div>
+      </section>
+    </main>
+    <dialog id="sheet" class="mini-sheet" aria-labelledby="sheet-title"></dialog>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>任务盒 · 管理端交互原型</title>
+    <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script defer src="model.js"></script>
+    <script defer src="admin.js"></script>
+  </head>
+  <body class="admin">
+    <header class="admin-header">
+      <button
+        class="menu-toggle"
+        id="menu"
+        aria-label="任务盒菜单"
+        aria-controls="rail"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <div class="brand">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="" />鲤源池
+        <span>管理端</span>
+      </div>
+      <div class="header-actions">
+        <a href="index.html">小程序原型 ↗</a><button id="login-demo">模拟登录成功</button>
+      </div>
+    </header>
+    <aside id="rail" class="rail">
+      <div class="rail-title"><img src="../prototypes-v2/assets/icons/gift.svg" alt="" />任务盒</div>
+      <nav id="routes" aria-label="任务盒导航"></nav>
+      <fieldset>
+        <legend>预览设置</legend>
+        <label
+          >演示岗位<select id="role">
+            <option value="all">全部演示权限</option>
+            <option value="config">仅活动配置</option>
+            <option value="history">仅历史查阅</option>
+            <option value="review">仅内容审核</option>
+            <option value="none">无任务盒权限</option>
+          </select></label
+        >
+        <label id="reply-setting"
+          >下一次开关响应<select id="reply">
+            <option value="ok">正常</option>
+            <option value="conflict">版本冲突</option>
+            <option value="lost">回包丢失</option>
+          </select></label
+        >
+      </fieldset>
+    </aside>
+    <main class="admin-main" id="workspace" tabindex="-1"></main>
+    <dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+    <div id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-text"></span><button aria-label="关闭提示" type="button">×</button>
+    </div>
+  </body>
+</html>

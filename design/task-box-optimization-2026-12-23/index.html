@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>鲤愿池 · 小程序交互原型</title>
+    <link rel="icon" href="assets/brand-koi.png" />
+    <link rel="stylesheet" href="mini.css" />
+    <link rel="stylesheet" href="identity.css" />
+    <script defer src="identity.js"></script>
+    <link rel="stylesheet" href="newyear.css" />
+    <script defer src="newyear.js"></script>
+    <script defer src="mini.js"></script>
+  </head>
+  <body>
+    <header class="studio">
+      <div class="brand">
+        <img src="assets/brand-koi.png" width="32" height="32" alt="" />鲤愿池<span>交互原型</span>
+      </div>
+      <nav aria-label="预览端">
+        <a href="index.html" aria-current="page">小程序</a><a href="admin.html#linked">管理端</a>
+      </nav>
+      <button id="toggle" aria-expanded="false" aria-controls="rail setup">切换场景</button>
+    </header>
+    <main>
+      <aside id="rail" class="rail" aria-label="预览场景"></aside>
+      <div class="phone">
+        <div class="status" aria-hidden="true"><span>9:41</span><span id="signals"></span></div>
+        <div class="navbar">
+          <button id="back" aria-label="返回"></button><strong id="title"></strong>
+          <span class="capsule" aria-hidden="true"><span>•••</span><i></i></span>
+        </div>
+        <div class="screen">
+          <div id="page" tabindex="-1"></div>
+          <div id="overlay" hidden></div>
+          <div id="notice" role="status" hidden></div>
+        </div>
+        <div class="handle" aria-hidden="true"></div>
+      </div>
+      <aside id="setup" class="setup" aria-label="模拟条件"></aside>
+    </main>
+  </body>
+</html>

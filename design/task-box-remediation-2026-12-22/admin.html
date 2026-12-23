@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鲤愿池 · 审核管理</title>
+    <link rel="stylesheet" href="prototype.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script defer src="admin.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="logo">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="" />鲤愿池
+      </div>
+      <span>管理端 · 交互原型</span>
+      <nav><a href="index.html">小程序</a><a aria-current="page" href="admin.html">管理端</a></nav>
+    </header>
+    <div class="layout">
+      <aside>
+        <div class="group"><img src="../prototypes-v2/assets/icons/gift.svg" alt="" />任务盒</div>
+        <span>活动列表</span><span>操作历史</span><span>关联心愿盒</span
+        ><button id="box">任务盒审核</button>
+        <div class="group">
+          <img src="../prototypes-v2/assets/icons/heart.svg" alt="" />心愿管理
+        </div>
+        <span>心愿列表</span><span>还愿故事</span><button id="normal">审核管理</button>
+        <div class="demo">
+          <div class="legend"><i></i> 演示环境</div>
+          使用虚构案例。所有决定仅在本页生效。
+        </div>
+      </aside>
+      <main>
+        <div class="meta" id="crumb"></div>
+        <div class="intro">
+          <div>
+            <h1 id="heading"></h1>
+            <p id="summary"></p>
+          </div>
+          <span class="legend"><i></i> 自动更新已开启</span>
+        </div>
+        <div id="toast" role="status"></div>
+        <nav id="types" aria-label="审核对象"></nav>
+        <div id="panels">
+          <section id="queue"></section>
+          <section id="detail"></section>
+        </div>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="decision-title"></dialog>
+  </body>
+</html>

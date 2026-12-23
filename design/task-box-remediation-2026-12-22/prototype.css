@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #162941;
+  --sub: #667586;
+  --teal: #116553;
+  --line: #e1e6e5;
+  --green: #e1f4ec;
+  --warm: #faf9f4;
+  --red: #fc513f;
+  --bg: #f4f6f5;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+h2 {
+  font-size: 18px;
+}
+h3 {
+  font-size: 16px;
+}
+p,
+small {
+  color: var(--sub);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+button,
+a {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+}
+button {
+  font-weight: 550;
+}
+button:hover:not(:disabled),
+a:hover {
+  filter: brightness(0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button,
+textarea,
+input,
+select {
+  outline-color: #198776;
+}
+select,
+input,
+textarea {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+}
+textarea {
+  resize: vertical;
+}
+img {
+  object-fit: contain;
+}
+a {
+  color: var(--teal);
+}
+.top,
+.logo,
+.row,
+.intro,
+.cap,
+.legend,
+.actions,
+.meta,
+.spread {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spread,
+.intro,
+.cap {
+  justify-content: space-between;
+}
+.top {
+  height: 66px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 max(calc(50% - 594px), 24px);
+  background: white;
+  gap: 18px;
+}
+.logo {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  gap: 8px;
+}
+.logo img {
+  width: 33px;
+  height: 33px;
+}
+.top > span {
+  font-size: 13px;
+  color: var(--sub);
+  padding-left: 17px;
+  border-left: 1px solid #d9e0de;
+}
+.top nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  background: #f0f3f3;
+  padding: 4px;
+  border-radius: 11px;
+}
+.top nav a {
+  border-radius: 8px;
+  padding: 5px 21px;
+  color: #5a6a75;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.top nav a[aria-current] {
+  color: var(--teal);
+  background: white;
+  box-shadow: 0 1px 4px #18322318;
+}
+.legend {
+  color: #537267;
+  font-size: 13px;
+  gap: 7px;
+}
+.legend i {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  background: #269876;
+  border-radius: 50%;
+}
+.meta {
+  font-size: 12px;
+  color: var(--sub);
+  gap: 6px;
+}
+.tag {
+  display: inline-block;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 3px 9px;
+  background: var(--green);
+  white-space: nowrap;
+}
+.warm {
+  color: #98540d;
+  background: #fff0d7;
+}
+.muted {
+  background: #eff2f5;
+  color: #627282;
+}
+.alert {
+  color: #a63728;
+  background: #ffebe7;
+}
+.solid,
+.plain,
+.danger {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--teal);
+  color: white;
+  font-size: 14px;
+  padding: 9px 17px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.plain {
+  background: white;
+  border: 1px solid #d6dfde;
+  color: var(--teal);
+}
+.danger {
+  background: #b7382b;
+}
+.link {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+}
+dialog {
+  border: 1px solid var(--line);
+  width: min(440px, 93vw);
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: 0 24px 64px #172b3b25;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #12283c4d;
+}
+dialog p,
+dialog label {
+  display: block;
+  margin: 13px 0;
+}
+dialog input,
+dialog textarea {
+  width: 100%;
+  margin-top: 6px;
+}
+dialog .actions {
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+@media (max-width: 640px) {
+  .top {
+    height: 56px;
+    padding: 0 13px;
+  }
+  .top > span {
+    display: none;
+  }
+  .top nav a {
+    padding: 4px 11px;
+  }
+  .logo {
+    font-size: 17px;
+    gap: 3px;
+  }
+  .logo img {
+    width: 29px;
+  }
+  .legend {
+    font-size: 12px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+}

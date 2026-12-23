@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>任务盒活动 · 鲤源池管理端</title>
+    <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png" />
+    <link rel="stylesheet" href="admin.css" />
+    <script defer src="model.js"></script>
+    <script defer src="admin.js"></script>
+  </head>
+  <body>
+    <button hidden id="veil" data-act="hide-menu" aria-label="收起菜单"></button>
+    <aside id="rail">
+      <div class="brand">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" width="39" height="39" alt="" />
+        <strong>鲤源池</strong><span>管理端</span>
+      </div>
+      <nav aria-label="管理菜单"></nav>
+      <div id="clock"></div>
+    </aside>
+    <div id="workspace">
+      <header>
+        <button
+          class="round"
+          id="menu"
+          data-act="menu"
+          aria-label="切换导航"
+          aria-controls="rail"
+          data-icon="menu"
+        ></button>
+        <div id="crumb"></div>
+        <div class="tools">
+          <a href="index.html" class="tool teal" aria-label="小程序原型" title="小程序原型" data-icon="phone"
+            ><span>小程序原型</span></a
+          >
+          <button class="tool" data-act="reset" aria-label="重置演示" title="重置演示" data-icon="reset">
+            <span>重置演示</span>
+          </button>
+          <label class="identity">
+            <img src="../comment-experience-2026-12-15/avatars/me.svg" alt="" width="32" height="32" />
+            <select id="role" aria-label="切换演示岗位">
+              <option value="ops">活动运营</option>
+              <option value="reader">历史查阅员</option>
+              <option value="review">内容审核员</option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <main id="main"></main>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <dialog id="question" aria-labelledby="question-title"></dialog>
+    <dialog id="photo" aria-label="查看原图"></dialog>
+    <div id="notice" hidden role="status"></div>
+  </body>
+</html>

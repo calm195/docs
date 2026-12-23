@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鲤愿池 · 心愿发布与任务盒</title>
+    <link rel="stylesheet" href="prototype.css" />
+    <link rel="stylesheet" href="mini.css" />
+    <script defer src="mini.js"></script>
+  </head>
+  <body class="mini">
+    <header class="top">
+      <div class="logo">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" alt="" />鲤愿池
+      </div>
+      <span>交互原型</span>
+      <nav><a aria-current="page" href="index.html">小程序</a><a href="admin.html">管理端</a></nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>心愿发布与任务盒</h1>
+          <p>点击「发起任务盒」或「许个心愿」，右侧展示对应的编辑页。</p>
+        </div>
+        <div class="legend"><i></i> 模拟数据</div>
+      </div>
+      <div class="board">
+        <section>
+          <div class="cap">
+            <strong><b>01</b> 任务盒列表</strong
+            ><select id="scene" aria-label="列表场景">
+              <option value="empty">空列表</option>
+              <option value="list">有投稿</option>
+              <option value="past">已开盒 · 往期</option>
+              <option value="offline">读取中断</option>
+            </select>
+          </div>
+          <article class="phone" id="box"></article>
+        </section>
+        <section>
+          <div class="cap">
+            <strong><b>02</b> 心愿池</strong
+            ><select id="network" aria-label="广场场景">
+              <option value="ready">正常浏览</option>
+              <option value="loading">首屏加载中</option>
+              <option value="fail">网络中断</option>
+              <option value="empty">暂无心愿</option>
+            </select>
+          </div>
+          <article class="phone" id="pond"></article>
+        </section>
+        <section>
+          <div class="cap">
+            <strong><b>03</b> <span id="pageName">许个心愿</span></strong
+            ><select id="outcome" aria-label="提交场景">
+              <option value="ok">正常提交</option>
+              <option value="missing">旧版回执缺期次</option>
+              <option value="wrong">回执期次不符</option>
+              <option value="closed">送审前停收</option>
+              <option value="lost">送审响应丢失</option>
+            </select>
+          </div>
+          <article class="phone" id="editor"></article>
+        </section>
+      </div>
+      <div id="trace" aria-live="polite">
+        从心愿池「许个心愿」进入普通心愿编辑页。任务盒只能从当期列表发起。
+      </div>
+    </main>
+    <dialog id="dialog"></dialog>
+  </body>
+</html>
