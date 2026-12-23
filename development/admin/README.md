@@ -1,5 +1,21 @@
 # 管理端现状
 
+## 分享配置
+
+2026-12-23 · 已更新体验管理端，173 个管理端文件和 4 个后端程序的 SHA-256 校验通过。回环入口、index-DrhWaEnj.js 与 ShareConfigView-f98QoLKZ.js 均与部署制品一致。回环管理接口未登录返回 401，公网体验路径下的管理接口返回 404。未修改线上分享配置，未在体验环境登录发布。
+
+2026-12-23 · 分享功能源码 `develop@f386b2be7a259eec906aac8223fbf71107850882`。[确认稿与样例](../../design/share-experience-2026-12-23/admin.md) · [分享配置入口](../../../liyuanci-admin-vue/src/views/community/ShareConfigView.vue) · [接口适配](../../../liyuanci-admin-vue/src/services/share-config.ts)
+
+「活动管理 → 分享配置」支持品牌介绍、主图、栏目排序和显隐、原生标题与封面、六类海报开关、普通心愿与还愿公开摘录。后台用固定内容样例校对图片，码位标明「示意」。全部分享取消学生认证限制，配置或回滚都不能恢复该限制或改写会话、审核与可见性规则。账号页可分配分享配置岗和历史查阅岗，超管独享发布与回滚。绑定私有素材需轮播权限，素材详情可查看分享引用。保存、发布、回滚都传双版本，过时草稿人工比对后重存，结果未知锁定原请求核实。
+
+已重新打开 [品牌页](../../design/share-experience-2026-12-23/admin.html#brand)、[原生分享](../../design/share-experience-2026-12-23/admin.html#native)、[分享海报](../../design/share-experience-2026-12-23/admin.html#poster) 和 [发布记录](../../design/share-experience-2026-12-23/admin.html#history)，先比对 Vue 品牌页样板，再接入完整业务。Chrome 打开实际路由 `/operations/share-config`，合成响应实点 50 个场景，其中 37 个按原型逐屏对照。1440 × 940 的表单、预览左上角分别为 (248, 246)、(956, 246)，保存和发布按钮分别为 (1200, 114)、(1297, 114)。修正素材库入口缩短弹窗的问题后，按工作台内容区对齐，197 项关键区域边界取整后最大差为 0 CSS px。六类原生封面与海报共 12 张 PNG 的 SHA-256 同确认稿一致。
+
+实页沿用既有导航、账号和主题工具，去除演示控件。320 和 390 宽度的正式顶栏高 95 px，比单行原型高 35 px，页面随之下移。选库进入正式素材选择器，撤权走统一拒绝页。原型截图、实页截图、尺寸、预览图指纹和差异见交付目录 `~/.codex/visualizations/2026/12/23/01a2a239-e69c-7c82-b6ba-663660915869/admin-app/` 下的 `index.html`、`measurements.json` 和 `png-compare.json`。
+
+Chrome 通过本机代理接入一次性 Go 服务及 PostgreSQL，实际登录后发布默认版 1，改文案和心愿摘录存草稿，发布第 2 版后故意丢弃响应。核实原键只返回同一版，读取历史后回滚第 1 版产生第 3 版。两次公开配置回读一致，临时服务和数据已清理。随后补充超时与历史素材失效提示，复跑合成浏览器和工程检查。管理端 `pnpm format`、`pnpm check`（1,373 项 Vitest、58 项规则测试）、`pnpm build`、`git diff --check` 通过。未部署。
+
+2026-12-23 · [三端交叉复测](../../design/share-experience-2026-12-23/acceptance.md#交叉审查与复测)。交叉审查修复发布结果未知时再确认失败造成页面锁定、历史列表沿用过期版本、主图超时、只读响应夹带草稿元数据与滚动条占位。最新版 1,379 项 Vitest、58 项规则测试和构建通过。Chrome 合成场景增至 54 个，见本机证据目录 `admin-review/index.html`。
+
 ## 任务盒体验版第二版
 
 2026-12-23 · 交付版本 `d02fe69af9666da248b38cbba4affa6fac80cdb4`。已接入分类模板、恢复冲突、关联历史与六类审核。1362 项 Vitest、58 项规则测试、构建及 Chrome 合成回归通过。本地真实登录核对两期配置、空态、审核计数、筛选和窄屏。 [联调与验收边界](../../design/task-box-optimization-2026-12-23/delivery.md)
