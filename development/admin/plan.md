@@ -14,7 +14,9 @@ P1 用两名运营人员交叉改稿并核对上架内容，复测审核刷新�
 
 [本地实现与实测](README.md#体验优化) · [契约和样例](../../contracts/experience-optimization.v1.md)
 
-P1 在目标环境复核审核、危机与超级管理员的菜单、直达链接及撤岗行为，先配置专用举报原因。P2 用实体触屏、原生 200% 缩放和旧浏览器复核选择菜单、焦点和长窗口。以下保留开发任务和关闭标准。
+P1 在正式环境复核审核、危机与超级管理员登录后的菜单、直达链接及撤岗行为，先配置专用举报原因。P2 用实体触屏、原生 200% 缩放和旧浏览器复核选择菜单、焦点和长窗口。[生产发布](README.md#2026-12-17-生产发布)
+
+用正式岗位验证资料文件、投稿二维码和随机头像的直传预约、同键确认及业务回执。[生产直传记录](README.md#生产-cos-直传)
 
 2026-12-17 · [三端开发与验收顺序](../../design/experience-optimization-2026-12-17/delivery.md) · [交互规范](../../design/experience-optimization-2026-12-17/README.md#管理端操作) · [管理端原型](../../design/experience-optimization-2026-12-17/admin.html) · [服务端设计](../../design/experience-optimization-2026-12-17/service.md) · [需求与验收样例](../../reviews/experience-optimization-requirements-2026-12-17.md) · [缺陷分析](../../reviews/experience-optimization-defects-2026-12-17.md)
 

@@ -16,7 +16,9 @@ P1 在切换前只读比对账号与证据两域的数据库任务和可信账�
 
 [本地实现与实测](README.md#体验优化) · [契约和样例](../../contracts/experience-optimization.v1.md)
 
-P1 上线前核实真实存储域、独立恢复演练、旧进程停用和专用原因配置。用实际旧包检查回执与岗位权限。P2 以预期数据量验证历史翻页、队列解密和分组查询。以下保留开发任务和关闭标准。
+正式库和进程已升级至 `0069`，生产 COS 直传已启用，正式岗位的业务确认和微信真机待验。[生产直传记录](README.md#生产-cos-直传)
+
+P1 核实真实存储域、独立恢复演练和专用原因配置，用实际旧包检查回执与岗位权限。P2 以预期数据量验证历史翻页、队列解密和分组查询。以下保留开发任务和关闭标准。
 
 2026-12-17 · [三端顺序与联合验收](../../design/experience-optimization-2026-12-17/delivery.md) · [交互设计](../../design/experience-optimization-2026-12-17/README.md) · [服务端设计](../../design/experience-optimization-2026-12-17/service.md) · [需求与验收样例](../../reviews/experience-optimization-requirements-2026-12-17.md) · [缺陷分析](../../reviews/experience-optimization-defects-2026-12-17.md)
 
