@@ -2,6 +2,10 @@
 
 更新于 2026-12-23。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
 
+品牌页、内容分享页、微信卡片和六类单图海报见[分享体验 R1 确认稿](design/share-experience-2026-12-23/README.md)、[小程序原型](design/share-experience-2026-12-23/index.html#brand)、[管理端配置](design/share-experience-2026-12-23/admin.md)、[配置原型](design/share-experience-2026-12-23/admin.html#brand)和[后端方案](design/share-experience-2026-12-23/service.md)。全部分享取消学生认证限制，沿用非分享业务基准。见[增量契约](contracts/share-experience.v1.md)与[三端验收记录](design/share-experience-2026-12-23/acceptance.md)。
+
+分享详情页导航、操作顺序与还愿故事转发见 [R2.2 确认稿](design/share-experience-2026-12-23/README.md#详情页-r22-确认稿)和[交互原型](design/share-experience-2026-12-23/detail-r2.html#wish)。以上详情以 R2.2 为准，其他场景沿用分享体验 R1。
+
 《任务盒体验版优化建议》七张参考图对应的[小程序视觉原型 R2（用户已确认）](design/task-box-visual-2026-12-23/README.md)包括[首页活动卡](design/task-box-visual-2026-12-23/index.html#home)、[愿主详情](design/task-box-visual-2026-12-23/index.html#owner)、[封存列表](design/task-box-visual-2026-12-23/index.html#sealed)与[心愿广场](design/task-box-visual-2026-12-23/index.html#plaza)。新年文案仅用于当期样例，跨期沿用布局与交互，文案取各期配置。上述页面以 R2 为准。心愿广场、还愿墙和我的心愿共用页头与文字下方的选中短线，见[实页验收记录](design/task-box-visual-2026-12-23/acceptance.md)与[活动名读取契约 v1.6](contracts/task-box.v1.6.md)。
 
 任务投递、回复和愿主完成反馈的自动审核及举报分流见[任务盒契约 v1.5](contracts/task-box.v1.5.md)。

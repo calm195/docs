@@ -1,0 +1,504 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+:root {
+  --ink: #282f31;
+  --dim: #656963;
+  --accent: #aa442e;
+  --edge: #e4ded4;
+  --paper: #fcfaf7;
+  --ground: #f5f4ef;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+}
+body {
+  margin: 0;
+}
+button,
+select,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+button:active {
+  opacity: 0.78;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #b65a40;
+  outline-offset: 2px;
+}
+select,
+.settings button,
+.tools button {
+  padding: 7px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: #fff;
+}
+.desk,
+.identity,
+.settings,
+.tabs,
+.panel-head,
+.wechat-logo,
+.under,
+.tools,
+.mobile-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.desk {
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 3.2vw;
+}
+.identity {
+  font-size: 17px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.identity img {
+  width: 34px;
+  height: 34px;
+}
+.slash {
+  color: #d6cabc;
+  font-size: 17px;
+  font-weight: 400;
+}
+.identity small {
+  font-weight: 500;
+  font-size: 12px;
+  color: #9e472c;
+  background: #fbefe7;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.settings,
+.panel-head button,
+.caption,
+.under,
+.note,
+.panel-head span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.settings a {
+  margin-right: 12px;
+}
+.settings a:hover,
+.settings button:hover,
+.tabs button:hover,
+.panel-head button,
+.under button {
+  color: var(--accent);
+}
+.tabs,
+.mobile-tabs {
+  justify-content: center;
+  padding: 0 10px;
+  gap: 36px;
+  background: #fff;
+  border-bottom: 1px solid var(--edge);
+}
+.tabs button,
+.mobile-tabs button {
+  position: relative;
+  min-height: 48px;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.tabs [aria-pressed="true"],
+.mobile-tabs [aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.tabs [aria-pressed="true"]:after,
+.mobile-tabs [aria-pressed="true"]:after {
+  content: "";
+  height: 3px;
+  width: 30px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #cc5e43;
+  border-radius: 2px;
+}
+.workspace {
+  max-width: 1300px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--device) minmax(0, 1fr);
+  margin: 0 auto;
+  column-gap: clamp(25px, 5.2vw, 90px);
+  padding: 30px 42px 20px;
+}
+.aside {
+  max-width: 338px;
+  width: 100%;
+  margin: 0 auto;
+  align-self: start;
+}
+.left {
+  max-width: 316px;
+}
+.panel-head {
+  justify-content: space-between;
+  min-height: 40px;
+  margin-bottom: 10px;
+  gap: 5px;
+}
+.panel-head strong {
+  font-size: 17px;
+  font-weight: 650;
+}
+.panel-head span {
+  font-size: 12px;
+}
+.native,
+.poster {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 30px #583d2110,
+    0 1px 4px #583d2114;
+  text-align: left;
+  transition: transform 0.2s;
+}
+.native:hover,
+.poster:hover {
+  transform: translateY(-2px);
+}
+.native {
+  padding: 16px 16px 0;
+  background: white;
+  color: #151615;
+}
+.wechat-logo {
+  gap: 6px;
+  color: #777;
+  font-size: 13px;
+}
+.wechat-logo img {
+  width: 19px;
+  height: 19px;
+}
+.wechat-title {
+  font-size: 16px;
+  font-weight: 530;
+  line-height: 1.45;
+  margin: 10px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cover,
+.poster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5/4;
+  object-fit: cover;
+}
+.poster img {
+  aspect-ratio: 2/3;
+}
+.wechat-foot {
+  border-top: 1px solid #f3f3f3;
+  margin-top: 12px;
+  padding: 8px 0;
+  color: #8c8c8c;
+  font-size: 12px;
+}
+.wechat-foot span {
+  color: #6076ae;
+  font-size: 13px;
+  margin-right: 4px;
+}
+.caption {
+  margin: 17px 1px 12px;
+  line-height: 1.85;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 22px;
+}
+.steps button,
+.tools button {
+  padding: 9px;
+  border-radius: 11px;
+  border: 1px solid #e0ded4;
+  background: #fffaf6a8;
+  font-size: 13px;
+  color: #565853;
+}
+.steps button[aria-pressed="true"],
+.steps button:hover:not(:disabled) {
+  background: #f9e6d8;
+  color: #9f412b;
+  border-color: #e6b69e;
+  font-weight: 650;
+}
+.tools button {
+  flex: 1;
+  background: white;
+}
+.tools button:last-child {
+  background: #b74e34;
+  color: white;
+  border-color: #b74e34;
+}
+.note {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.unavailable {
+  padding: 65px 15px;
+  text-align: center;
+  background: #ebe9e0;
+  color: var(--dim);
+  border-radius: 18px;
+}
+.phone {
+  position: relative;
+  isolation: isolate;
+  transform: translateZ(0);
+  container-type: inline-size;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(585px, calc(100vh - 229px), 780px);
+  box-shadow:
+    0 0 0 1px #d9d1c5,
+    0 0 0 7px #fffdf9,
+    0 16px 46px #47332217;
+  border-radius: 33px;
+  background: var(--theme-canvas);
+  color: var(--theme-ink);
+}
+.phone.dark .preview {
+  --accent: #ffa899;
+  --solid: #b44832;
+}
+.phone button {
+  font-family: inherit;
+}
+.app-sheet-heading span {
+  font-weight: 650;
+  font-size: 17px;
+}
+.phone:has(.poster-view) .app-sheet-shade {
+  z-index: 2000;
+}
+.phone .screen,
+.phone .app-sheet-content,
+.phone .old,
+.phone .target {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.phone .app-sheet-content {
+  max-height: 480px;
+}
+.phone .app-sheet-shade ~ .app-sheet-shade {
+  z-index: 2100;
+}
+.phone .app-sheet-backdrop {
+  background: #17232068;
+}
+.phone .app-sheet-close {
+  min-width: 44px;
+}
+.phone .cancel {
+  color: var(--theme-muted);
+}
+.phone img[mode="aspectFit"] {
+  object-fit: contain;
+}
+.phone img[mode="aspectFill"] {
+  object-fit: cover;
+}
+.phone .old,
+.phone .target {
+  height: 100%;
+}
+.phone .brand-preview {
+  min-height: 100%;
+}
+.phone .enter-home {
+  width: 100%;
+  min-height: 44px;
+}
+.under {
+  justify-content: space-between;
+  padding: 18px 10px 0;
+}
+.target {
+  padding: 0 16px;
+}
+.target-nav {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  font-size: 16px;
+}
+.target-nav button {
+  position: absolute;
+  left: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+}
+.shortcuts {
+  display: flex;
+  justify-content: space-around;
+  margin: 24px 0;
+}
+.shortcuts button {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.end {
+  padding: 40px 15px;
+  text-align: center;
+  color: var(--theme-muted);
+}
+.return {
+  color: var(--theme-teal);
+  display: block;
+  margin: auto;
+  min-height: 44px;
+}
+.mobile-tabs {
+  display: none;
+}
+@media (max-width: 1070px) {
+  .workspace {
+    padding: 24px;
+    column-gap: 24px;
+  }
+  .panel-head span {
+    font-size: 11px;
+  }
+  .settings {
+    gap: 7px;
+  }
+}
+@media (max-width: 930px) {
+  .desk,
+  .settings {
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+  }
+  .desk {
+    gap: 10px 20px;
+    padding: 8px;
+  }
+  .identity {
+    font-size: 15px;
+  }
+  .identity img {
+    width: 28px;
+    height: 28px;
+  }
+  .settings a {
+    margin-right: 0;
+  }
+  .settings select,
+  .settings button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .tabs {
+    justify-content: flex-start;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 0 16px;
+  }
+  .tabs button {
+    min-height: 40px;
+  }
+  .mobile-tabs {
+    display: flex;
+    background: transparent;
+    border: none;
+    gap: 32px;
+  }
+  .mobile-tabs button {
+    min-height: 40px;
+  }
+  .workspace {
+    display: block;
+    max-width: min(var(--device), 100%);
+    padding: 12px 0 20px;
+  }
+  .workspace section:not(.present) {
+    display: none;
+  }
+  .phone {
+    height: clamp(600px, calc(100dvh - 235px), 740px);
+    border-radius: 20px;
+    box-shadow: 0 0 0 1px #dedbd5;
+  }
+  .aside {
+    padding: 0 13px;
+  }
+  .center {
+    margin: 0 auto;
+  }
+}
+@media (max-height: 840px) and (min-width: 931px) {
+  .desk {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .tabs button {
+    min-height: 40px;
+  }
+  .workspace {
+    padding-top: 18px;
+  }
+  .aside.right {
+    max-width: min(100%, max(270px, calc((100vh - 310px) / 1.5)));
+  }
+  .panel-head {
+    min-height: 30px;
+    margin-bottom: 6px;
+  }
+  .caption {
+    margin: 12px 0 10px;
+  }
+  .phone {
+    height: clamp(548px, calc(100vh - 175px), 670px);
+  }
+}

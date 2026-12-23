@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>分享配置 · 鲤源池管理端</title>
+    <link rel="icon" href="../prototypes-v2/assets/illustrations/brand-koi.png" />
+    <link rel="stylesheet" href="../admin-optimization-2026-12-16/ui.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <a class="skip" href="#page">跳到正文</a>
+    <div id="shade" hidden></div>
+    <aside id="rail" aria-label="侧边栏">
+      <div class="logo">
+        <img src="../prototypes-v2/assets/illustrations/brand-koi.png" width="38" height="38" alt="" />
+        <strong>鲤源池</strong><span>管理端</span>
+      </div>
+      <nav aria-label="管理菜单" id="nav"></nav>
+      <div class="endnav"><button id="demo" type="button">原型设置</button></div>
+    </aside>
+    <div id="workspace">
+      <header id="topbar"></header>
+      <main id="page" tabindex="-1"></main>
+      <footer class="icp muted">离线评审稿 · 所有修改仅在当前页面生效</footer>
+    </div>
+    <div id="notices" aria-live="polite"></div>
+    <script src="../admin-optimization-2026-12-16/shell.js"></script>
+    <script src="paint.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
