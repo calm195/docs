@@ -1,6 +1,16 @@
 # 模块文档总览
 
-更新于 2026-12-17。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+更新于 2026-12-23。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
+
+任务盒体验版第二版涵盖一人一期一盒、首页进度、广场混流、两张额度、公开卡面、本人改稿与可编辑分类模板。见[新版需求与验收](reviews/task-box-optimization-requirements-v2-2026-12-23.md)、[合并设计](design/task-box-optimization-2026-12-23/README.md)、[开发计划与联合验收](design/task-box-optimization-2026-12-23/delivery.md)、[任务盒契约 v1.4](contracts/task-box.v1.4.md)、[服务端增补](design/task-box-optimization-2026-12-23/service-v2.md)、[小程序首页](design/task-box-optimization-2026-12-23/index.html#home)和[管理端模板](design/task-box-optimization-2026-12-23/admin.html#template)。
+
+任务盒首版计数、跨期分类、心愿操作与署名优化见[需求评审](reviews/task-box-optimization-requirements-2026-12-23.md)、[缺陷分析](reviews/task-box-optimization-defects-2026-12-23.md)、[三端设计提案](design/task-box-optimization-2026-12-23/README.md)、[服务端方案](design/task-box-optimization-2026-12-23/service.md)、[小程序原型](design/task-box-optimization-2026-12-23/index.html)及[管理端原型](design/task-box-optimization-2026-12-23/admin.html)。
+
+普通心愿与任务盒分入口新建、草稿隔离、换批及审核归属调整见[审核与送审契约](contracts/task-box.v1.3.md)、[原因与整改方案](design/task-box-remediation-2026-12-22/README.md)、[小程序原型](design/task-box-remediation-2026-12-22/index.html)、[管理端原型](design/task-box-remediation-2026-12-22/admin.html)和[开发计划](design/task-box-remediation-2026-12-22/delivery.md)。
+
+2026-12-22 的任务盒界面方案涵盖首页倒计时、本期心愿列表、详情操作区、管理端独立导航与登录提示。活动同时只启用一期，小程序提供往期查看。[需求与缺陷评审](reviews/task-box-ui-review-2026-12-22.md) · [双端设计与原型](design/task-box-ui-2026-12-22/README.md) · [开发计划](design/task-box-ui-2026-12-22/delivery.md) · [活动开关与往期契约](contracts/task-box.v1.2.md)
+
+任务盒基础规则涵盖永久有效、到点开盒和愿主逐条反馈。见[需求评审](reviews/task-box-requirements-2026-12-22.md)、[缺陷分析](reviews/task-box-defects-2026-12-22.md)、[双端设计稿](design/task-box-2026-12-22/README.md)、[数据与接口提案](design/task-box-2026-12-22/service.md)、[任务盒 v1 契约](contracts/task-box.v1.md)、[小程序原型](design/task-box-2026-12-22/index.html)、[管理端原型](design/task-box-2026-12-22/admin.html)及[开发计划与联合验收](design/task-box-2026-12-22/delivery.md)。独立的[每日任务库弹窗原型](design/task-box-2026-12-22/admin.html#daily)位于包分配模块。
 
 账号注销、课程信息与短评、个人中心、评论回复和管理端控件的体验优化见[需求评审](reviews/experience-optimization-requirements-2026-12-17.md)、[缺陷分析](reviews/experience-optimization-defects-2026-12-17.md)、[三端设计评审稿](design/experience-optimization-2026-12-17/README.md)、[接口与数据设计提案](design/experience-optimization-2026-12-17/service.md)、[小程序原型](design/experience-optimization-2026-12-17/index.html)、[管理端原型](design/experience-optimization-2026-12-17/admin.html)、[增量契约与样例](contracts/experience-optimization.v1.md)及[开发计划与联合验收](design/experience-optimization-2026-12-17/delivery.md)。
 

@@ -1,5 +1,56 @@
 # 管理端后续计划
 
+## 任务盒体验版第二版
+
+2026-12-23 · A90 · P0，依赖不同岗位与可审核样例。实测历史、恢复、冲突后重读、审核撤权与跨期筛选，确保无越权和重复决定。 [联调与验收边界](../../design/task-box-optimization-2026-12-23/delivery.md)
+
+[开发总计划与验收](../../design/task-box-optimization-2026-12-23/delivery.md) · [模板](../../design/task-box-optimization-2026-12-23/admin.html#template) · [关联心愿](../../design/task-box-optimization-2026-12-23/admin.html#linked?event=summer) · [审核](../../design/task-box-optimization-2026-12-23/admin.html#review)
+
+以下接续 A84。路径相对 `liyuanci-admin-vue/src`。先按 B86 样例拆分读写，再分别与 B88、B93、B94 联调。模板与现有审核缺陷的复现可提前进行。
+
+| 编号与优先级 | 前置 | 实施范围 | 可关闭的证据 |
+| --- | --- | --- | --- |
+| A85 · P0 | B86 | `services/task-box.ts` 拆分新版关联摘要、详情、回复、讨论与两套审核请求。绑定会话、岗位、期次、筛选和请求序号。约定的 GET 请求声明两项版本并校验读取版本回显，验证网关跨域。保留原配置、历史及审核权限 | 17–21、38、45。菜单、直达链接和接口逐岗核对。缺回显不读错列表，401、403、404、409、503 分开处理。撤岗或换号后无残留详情和图片 |
+| A86 · P0 | 可先行 | `TaskBoxEventsView.vue` 将分隔文本改为有序类别项。模板仅填 `kinds[]`，覆盖前确认，允许增删、改名、换序，按完整名称配色。提交前校验去边空白、空项、重复、1–50 项及每项 1–40 字符 | 34。取消不变，改名或换序后回读与小程序一致。不改活动类别、话题、时间、说明和启用状态。开期、失权、保存冲突均不能覆盖 |
+| A87 · P0 | A85 | `ContentManagementView.vue`、`useContentManagement.ts` 和 `services/content-management.ts` 区分整盒运营隐藏、正式撤回和单卡处置。恢复核对目标、方向、版本和原因，区分同期另有占用与一般版本冲突 | 24–25。恢复冲突保持隐藏并重读，不能替换新盒。迟到或未知结果只核实原命令，取消隐藏不能复活撤回的盒子，操作历史可核对 |
+| A88 · P0 | A85 | `TaskBoxHistoryView.vue` 只留筛选与五列表格，按期、公开标题或作者及开盒后完成条件分页。`TaskBoxHistoryDetail.vue` 按需加载根楼、回复、讨论、补充和反馈图。`TaskBoxOperationHistory.vue` 独立保留 | D9、04、17–18、38。开盒前只见公开心愿和任务数。部分完成可分别命中两种筛选，零张均不命中。切期清空、重置保期，撤回楼有效回复不丢，图片逐项验权 |
+| A89 · P0 | A85 | `ModerationView.vue`、`TaskBoxReviewsView.vue` 分六个对象保留各自筛选、页码和选中态。心愿与讨论沿用普通审核，任务、回复、反馈、举报用原任务盒接口。按对象和版本展示决定范围，新卡说明过审即公开的字段 | D3–D6、19–21、35、38、44。区分待人工、处理中和当前结果。举报无通过项，反馈缺图不通过，隔离不可调阅。冲突重读，超时只核实，确认及重进无内部编号 |
+| A90 · P0 | A86–A89 | 更新 `TaskBox.spec.ts`、`CommunityOperations.spec.ts`、`ModerationView.spec.ts`、`content-management.spec.ts` 与浏览器用例。按岗位和兼岗走查，接 B96、M92 核对同盒同版 | 921、920、390 像素宽及键盘操作下字段有标签，焦点与返回可用。两人同时决定、断网重进、撤权、旧书签和上下架竞态有实际请求及复读结果 |
+
+**联调重点**　保持两种决定请求各自的分页参数、状态枚举、版本和驳回字段。普通审核的内容通过与最终发布分开呈现。下架回复只影响该回复，撤下反馈只移除对应完成和图，下架根任务才连带隐藏附属内容。举报按实际目标提示。
+
+## 心愿池与任务盒整改
+
+P0 在目标权限配置下复测旧书签与并发决定，撤权后清空详情且无重复处置。[联合验收记录](../../design/task-box-remediation-2026-12-22/delivery.md)
+
+## 任务盒界面优化
+
+以目标 API 核对预约、收集中、已开盒入口占用同一名额，关闭后可启用不重叠的下一期。[活动开关与往期契约](../../contracts/task-box.v1.2.md#活动开关)
+
+A74–A79 的工作区实现和本机复验见[现状](README.md#任务盒界面优化)。目标环境验收用实际运营、历史和审核岗位核对在线撤权时的详情和图片，再走同一期的开关、历史、开盒及逐条审核。本轮导航与展示更新初版 A67、A69 对应布局。[任务与关闭标准](../../design/task-box-ui-2026-12-22/delivery.md)
+
+## 任务盒
+
+[三端开发与联调顺序](../../design/task-box-2026-12-22/delivery.md) · [管理端交互](../../design/task-box-2026-12-22/README.md#三管理端工作区) · [可操作原型](../../design/task-box-2026-12-22/admin.html) · [接口与权限提案](../../design/task-box-2026-12-22/service.md) · [验收场景](../../reviews/task-box-requirements-2026-12-22.md#七联合验收场景) · [缺陷分析](../../reviews/task-box-defects-2026-12-22.md)
+
+规划基线为管理端 `develop@9cdee2d7a426e0aae88d380742fe8075377226d2`。下表源码相对 `liyuanci-admin-vue/src`。A65 可单独修复、验证和发布。B66 提供协议样例后先做 A66，再并行开发活动、历史、审核与兼容。前置列表示开始开发所需的输入，真实接口联调与跨端验收按三端顺序执行。原型中的岗位切换、推进时间、模拟回包和合成数据仅用于演示。
+
+当前复验按[现状](README.md#任务盒)、[交叉审查](../../reviews/task-box-code-review-2026-12-22.md)和[缺口](defects.md#任务盒)安排。下表保留任务编号、依赖和关闭标准。A65 随包分配保留独立关窗回归。A66–A73 用真实浏览器会话复查跨岗访问、双人竞争和图片授权。撤权后原图和缩略图均不可读，后到的旧决定不得改变当前对象，历史完成数须与小程序一致。
+
+| 编号 | 优先级 | 前置 | 开发内容 | 关闭标准 |
+| --- | --- | --- | --- | --- |
+| A65 | P2 | — | 独立修复 B1。先在 `views/MatchmakingView.spec.ts` 补复现断言。在 `views/MatchmakingView.vue` 和 `composables/useMatchmaking.ts` 的 `saveLibraryTask`、`runPending` 区分弹窗保存与行内启停。用当前会话、窗口实例和命令键匹配成功回执，先关原窗，再清编辑状态和回读列表 | 新建、编辑各只写一次，成功后不弹弃稿提示、不变成空白新建窗。空白不发请求，服务端明确拒绝时保留可编辑输入。断网后锁定输入，按原键和原请求核实成功才关闭。写成功后列表返回 503 仍关窗并仅重读。行内启停、首日选择、旧会话和旧窗口的迟到回执不误关新窗 |
+| A66 | P1 | B66 | 新建 `services/task-box.ts`，沿用 `services/community-boundary.ts` 校验期次、服务端时间、阶段、版本、允许动作与回执。按样例声明 `X-Task-Box-Version: 1`。在 `types/admin.ts`、`stores/admin.ts`、`views/AccountsView.vue` 分开配置和历史授权，在 `router/index.ts`、`router/navigation.ts` 注册活动、历史、审核入口 | 分别使用仅配置、仅查阅、两权兼有、承办审核、仅有征集投稿权限及无权样例核对菜单、直达、刷新和撤权。配置者不自动取得历史或审核权。异常字段和错期回执不能解锁动作，失权立即清除原页详情 |
+| A67 | P1 | A66 | 在 `views/community` 新增任务盒活动列表。接 `GET /admin/task-box-events`，按阶段、名称、临时类别或默认标签筛选。用 `useCommunityWorkspace` 和 `useAutomaticRefresh` 管理翻页、后台刷新和详情。用北京时间列出开始和开盒时刻，分别展示当前阶段和开关 | 草稿、已预约、收集中、提前停收、已开盒且入口开启或关闭均可区分。两期同名按期次标识独立定位。乱序回包不覆盖新筛选，跨开盒时刻重查首屏。数量只取获准展示的公开心愿，不从封存任务推算 |
+| A68 | P1 | A67 | 用 `WorkspaceDrawer`、`useUnsavedChanges` 编辑名称、说明、开始与开盒时间、临时类别、默认标签及任务类别。新增、更新配置、切换开关分开提交。更新携 `expected_version`，开关只发目标状态与版本，停收确认列明原开盒时间和影响 | 空类别、重复类别、非法标签、时间倒置及重叠预约不能生效，首尾相接可用。未开始可改期或取消，开始后仅可纠正名称、说明及切换开关。停收保留原时段，恢复不延时，已开盒仅切入口。双人并发冲突重读，未知结果用原键和原载荷核实，不覆盖他人关闭 |
+| A69 | P1 | A66 | 在 `views/community` 新增独立历史页，按历史权限读取期次及 `GET /admin/task-box-events/{id}/history`。核对活动配置、变更记录，按心愿标题、愿主分页。开盒后增加完成状态筛选，按心愿查看根任务、讨论、有效反馈和图片 | 对照零投递与两条已审封存任务，开盒前响应、筛选、计数和详情均不显示差异。开盒后同文两题只完成其一，普通回复不增任务数。切期丢弃旧游标和详情。发布第 91 天及一年后即使活动已关闭仍可按权查看，撤下或注销内容不恢复 |
+| A70 | P1 | A66 | 接入 `views/ModerationView.vue`、`composables/useModerationReview.ts`、`services/content-transport.ts` 和 `ModerationCaseDetail`。区分心愿、任务、普通讨论及 `task_box_feedback`。按案件取必要原文、署名、对应任务版本与反馈图文。在 `services/admin-path.ts`、`services/content-images.ts` 核对专用图片路径和授权 | 只有授权承办人可读取对应案件。停收或收集代次变化后审过的心愿不自动发布。早审任务等到开盒，晚审任务合规后可见。反馈核对必填文字和 0–3 图，缺图、错版或任一图待审均不得显示已完成。驳回必填原因，通过后仅对应版本整份生效 |
+| A71 | P1 | A70 | 在 `stores/moderation-commands.ts`、`SafetyWorkspace`、`ContentImages` 及举报类型维护页衔接举报、下架与审核冲突。决定绑定案件、内容版本和当前审核轮次。切案、失权或目标失效时终止读取、撤销图片预览地址并清旧内容 | 模拟两人同时决定、回包丢失、审核期间撤回、任务改稿和反馈下架。冲突只重读原案，未知只核实原命令，旧决定不能标记新版完成。历史页不再显示失效图文和标记，预览、原图和旧链接均受限，受控证据仅限有权案件 |
+| A72 | P1 | A66 | 在 `services/content-management.ts`、`useContentManagement`、`ContentManagementView` 与旧审核入口补新旧协议样例。按专用类别和期次标识识别任务盒，兼容普通心愿、评论与旧响应。已公开任务盒锁定题面，屏蔽普通改稿、重发、续期及应愿操作 | 旧版无能力声明时混合列表仍能翻页查看普通内容，不能从旧地址读取封存正文或降级审核。普通同名话题不入盒，普通心愿仍按原期限处理。任务盒显示永久有效，不能凭缺失到期日推断类型。征集投稿及原有包分配权限不变 |
+| A73 | P1 | A68,A69,A71,A72 | 汇合管理端回归。沿用 `scripts/browser-session.js` 增加任务盒浏览器场景，结合 `MatchmakingView.spec.ts`、`ModerationView.spec.ts` 和路由、服务、页面相邻用例。按场景 01–14 核对管理端结果。B1 独立验收，合入后随包分配回归 | 浅深色、窄窗、200% 缩放下可键盘操作、查看图片和关闭长窗。用两期同名活动检查归属，在同一心愿投递两次同文任务，检查三图中一张未通过、切换岗位及延迟响应。分别记录样例、真实接口和小程序对应结果，缺失的实测项保持待验 |
+
+在管理端工程根目录运行 `pnpm exec vitest run TaskBox MatchmakingView ModerationView CommunityOperations AccountsView` 做定向检查。各组执行 `pnpm format`、`pnpm check`、`pnpm build`。浏览器回归先启动 `pnpm dev --host 127.0.0.1 --port 5173 --strictPort`，再运行 `pnpm test:browser:matchmaking`、`node scripts/moderation-browser.spec.js` 和 `node scripts/task-box-browser.spec.js`。
+
 ## 三端评审修复
 
 P1 用两名运营人员交叉改稿并核对上架内容，复测审核刷新时切案、危机岗结案后只读及失权。P2 使用目标 COS 验证头像换图、二维码切页恢复和超时后同键确认，核对上传次数和回执版本。
