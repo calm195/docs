@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>鲤愿池 · 任务盒</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #282f34;
+      --red: #aa462f;
+      --muted: #827a6e;
+      --line: #e9e2d8;
+      --w: 375px;
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      color: var(--ink);
+      background: #f7f5ef;
+    }
+    body {
+      margin: 0;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      border: none;
+      background: none;
+      padding: 0;
+      text-decoration: none;
+    }
+    button:hover,
+    a:hover {
+      color: var(--red);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    header,
+    .brand,
+    .tools,
+    .bar,
+    .legend,
+    .controls,
+    .row,
+    .brandline {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      background: #fffefa;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding: 0 3vw;
+      height: 68px;
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 690;
+      gap: 11px;
+    }
+    .brand img {
+      width: 35px;
+      border-radius: 50%;
+    }
+    .draft {
+      color: #9e6d4c;
+      border: 1px solid #ecdcc9;
+      border-radius: 7px;
+      font-size: 12px;
+      padding: 3px 8px;
+      font-weight: 500;
+    }
+    .tools {
+      gap: 22px;
+      font-size: 13px;
+      color: #6a645e;
+    }
+    select {
+      appearance: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 226px minmax(390px, 470px) minmax(300px, 386px);
+      gap: clamp(24px, 3vw, 55px);
+      justify-content: center;
+      align-items: start;
+      margin: auto;
+      padding: clamp(18px, 3.6vh, 44px) 24px 18px;
+    }
+    nav {
+      overflow: auto;
+      max-height: calc(100vh - 140px);
+      padding-right: 12px;
+    }
+    .group {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 550;
+      margin: 22px 12px 10px;
+      letter-spacing: 1px;
+    }
+    .group:first-child {
+      margin-top: 4px;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin: 2px 0;
+      min-height: 40px;
+      font-weight: 500;
+    }
+    a span {
+      color: #a29b8d;
+      font-size: 12px;
+      width: 19px;
+      font-variant-numeric: tabular-nums;
+    }
+    a[aria-current="true"] {
+      color: var(--red);
+      background: #f1e4d8;
+      font-weight: 650;
+    }
+    a[aria-current="true"] span {
+      color: var(--red);
+    }
+    a[aria-current="true"]::after {
+      content: "›";
+      margin-left: auto;
+    }
+    .phone {
+      width: var(--w);
+      max-width: 100%;
+      margin: 0 auto;
+      background: #fefdf9;
+      overflow: hidden;
+      border-radius: 28px;
+      box-shadow:
+        0 18px 54px #48311d14,
+        0 1px 3px #6146350a,
+        0 0 0 1px #e9e1d6,
+        0 0 0 7px #fffdf8;
+      position: relative;
+    }
+    .bar {
+      font-size: 16px;
+      line-height: 1;
+      height: 49px;
+      justify-content: center;
+      position: relative;
+    }
+    #back {
+      position: absolute;
+      left: 2px;
+      height: 42px;
+      width: 42px;
+      font-size: 27px;
+      font-family: Arial;
+    }
+    .capsule {
+      position: absolute;
+      right: 12px;
+      border: 1px solid #e8e3dc;
+      border-radius: 20px;
+      background: white;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+    }
+    .capsule i {
+      border-left: 1px solid var(--line);
+      padding-left: 9px;
+      margin-left: 8px;
+      font-style: normal;
+    }
+    iframe {
+      border: none;
+      display: block;
+      width: 100%;
+      height: clamp(500px, calc(100dvh - 212px), 765px);
+      background: #fefdf9;
+    }
+    .controls {
+      justify-content: center;
+      margin-top: 19px;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .controls button {
+      background: #fffdf8;
+      padding: 7px 15px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+    #open {
+      color: var(--red);
+    }
+    #open:disabled,
+    #role:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    aside {
+      min-width: 0;
+    }
+    .legend {
+      justify-content: space-between;
+      gap: 10px;
+      margin: 1px 0 15px;
+    }
+    h2 {
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 0;
+      font-weight: 650;
+    }
+    #source {
+      display: block;
+      max-height: calc(100dvh - 282px);
+      width: 100%;
+      object-fit: contain;
+      object-position: left top;
+      border-radius: 14px;
+      cursor: zoom-in;
+    }
+    #toggle {
+      font-size: 13px;
+      color: #976247;
+    }
+    p {
+      margin: 15px 0 8px;
+      line-height: 1.8;
+      color: #70695f;
+    }
+    small {
+      color: #92897e;
+      line-height: 1.6;
+    }
+    dialog {
+      max-width: 96vw;
+      max-height: 94vh;
+      background: #fefdf9;
+      border: none;
+      border-radius: 20px;
+      padding: 0;
+    }
+    dialog::backdrop {
+      background: #27231dad;
+    }
+    dialog img {
+      max-width: 100%;
+      cursor: zoom-out;
+      display: block;
+    }
+    #menu {
+      display: none;
+    }
+    @media (max-width: 1020px) {
+      main {
+        grid-template-columns: 216px minmax(340px, 440px);
+        gap: 22px;
+      }
+      aside {
+        grid-column: 2;
+        max-width: 375px;
+        margin: 0 auto;
+      }
+      .legend {
+        margin-top: 15px;
+      }
+      #source {
+        max-height: none;
+      }
+      nav {
+        position: sticky;
+        top: 18px;
+      }
+    }
+    @media (max-width: 700px) {
+      header {
+        height: 54px;
+        padding: 0 10px;
+      }
+      .brand {
+        font-size: 13px;
+        gap: 6px;
+      }
+      .brand img {
+        width: 26px;
+      }
+      .draft,
+      nav,
+      #width,
+      #toggle,
+      .legend small {
+        display: none;
+      }
+      .tools {
+        gap: 10px;
+      }
+      #menu {
+        display: block;
+        font-size: 13px;
+        max-width: 38vw;
+        padding: 6px;
+      }
+      .bar {
+        height: 42px;
+      }
+      main {
+        display: block;
+        padding: 0;
+      }
+      .phone {
+        border-radius: 0;
+        box-shadow: none;
+      }
+      iframe {
+        height: calc(100dvh - 155px);
+      }
+      .controls {
+        margin: 9px auto;
+      }
+      aside {
+        width: 94%;
+        margin: 16px auto 32px;
+      }
+      .controls button {
+        padding: 6px 14px;
+      }
+    }
+    @media (max-width: 490px) {
+      .brand {
+        display: none;
+      }
+      .tools {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      #sample,
+      #menu {
+        padding: 6px 2px;
+        min-width: 0;
+      }
+      #reset {
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 395px) {
+      .brand {
+        font-size: 0;
+        gap: 0;
+      }
+      #menu {
+        max-width: 43vw;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <img src="__BRAND__" alt="" />任务盒 <span class="draft">原型待确认</span>
+    </div>
+    <div class="tools">
+      <select id="sample" aria-label="活动样例">
+        <option value="regular">通用样例</option>
+        <option value="newyear">新年样例</option>
+      </select>
+      <select id="menu" aria-label="切换场景"></select
+      ><select id="width" aria-label="视口宽度">
+        <option>375 px</option>
+        <option>320 px</option>
+        <option>390 px</option>
+        <option>430 px</option></select
+      ><button id="reset">重置场景</button>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="原型场景"></nav>
+    <section>
+      <div class="phone">
+        <div class="bar">
+          <button id="back" aria-label="返回">‹</button
+          ><strong id="title">鲤愿池</strong
+          ><span class="capsule" aria-hidden="true">•••<i>◉</i></span>
+        </div>
+        <iframe title="小程序交互原型"></iframe>
+      </div>
+      <div class="controls">
+        <button id="role">切到朋友视角</button
+        ><button id="open">模拟到期开盒</button>
+      </div>
+    </section>
+    <aside>
+      <div class="legend">
+        <h2 id="ref"></h2>
+        <button id="toggle">隐藏原图</button>
+      </div>
+      <img id="source" alt="Word 参考图" hidden />
+      <p id="guide"></p>
+      <small
+        >活动名称、文案和开启时间随期次变化。切换样例或场景会重置本次操作。</small
+      >
+    </aside>
+  </main>
+  <dialog><img alt="参考图原尺寸" /></dialog>
+  <script>
+    const originals = __ORIGINALS__;
+    const $ = (s) => document.querySelector(s);
+    const hints = [
+      "点「去发起」，修改心愿并提交。模拟审核通过后，就可以分享空盒了。",
+      "整张活动卡都可以点。进入自己的任务盒，查看六张封存卡。",
+      "点空卡位下方的「分享」，再模拟朋友打开分享。愿主不能给自己挂卡。",
+      "用同一个列表对照零张和六张卡。点任意帖子查看详情。",
+      "公开列表只展示称呼和类别。点「模拟到期开盒」查看正文。",
+      "试试点赞、收藏和分享。往下滚动查看封存列表，或切换成朋友挂卡。",
+      "切到「全部」看普通心愿与任务盒混排。也可以搜索、换一批，或按校区筛选。",
+      "按标题、正文或校区查找心愿。点帖子进入详情，返回时保留筛选。",
+      "朋友可以给愿主挂两张卡。每次投递都能重选类别与公开署名。",
+      "选好类别后点「填入示例」再确认。审核通过前，卡片只保留在本人记录里。",
+      "点「任务卡」或向下滑动，查看公开正文和已完成数量。",
+      "检查长标题、长正文和署名换行，再切到窄屏查看。",
+      "停留在读取中，便于对照。切换到读取失败可测试重试。",
+      "点卡片重新读取，恢复已发起的任务盒进度。",
+    ];
+    let show = true,
+      commands,
+      scenes,
+      active;
+    const example = $("#sample");
+    example.value =
+      new URLSearchParams(location.search).get("sample") === "newyear"
+        ? "newyear"
+        : "regular";
+    example.onchange = () => {
+      const url = new URL(location.href);
+      url.searchParams.set("sample", example.value);
+      history.replaceState(null, "", url);
+      display();
+    };
+    function display() {
+      const at = scenes.findIndex((s) => s[0] === location.hash.slice(1));
+      const i = Math.max(at, 0);
+      active = scenes[i][0];
+      $("nav")
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.setAttribute("aria-current", a.hash === "#" + active),
+        );
+      $("#menu").value = active;
+      $("#guide").textContent = hints[i];
+      $("#ref").textContent = originals[i]
+        ? "新年样例 · 文档图 " + String(i + 1).padStart(2, "0")
+        : scenes[i][1];
+      $("#source").hidden = !originals[i] || !show;
+      $("#toggle").hidden = !originals[i];
+      if (originals[i]) $("#source").src = originals[i];
+      commands.select(active, example.value);
+    }
+    function describe(title, role, opened) {
+      $("#title").textContent = title;
+      $("#open").disabled =
+        opened || ["发起任务盒", "新年任务卡", "我的任务盒"].includes(title);
+      $("#open").textContent = opened ? "元旦已开盒" : "模拟到期开盒";
+      $("#role").disabled = !["心愿详情", "任务卡"].includes(title);
+      $("#role").textContent =
+        role === "来访朋友" ? "切回发起人" : "切到朋友视角";
+      $("#back").style.visibility = title === "鲤愿池" ? "hidden" : "visible";
+    }
+    function ready(items, ctrl) {
+      scenes = items;
+      commands = ctrl;
+      scenes.forEach(([key, name], i) => {
+        if (i === 0 || i === 7 || i === 11) {
+          const g = document.createElement("div");
+          g.className = "group";
+          g.textContent =
+            i === 0 ? "按文档图片查看" : i === 7 ? "体验流程" : "其他状态";
+          $("nav").append(g);
+        }
+        const a = document.createElement("a");
+        a.href = "#" + key;
+        a.innerHTML =
+          "<span>" + String(i + 1).padStart(2, "0") + "</span>" + name;
+        a.onclick = () => {
+          if (key === active) display();
+        };
+        $("nav").append(a);
+        $("#menu").add(new Option(name, key));
+      });
+      $("#menu").onchange = (e) => (location.hash = e.target.value);
+      $("#reset").onclick = display;
+      $("#back").onclick = commands.back;
+      $("#role").onclick = commands.role;
+      $("#open").onclick = commands.open;
+      $("#width").onchange = (e) =>
+        document.documentElement.style.setProperty(
+          "--w",
+          parseInt(e.target.value) + "px",
+        );
+      $("#toggle").onclick = () => {
+        show = !show;
+        $("#source").hidden = !show;
+        $("#toggle").textContent = show ? "隐藏原图" : "显示原图";
+      };
+      $("#source").onclick = () => {
+        $("dialog img").src = $("#source").src;
+        $("dialog").showModal();
+      };
+      $("dialog").onclick = () => $("dialog").close();
+      window.onhashchange = display;
+      display();
+    }
+    $("iframe").srcdoc = __FRAME__;
+  </script>
+</html>

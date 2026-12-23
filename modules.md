@@ -2,6 +2,8 @@
 
 更新于 2026-12-23。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
 
+《任务盒体验版优化建议》七张参考图对应的[小程序视觉原型 R2（用户已确认）](design/task-box-visual-2026-12-23/README.md)包括[首页活动卡](design/task-box-visual-2026-12-23/index.html#home)、[愿主详情](design/task-box-visual-2026-12-23/index.html#owner)、[封存列表](design/task-box-visual-2026-12-23/index.html#sealed)与[心愿广场](design/task-box-visual-2026-12-23/index.html#plaza)。新年文案仅用于当期样例，跨期沿用布局与交互，文案取各期配置。上述页面以 R2 为准。心愿广场、还愿墙和我的心愿共用页头与文字下方的选中短线，见[实页验收记录](design/task-box-visual-2026-12-23/acceptance.md)与[活动名读取契约 v1.6](contracts/task-box.v1.6.md)。
+
 任务投递、回复和愿主完成反馈的自动审核及举报分流见[任务盒契约 v1.5](contracts/task-box.v1.5.md)。
 
 任务盒体验版第二版涵盖一人一期一盒、首页进度、广场混流、两张额度、公开卡面、本人改稿与可编辑分类模板。见[新版需求与验收](reviews/task-box-optimization-requirements-v2-2026-12-23.md)、[合并设计](design/task-box-optimization-2026-12-23/README.md)、[开发计划与联合验收](design/task-box-optimization-2026-12-23/delivery.md)、[任务盒契约 v1.4](contracts/task-box.v1.4.md)、[服务端增补](design/task-box-optimization-2026-12-23/service-v2.md)、[小程序首页](design/task-box-optimization-2026-12-23/index.html#home)和[管理端模板](design/task-box-optimization-2026-12-23/admin.html#template)。
