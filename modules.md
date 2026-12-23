@@ -2,6 +2,8 @@
 
 更新于 2026-12-23。本页集中模块范围与有效输入，实现、缺陷、计划在[三端入口](README.md)维护。固定设计和契约中的历史 `not-implemented` 不作为当前进度。
 
+任务投递、回复和愿主完成反馈的自动审核及举报分流见[任务盒契约 v1.5](contracts/task-box.v1.5.md)。
+
 任务盒体验版第二版涵盖一人一期一盒、首页进度、广场混流、两张额度、公开卡面、本人改稿与可编辑分类模板。见[新版需求与验收](reviews/task-box-optimization-requirements-v2-2026-12-23.md)、[合并设计](design/task-box-optimization-2026-12-23/README.md)、[开发计划与联合验收](design/task-box-optimization-2026-12-23/delivery.md)、[任务盒契约 v1.4](contracts/task-box.v1.4.md)、[服务端增补](design/task-box-optimization-2026-12-23/service-v2.md)、[小程序首页](design/task-box-optimization-2026-12-23/index.html#home)和[管理端模板](design/task-box-optimization-2026-12-23/admin.html#template)。
 
 任务盒首版计数、跨期分类、心愿操作与署名优化见[需求评审](reviews/task-box-optimization-requirements-2026-12-23.md)、[缺陷分析](reviews/task-box-optimization-defects-2026-12-23.md)、[三端设计提案](design/task-box-optimization-2026-12-23/README.md)、[服务端方案](design/task-box-optimization-2026-12-23/service.md)、[小程序原型](design/task-box-optimization-2026-12-23/index.html)及[管理端原型](design/task-box-optimization-2026-12-23/admin.html)。
