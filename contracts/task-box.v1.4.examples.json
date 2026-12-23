@@ -1,0 +1,28 @@
+{
+  "get": {"X-Task-Box-Version": "1", "X-Task-Box-Read-Version": "2"},
+  "echo": {"X-Task-Box-Read-Version": "2", "Cache-Control": "private, no-store"},
+  "send": {
+    "body": "去操场走一圈", "kind": "好好照顾自己",
+    "identity": {"mode": "semi", "dictionary_version": 1, "tags": {"campus": "wushan"}},
+    "expected_profile_version": 1, "expected_post_version": 3,
+    "expected_task_box_event_version": 2, "sealed_preview_version": 1
+  },
+  "sealed": {
+    "items": [], "task_count": 3, "page": 1, "page_size": 20, "has_more": false,
+    "list_version": "opaque-version", "legacy_sealed_count": 1,
+    "sealed_cards": [
+      {"kind": "好好照顾自己", "label": "小鲤鱼"},
+      {"kind": "好好照顾自己", "label": "小鲤鱼"}
+    ],
+    "mine": [
+      {"id": "a", "status": "submitted", "version": 1, "sealed_preview_version": 1},
+      {"id": "b", "status": "submitted", "version": 1, "sealed_preview_version": 1}
+    ],
+    "quota": {"limit": 2, "used": 2, "remaining": 0}
+  },
+  "edit": {"body": "散步十分钟", "expected_revision": 1, "expected_task_box_event_version": 2},
+  "resolveEdit": {"key": "original-edit-key"},
+  "history": {"wish_id": "w", "owner_label": "心愿友0001", "title": "周末", "task_count": 3},
+  "opened": {"task_count": 2, "comment_count": 4, "completed_count": 1},
+  "withdrawn": {"task_count": 1, "comment_count": 3, "completed_count": 1}
+}

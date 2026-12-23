@@ -52,7 +52,8 @@ def main():
                 raise ValueError(f"契约manifest指纹不一致：{path.relative_to(stage)}")
         environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
         validators = ["contracts/validate.py", "contracts/blocks_v0_2_1.py", "contracts/whispers-v1/validate.py", "contracts/whispers-v1-r2/validate.py",
-                      "contracts/admin-users-v1/validate.py", "contracts/resource-plaza-v1-r2/validate.py"]
+                      "contracts/admin-users-v1/validate.py", "contracts/resource-plaza-v1-r2/validate.py",
+                      "contracts/validate_task_box.py", "contracts/validate_task_box_v14.py"]
         for validator in validators:
             subprocess.run([sys.executable, str(stage / validator)], cwd=stage, env=environment, check=True)
         validate_spec(json.loads((stage / "contracts/user-restrictions-v1/openapi.json").read_text()))
