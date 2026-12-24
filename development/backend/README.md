@@ -1,5 +1,17 @@
 # 后端现状
 
+## 工程质量检查
+
+2026-12-24 · 后端 `develop@89e7ed714480022e5279b5c3e70c75fd04de8d37`。在 [原失败任务](https://github.com/calm195/liyuanci-backend-go/actions/runs/51361840894/job/158683873364) 对应提交上复现 20 条可达漏洞报告。将 Go 升至 1.27.5、`golang.org/x/net` 升至 v0.64.0、Excelize 升至 v2.11.1，并同步必要依赖。CI 继续从 `go.mod` 读取版本，保留原扫描范围和失败条件。checkout 和 setup-go 升至 v6，使用 Node.js 24。
+
+本机 darwin/arm64 上 `go mod verify`、`make fmt`、`make check`、`make lint`、`make build` 和 43 项 Python 测试通过。`make vuln` 未发现漏洞。单独验证 `resource_import` 后，默认 `make integration` 的 45 组、94 项必需用例全部通过，临时 PostgreSQL、Redis 及测试数据已清理。未修改业务逻辑、运行配置或迁移，未部署。
+
+[第 103 次检查](https://github.com/calm195/liyuanci-backend-go/actions/runs/51481951719/job/159096442710)通过漏洞扫描后，心愿候选并发测试出现整组绕过。后端 `develop@ad49d61c0ddd989d256ce6586bcb63608c79f284` 仅调整该测试。测试先建立 Redis 连接，各组独立创建缓存实例，避免上轮的短暂降级影响下一轮；冷读仍使用真实 Redis，增加独立实例回读断言。生产 10 毫秒访问预算和 1 秒降级窗口不变。
+
+本机复跑 Go 检查、构建、静态分析和漏洞扫描通过。限制 `GOMAXPROCS=2`，分别以常规和 `-race` 模式执行 `candidate_cache`。两次均命中 9,000 次热读，三种键各三轮、每轮 100 次并发冷读均只刷新一次，无绕过，回读成功。
+
+[GitHub 第 104 次工程质量检查](https://github.com/calm195/liyuanci-backend-go/actions/runs/51483622183) 在 `ad49d61` 上成功，`quality` 耗时 15 分 20 秒。Linux 通过 Go 检查、静态分析、漏洞扫描、Python 测试及默认原生集成。推送事件不执行定时采集开销和持续审核负载专项。
+
 ## 分享页与单图海报
 
 2026-12-23 · 经 Termius 仅更新体验环境。体验库从 0076 升至 0077，API、回调转发、五类 worker 的运行程序与制品一致，自动重启计数均为 0。重启期间前两次就绪探测未连接，重试后就绪。公网体验分享配置返回 200，内置版本 0 开启六类海报。开发版品牌取码成功返回 181,046 字节 PNG。正式 API 及五类 worker 的 PID 保持不变，正式和体验心愿列表均返回 200。真机扫码及双账号送达未验。
@@ -711,7 +723,7 @@ go test ./internal/platform/imageinput -run '^$' -bench BenchmarkSharedImages -b
 
 PostgreSQL 是业务权威，Redis 提供共享限流和公开候选缓存。普通 API/worker 不执行 DDL。配置统一读取公共 YAML 与私有环境覆盖；单主密钥、用途派生标签、删除意图账本和已应用迁移保持原有协议。生产现已应用至 `0033`，目录与账本严格连续；本轮新增0032与0033。生产阅读位置迁移已于2026-11-15应用。
 
-运行与配置的唯一入口：[源码 README](../../../liyuanci-backend-go/README.md)、[配置说明](../../../liyuanci-backend-go/CONFIGURATION.md)、[开发者指南](../../../liyuanci-backend-go/DEVELOPER_GUIDE.md)。安全更新后的构建下限为 Go 1.27.4。
+运行与配置的唯一入口：[源码 README](../../../liyuanci-backend-go/README.md)、[配置说明](../../../liyuanci-backend-go/CONFIGURATION.md)、[开发者指南](../../../liyuanci-backend-go/DEVELOPER_GUIDE.md)。构建下限见[工程质量检查](#工程质量检查)。
 
 ## 聊天摘要与本人阅读位置
 
